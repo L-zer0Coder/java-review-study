@@ -127,6 +127,41 @@
     const q = filtered[index]; if (!q) return; const state = progress[q.id] || {};
     progress[q.id] = { ...state, flagged: !state.flagged }; save(); render();
   };
+  $('export-progress').onclick = () => {
+    const backup = { format: 'java-review-progress', version: 1, progress, current: filtered[index]?.id || null, filters: { source: $('source').value, kind: $('kind').value, search: $('search').value, mistakes: $('mistakes').checked } };
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob), link = document.createElement('a');
+    link.href = url; link.download = 'java-review-progress.json'; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  $('import-progress').onclick = () => $('progress-file').click();
+  $('progress-file').addEventListener('change', async event => {
+    const file = event.target.files[0]; if (!file) return;
+    try {
+      if (file.size > 1024 * 1024) throw new Error('进度文件过大');
+      const backup = JSON.parse(await file.text());
+      if (backup.format !== 'java-review-progress' || backup.version !== 1 || !backup.progress || typeof backup.progress !== 'object' || Array.isArray(backup.progress)) throw new Error('无效的进度文件');
+      const ids = new Set(data.map(q => q.id)), restored = {};
+      for (const [id, state] of Object.entries(backup.progress)) {
+        if (!ids.has(id) || !state || typeof state !== 'object' || Array.isArray(state)) continue;
+        if (state.answered !== undefined && (typeof state.answered !== 'string' || !/^[A-D]{1,4}$/.test(state.answered))) throw new Error('无效的答题记录');
+        restored[id] = { ...(state.answered ? { answered: state.answered } : {}), ...(typeof state.wrong === 'boolean' ? { wrong: state.wrong } : {}), ...(typeof state.flagged === 'boolean' ? { flagged: state.flagged } : {}) };
+      }
+      if (Object.keys(progress).length && !confirm('导入将替换当前设备上的练习记录。建议先导出备份，确定继续吗？')) return;
+      localStorage.setItem(key, JSON.stringify(restored));
+      progress = restored;
+      const f = backup.filters || {};
+      $('source').value = typeof f.source === 'string' ? f.source : '';
+      $('kind').value = typeof f.kind === 'string' ? f.kind : '';
+      $('search').value = typeof f.search === 'string' ? f.search : '';
+      $('mistakes').checked = f.mistakes === true;
+      applyFilters();
+      const position = filtered.findIndex(q => q.id === backup.current);
+      if (position >= 0) { index = position; render(); }
+      alert(`已导入 ${Object.keys(restored).length} 条练习记录。`);
+    } catch (error) { alert('导入失败：' + (error?.message || '请检查进度文件')); }
+    finally { event.target.value = ''; }
+  });
   $('reset').onclick = () => { if (confirm('确定清除本浏览器保存的全部练习记录吗？')) { progress = {}; save(); applyFilters(); } };
   document.addEventListener('keydown', event => {
     if (event.ctrlKey || event.altKey || event.metaKey || event.isComposing) return;
