@@ -1,0 +1,416 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Java 原题与解析</title><style>body{margin:0;background:#f0f5f2;color:#172e39;font:16px/1.85 'Microsoft YaHei',system-ui,sans-serif}main{max-width:900px;margin:30px auto;background:#fff;padding:36px;border:1px solid #d7e3df;border-radius:14px}h1,h2,h3{line-height:1.4;color:#163b40}h2{padding-top:25px;border-top:1px solid #d7e3df}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f9f7;padding:18px;border-radius:8px}code{font-family:Consolas,monospace}a{color:#147e75}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{padding:7px;border:1px solid #d7e3df}@media(max-width:600px){main{margin:0;padding:20px;border:0}}</style></head><body><main><p><a href="../index.html">← 返回练习页</a></p><h1>历年编程题详解：2017、2018、2020</h1>
+<p>对应《Java期末题库与详细解析.pdf》3.4—3.6 节，共 10 题。以下程序各自独立保存，用 Java 21 编译运行；代码不应全部粘贴进同一个文件。对于原 PDF 分式提取错位的两题，已对照原页重新排版，原意未改。</p>
+<h2 id="c4-q1">2017 年第 1 题：递归计算 cos x</h2>
+<h3>原题</h3>
+<pre><code class="language-text">已知 cos x 的幂级数为：cos x = 1 - x²/2! + x⁴/4! - x⁶/6! + ⋯ + (-1)ⁿx²ⁿ/(2n)! + ⋯。要求在 Cosx 类中定义一个递归方法 float f(float x, int n)，用于计算幂级数中的通项 (-1)ⁿx²ⁿ/(2n)! 的值，并在 main 方法中调用该递归方法计算 cos x 的值，精度达到 0.00001。输入输出格式为：
+请输入弧度值：2.0
+cos(2.0) = -0.4161552
+</code></pre>
+<h3>题意拆解</h3>
+<p>把余弦级数按项相加。第 0 项是 1；把第 n 项除以前一项，可得 <code>f(x,n)=f(x,n-1)×(-x²)/(2n(2n-1))</code>，无需分别求幂和阶乘。先有递归出口 n=0，再根据前一项求当前项。主程序从 n=0 开始，累加绝对值不小于 0.00001 的项。输入 2 时，逐项为 1、-2、2/3、-4/45……</p>
+<p>原题公式按 PDF 原页恢复：</p>
+<p>余弦级数：cos x = 1 − x²/2! + x⁴/4! − x⁶/6! + ⋯ + (−1)ⁿx²ⁿ/(2n)! + ⋯。</p>
+<p>题目要求递归方法 <code>float f(float x, int n)</code> 求通项，<code>main</code> 调用它求余弦，精度 0.00001。PDF 原示例输入 2.0，输出 <code>cos(2.0) = -0.4161552</code>。</p>
+<h3>完整参考实现：Cosx.java</h3>
+<pre><code class="language-java">import java.util.Scanner;
+
+public class Cosx {
+    public static float f(float x, int n) {
+        if (n == 0) return 1.0f;
+        return f(x, n - 1) * (-x * x) / (2.0f * n * (2 * n - 1));
+    }
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print(&quot;请输入弧度值：&quot;);
+        float x = sc.nextFloat();
+        float sum = 0.0f;
+        int n = 0;
+        float term = f(x, n);
+        while (Math.abs(term) &gt;= 0.00001f) {
+            sum += term;
+            term = f(x, ++n);
+        }
+        System.out.println(&quot;cos(&quot; + x + &quot;) = &quot; + sum);
+    }
+}
+</code></pre>
+<h3>一次 Java 21 实测输出</h3>
+<pre><code class="language-text">请输入弧度值：cos(2.0) = -0.4161552
+</code></pre>
+<h3>易错点与边界</h3>
+<p>x 必须是弧度；<code>2n</code> 写成 Java 表达式 <code>2*n</code>；递归要有出口。文件给出的 0.00001 是“项的大小”停止准则；在交错且尾项递减条件下可据首个舍弃项估计截断误差，但 float 舍入及大输入时的抵消、溢出会影响最终精度，不能无条件保证所有 float 输入误差都小于 0.00001。每项重新递归计算会重复工作；如果不受题目要求，可用循环保留上一项提高效率。</p>
+<hr />
+<h2 id="c4-q2">2017 年第 2 题：Teacher 类</h2>
+<h3>原题</h3>
+<pre><code class="language-text">题目： 编写一个 Teacher 类，该类有 4 个私有属性，分别为 name 、age 、
+education 、position ，除 age 属性的类型为 int 外，其余属性的类型均为
+String ，为该类定义一个带 4 个参数的构造器，对其属性进行初始化；为
+Teacher 类的私有属性提供必要的访问方法（getXXX 、setXXX ）；Teacher 类
+还有一个名为 introduction() 的公有方法，该方法返回一个包含 Teacher 所有
+属性信息的字符串，具体形式为：“大家好！我是 XXX，我今年 XXX 岁，学历
+XXX，目前职位是 XXX”。另外编写一个名为 TeacherTest 的主类，在其 main
+方法中创建 1 个 Teacher 类的对象，调用该对象的 introduction() 方法，并将
+返回结果输出到命令控制台。
+</code></pre>
+<h3>题意拆解</h3>
+<p>先用 private 字段表达对象状态，通过四参构造器初始化；再为每个字段提供 get/set。introduction 的职责是返回字符串，打印由 main 的 println 完成。<code>this.name</code> 是字段，右侧 <code>name</code> 是形参。</p>
+<h3>完整参考实现：TeacherTest.java</h3>
+<pre><code class="language-java">class Teacher {
+    private String name;
+    private int age;
+    private String education;
+    private String position;
+    public Teacher(String name, int age, String education, String position) {
+        this.name = name; this.age = age;
+        this.education = education; this.position = position;
+    }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    public int getAge() { return age; }
+    public void setAge(int age) { this.age = age; }
+    public String getEducation() { return education; }
+    public void setEducation(String education) { this.education = education; }
+    public String getPosition() { return position; }
+    public void setPosition(String position) { this.position = position; }
+    public String introduction() {
+        return &quot;大家好！我是&quot; + name + &quot;，我今年&quot; + age + &quot;岁，学历&quot; + education + &quot;，目前职位是&quot; + position;
+    }
+}
+public class TeacherTest {
+    public static void main(String[] args) {
+        Teacher teacher = new Teacher(&quot;李明&quot;, 35, &quot;博士&quot;, &quot;副教授&quot;);
+        System.out.println(teacher.introduction());
+    }
+}
+</code></pre>
+<h3>一次 Java 21 实测输出</h3>
+<pre><code class="language-text">大家好！我是李明，我今年35岁，学历博士，目前职位是副教授
+</code></pre>
+<h3>易错点与边界</h3>
+<p>构造器没有返回类型；<code>introduction()</code> 返回 String，而不是在方法里只打印；年龄是 int，其余属性为 String。题目未要求额外验证年龄或学历，代码按题目演示。</p>
+<hr />
+<h2 id="c4-q3">2017 年第 3 题：Animal、Pet、Cat、Fish</h2>
+<h3>原题</h3>
+<pre><code class="language-text">题目：
+① 给出图（2）中 3 个类和 1 个接口的实现代码：
+
+    Animal 类：#legs: int ，#Animal(legs: int) ，#walk(): String （返
+  回“这个动物用 XXX 条腿走路”），+getLegs(): int 。
+
+    &lt;&lt;interface&gt;&gt; Pet ：+play(): String 。
+
+    Cat 类（继承 Animal 、实现 Pet ）：-name: String ，+Cat(legs: int,
+    name: String) ，+getName(): String ，+play(): String （返回“XXX 爱
+  好抓老鼠”）。
+
+    Fish 类（继承 Animal 、实现 Pet ）：-name: String ，+Fish(legs: int,
+    name: String) ，+getName(): String ，+play(): String （返回“XXX 爱
+  好游泳”）。
+
+② 在主类 TestAnimal 的 main 方法中，创建一个类型为 Animal 、长度为 2 的
+数组，使数组的第 1 个元素引用一只名为“豆豆”的猫，数组的第 2 个元素引用一条
+名为“蓝宝石”的鱼。最后用 for 循环遍历该数组，向命令控制台输出分别调用数组
+元素 walk() 方法和 play() 方法的执行结果。
+</code></pre>
+<h3>题意拆解</h3>
+<p>父类统一保存腿数，Cat 与 Fish 用 <code>extends</code> 继承 Animal、用 <code>implements</code> 实现 Pet。数组声明为 Animal[]，保存两种子类。编译期只凭 Animal 引用能直接调用 Animal 可访问方法；由于 Animal 没声明 play，先通过 instanceof 判断，再转换为 Pet 调用。</p>
+<h3>完整参考实现：TestAnimal.java</h3>
+<pre><code class="language-java">interface Pet { String play(); }
+class Animal {
+    protected int legs;
+    protected Animal(int legs) { this.legs = legs; }
+    protected String walk() { return &quot;这个动物用&quot; + legs + &quot;条腿走路&quot;; }
+    public int getLegs() { return legs; }
+}
+class Cat extends Animal implements Pet {
+    private String name;
+    public Cat(int legs, String name) { super(legs); this.name = name; }
+    public String getName() { return name; }
+    @Override public String play() { return name + &quot;爱好抓老鼠&quot;; }
+}
+class Fish extends Animal implements Pet {
+    private String name;
+    public Fish(int legs, String name) { super(legs); this.name = name; }
+    public String getName() { return name; }
+    @Override public String play() { return name + &quot;爱好游泳&quot;; }
+}
+public class TestAnimal {
+    public static void main(String[] args) {
+        Animal[] animals = {new Cat(4, &quot;豆豆&quot;), new Fish(0, &quot;蓝宝石&quot;)};
+        for (Animal animal : animals) {
+            System.out.println(animal.walk());
+            if (animal instanceof Pet) System.out.println(((Pet) animal).play());
+        }
+    }
+}
+</code></pre>
+<h3>一次 Java 21 实测输出</h3>
+<pre><code class="language-text">这个动物用4条腿走路
+豆豆爱好抓老鼠
+这个动物用0条腿走路
+蓝宝石爱好游泳
+</code></pre>
+<h3>易错点与边界</h3>
+<p>UML 的 <code>#</code>、<code>-</code>、<code>+</code> 分别是 protected、private、public。Pet 的方法隐式 public，实现方法也必须 public。示例所有类型放同一个包，所以测试类可以调用 protected 的 walk；跨包非子类不能照此调用。鱼显示 0 条腿是按给定通用 walk 规则执行。</p>
+<hr />
+<h2 id="c5-q1">2018 年第 1 题：Person 与 Student</h2>
+<h3>原题</h3>
+<pre><code class="language-text">题目： 设计一个 Person 类（非主类），仅有两个域 name 和 age 且是非静态和
+私有的（分别为 String 和 int 类型），仅有一个构造器，仅有一个方法且是对
+Object 类中 toString 方法的改写，以一个字符串形式返回这两个非静态域的取
+值。再设计一个 Student 类（非主类），是 Person 类的子类，其中仅定义一个
+构造器，仅定义一个域 dept 且是非静态和私有的（String 类型），仅定义一个
+方法且是对 Object 类中 toString 方法的改写，以一个字符串形式返回所有非
+静态域的取值。最后设计一个 Test 类，仅有一个成员即 main 方法，其中创建一
+个 name 、age 取值分别为 LiPing 和 18 的 Person 对象并输出，再创建一个
+name 、age 、dept 取值分别为 Mary 、20 、Computer 的 Student 对象并输
+
+出。
+</code></pre>
+<h3>题意拆解</h3>
+<p>题目限制 Person 只有两个字段、一个构造器及一个重写方法，故不额外添加 getter。Student 不能直接读取父类 private 字段，但可以调用 <code>super.toString()</code> 获得父类输出，再拼接自己的 dept。println 对非 null 对象会使用其字符串表示。</p>
+<h3>完整参考实现：Test.java</h3>
+<pre><code class="language-java">class Person {
+    private String name;
+    private int age;
+    public Person(String name, int age) { this.name = name; this.age = age; }
+    @Override public String toString() { return &quot;name=&quot; + name + &quot;, age=&quot; + age; }
+}
+class Student extends Person {
+    private String dept;
+    public Student(String name, int age, String dept) { super(name, age); this.dept = dept; }
+    @Override public String toString() { return super.toString() + &quot;, dept=&quot; + dept; }
+}
+public class Test {
+    public static void main(String[] args) {
+        Person person = new Person(&quot;LiPing&quot;, 18);
+        Student student = new Student(&quot;Mary&quot;, 20, &quot;Computer&quot;);
+        System.out.println(person);
+        System.out.println(student);
+    }
+}
+</code></pre>
+<h3>一次 Java 21 实测输出</h3>
+<pre><code class="language-text">name=LiPing, age=18
+name=Mary, age=20, dept=Computer
+</code></pre>
+<h3>易错点与边界</h3>
+<p>Object.toString 是 public，重写时必须保持 public，返回 String、参数为空。不要写成 <code>toString(String)</code>，那是重载；不要将父类私有字段设为 protected 来绕开题意。</p>
+<hr />
+<h2 id="c5-q2">2018 年第 2 题：图像与接口 I</h2>
+<h3>原题</h3>
+<pre><code class="language-text">题目： 设计并实现一个类 Image ，这是一个基类，包括两个基本属性，分别是图
+像的宽度 width 和高度 height （都为 int 类型）。Image 类有三个子类，分别
+是二值图像类 BinaryImage 、灰度图像类 GreyImage 和彩色图像类
+ColorImage ，每个类都定义了方法 int calSize() ，用来计算存储相应图像所需
+要的空间（单位 bit）。为每个类仅提供一个构造器，且带参数，利用它给各类的实
+例变量赋值。进一步的要求是，BinaryImage 、GreyImage 和 ColorImage 类都
+
+实现了接口 I ，接口 I 中对 calSize() 方法进行了声明。使 Image 类成为主
+类，在主方法中分别创建 BinaryImage 、GreyImage 和 ColorImage 类的对象
+（属性值任意），调用 calSize() 分别得到这三个图像所需要的存储空间并输出。
+（提示：像素总数为 width * height ，BinaryImage 每像素 1 bit，GreyImage
+每像素 1 字节 = 8 bit，ColorImage 每像素 3 字节 = 24 bit）。
+</code></pre>
+<h3>题意拆解</h3>
+<p>100×200 共 20000 像素。分别乘 1、8、24 bit/像素，得到 20000、160000、480000 bit。父类统一保存宽高，三个具体子类各自实现 I 中的 public calSize。<code>I[]</code> 中按实际对象分派各自的计算方法。</p>
+<h3>完整参考实现：Image.java</h3>
+<pre><code class="language-java">interface I { int calSize(); }
+public class Image {
+    protected int width;
+    protected int height;
+    public Image(int width, int height) { this.width = width; this.height = height; }
+    public static void main(String[] args) {
+        I[] images = {new BinaryImage(100, 200), new GreyImage(100, 200), new ColorImage(100, 200)};
+        for (I image : images) System.out.println(image.getClass().getSimpleName() + &quot;：&quot; + image.calSize() + &quot; bit&quot;);
+    }
+}
+class BinaryImage extends Image implements I {
+    public BinaryImage(int width, int height) { super(width, height); }
+    @Override public int calSize() { return width * height; }
+}
+class GreyImage extends Image implements I {
+    public GreyImage(int width, int height) { super(width, height); }
+    @Override public int calSize() { return width * height * 8; }
+}
+class ColorImage extends Image implements I {
+    public ColorImage(int width, int height) { super(width, height); }
+    @Override public int calSize() { return width * height * 24; }
+}
+</code></pre>
+<h3>一次 Java 21 实测输出</h3>
+<pre><code class="language-text">BinaryImage：20000 bit
+GreyImage：160000 bit
+ColorImage：480000 bit
+</code></pre>
+<h3>易错点与边界</h3>
+<p>图片空间单位是 bit，1 字节为 8 bit。Image 只有带参构造器，因此子类必须显式 <code>super(width,height)</code>。题目说“每个类”有 calSize，原整理资料的示例只在三个图像子类实现；若将该短语解释为也要求 Image 声明方法，应让 Image 声明抽象 calSize 并按允许的设计调整为 abstract，或向老师确认基类应如何定义；本解沿用文件的具体类设计，不暗设基类像素格式。此题签名要求 int，大尺寸计算可能溢出，实际系统可在允许变更类型时用 long。</p>
+<hr />
+<h2 id="c5-q3">2018 年第 3 题：图像 UML 类图</h2>
+<h3>原题</h3>
+<pre><code class="language-text">题目： 利用 UML 类图表达第 2 题的设计。
+
+【本题引用的上一题题干】
+题目： 设计并实现一个类 Image ，这是一个基类，包括两个基本属性，分别是图
+像的宽度 width 和高度 height （都为 int 类型）。Image 类有三个子类，分别
+是二值图像类 BinaryImage 、灰度图像类 GreyImage 和彩色图像类
+ColorImage ，每个类都定义了方法 int calSize() ，用来计算存储相应图像所需
+要的空间（单位 bit）。为每个类仅提供一个构造器，且带参数，利用它给各类的实
+例变量赋值。进一步的要求是，BinaryImage 、GreyImage 和 ColorImage 类都
+
+实现了接口 I ，接口 I 中对 calSize() 方法进行了声明。使 Image 类成为主
+类，在主方法中分别创建 BinaryImage 、GreyImage 和 ColorImage 类的对象
+（属性值任意），调用 calSize() 分别得到这三个图像所需要的存储空间并输出。
+（提示：像素总数为 width * height ，BinaryImage 每像素 1 bit，GreyImage
+每像素 1 字节 = 8 bit，ColorImage 每像素 3 字节 = 24 bit）。
+</code></pre>
+<h3>题意拆解</h3>
+<p>题目引用上一题：把 Image、三个图像子类以及接口 I 一起画出。实线空心三角箭头指向父类表示继承；虚线空心三角箭头指向接口表示实现。成员前 <code>#</code> 是 protected、<code>+</code> 是 public，方法列出参数类型和返回类型。</p>
+<p><img alt="UML 类与关系图" src="uml-code-b-1.svg" /></p>
+<h3>示例输出</h3>
+<p>本题要求绘制类图，不产生程序输出；图中设计对应上一题的代码和输出。</p>
+<h3>易错点与边界</h3>
+<p>不要把 implements 画成类与类的继承；静态 main 在传统 UML 中使用下划线标识。继承的宽高不必在每个子类重复画出。基类是否应声明 calSize 的题干歧义见上一题说明。</p>
+<hr />
+<h2 id="c6-q1">2020 年第 1 题：奇偶级数</h2>
+<h3>原题</h3>
+<pre><code class="language-text">编写一个函数，当参数 n 为偶数时，返回 1/2 + 1/4 + ⋯ + 1/n 的结果；当参数 n 为奇数时，返回 1/1 + 1/3 + ⋯ + 1/n 的结果。
+</code></pre>
+<h3>题意拆解</h3>
+<p>根据奇偶选择起点：偶数从 2 开始，奇数从 1 开始；之后步长都为 2，累加直到 n。n=6 时加 1/2+1/4+1/6；n=5 时加 1+1/3+1/5。</p>
+<p>原题分式按 PDF 原页恢复：n 为偶数时求 <code>1/2 + 1/4 + ⋯ + 1/n</code>；n 为奇数时求 <code>1/1 + 1/3 + ⋯ + 1/n</code>。</p>
+<h3>完整参考实现：SeriesSum.java</h3>
+<pre><code class="language-java">public class SeriesSum {
+    public static double calcSum(int n) {
+        double sum = 0.0;
+        int start = n % 2 == 0 ? 2 : 1;
+        for (int i = start; i &lt;= n; i += 2) sum += 1.0 / i;
+        return sum;
+    }
+    public static void main(String[] args) {
+        System.out.println(&quot;n=6：&quot; + calcSum(6));
+        System.out.println(&quot;n=5：&quot; + calcSum(5));
+    }
+}
+</code></pre>
+<h3>一次 Java 21 实测输出</h3>
+<pre><code class="language-text">n=6：0.9166666666666666
+n=5：1.5333333333333332
+</code></pre>
+<h3>易错点与边界</h3>
+<p>使用 <code>1.0/i</code> 进行浮点除法；<code>1/i</code> 先做整数除法，i 大于 1 时得到 0。原题未说明 n≤0，本示例的循环对其返回 0；实际使用时应先约定输入范围，不能把这一约定误认为原题已给出。</p>
+<hr />
+<h2 id="c6-q2">2020 年第 2 题：Point 距离</h2>
+<h3>原题</h3>
+<pre><code class="language-text">题目： 定义一个名为 Point 的类，该类中有 2 个表示坐标的私有浮点数变量，分
+别为 x 和 y ；该类中有一个构造器，含有两个形参用于初始化点中的 x 坐标和
+y 坐标。定义一个方法求任意两点之间的距离。重写 Object 类中的 toString
+方法，可以得到点的坐标信息。建立一个测试类 TestPoint ，含有一个主函数，
+在此主函数中创建两个点，输出这两个点的信息，并计算这两个点的距离。
+</code></pre>
+<h3>题意拆解</h3>
+<p>两个坐标差分别是 3、4；由勾股定理得到 √(3²+4²)=5。distance 写成实例方法，调用对象为起点，参数 other 是另一点；toString 用于展示坐标。</p>
+<h3>完整参考实现：TestPoint.java</h3>
+<pre><code class="language-java">class Point {
+    private double x, y;
+    public Point(double x, double y) { this.x = x; this.y = y; }
+    public double distance(Point other) {
+        double dx = x - other.x, dy = y - other.y;
+        return Math.sqrt(dx * dx + dy * dy);
+    }
+    @Override public String toString() { return &quot;(&quot; + x + &quot;, &quot; + y + &quot;)&quot;; }
+}
+public class TestPoint {
+    public static void main(String[] args) {
+        Point a = new Point(1, 2), b = new Point(4, 6);
+        System.out.println(&quot;点 a：&quot; + a);
+        System.out.println(&quot;点 b：&quot; + b);
+        System.out.println(&quot;距离：&quot; + a.distance(b));
+    }
+}
+</code></pre>
+<h3>一次 Java 21 实测输出</h3>
+<pre><code class="language-text">点 a：(1.0, 2.0)
+点 b：(4.0, 6.0)
+距离：5.0
+</code></pre>
+<h3>易错点与边界</h3>
+<p>不要把距离写成 <code>dx+dy</code>；<code>Math.sqrt</code> 返回 double。重写 Object.toString 要 public，且无参数。对 null 或极大数值的行为题目未规定，此处按给定正常点进行示范。</p>
+<hr />
+<h2 id="c6-q3">2020 年第 3 题：形状 UML 与实现</h2>
+<h3>原题</h3>
+<pre><code class="language-text">题目： 设计一个形状抽象类 Shape ，含有求周长和求面积两个抽象方法。形状类
+的子类：Rect （矩形）、Circle （圆形）。Rect 类的子类：Square （正方形）。
+
+不同的子类有不同的计算周长和面积的方法。
+(1) 用类图表示以上内容；(2) 将以上内容用代码实现。
+</code></pre>
+<h3>题意拆解</h3>
+<p>先建立父类和抽象行为，再分别实现矩形、圆。正方形是本题要求的 Rect 子类，构造时把同一 side 传给父类的宽和高，直接继承矩形公式。通过 Shape[] 调用统一接口，运行期选择各对象对应方法。</p>
+<p><img alt="UML 类与关系图" src="uml-code-b-2.svg" /></p>
+<h3>完整参考实现：TestShape.java</h3>
+<pre><code class="language-java">abstract class Shape {
+    public abstract double getPerimeter();
+    public abstract double getArea();
+}
+class Rect extends Shape {
+    protected double width, height;
+    public Rect(double width, double height) { this.width = width; this.height = height; }
+    @Override public double getPerimeter() { return 2 * (width + height); }
+    @Override public double getArea() { return width * height; }
+}
+class Square extends Rect {
+    public Square(double side) { super(side, side); }
+}
+class Circle extends Shape {
+    private double radius;
+    public Circle(double radius) { this.radius = radius; }
+    @Override public double getPerimeter() { return 2 * Math.PI * radius; }
+    @Override public double getArea() { return Math.PI * radius * radius; }
+}
+public class TestShape {
+    public static void main(String[] args) {
+        Shape[] shapes = {new Rect(4, 6), new Square(5), new Circle(3)};
+        for (Shape s : shapes)
+            System.out.printf(&quot;%s 周长=%.4f 面积=%.4f%n&quot;, s.getClass().getSimpleName(), s.getPerimeter(), s.getArea());
+    }
+}
+</code></pre>
+<h3>一次 Java 21 实测输出</h3>
+<pre><code class="language-text">Rect 周长=20.0000 面积=24.0000
+Square 周长=20.0000 面积=25.0000
+Circle 周长=18.8496 面积=28.2743
+</code></pre>
+<h3>易错点与边界</h3>
+<p>矩形周长 <code>2(w+h)</code>、面积 <code>wh</code>；圆周长 <code>2πr</code>、面积 <code>πr²</code>。不要把 Square 错画为 Circle 的子类。示例没有提供改变宽高的 setter，因此不会从外部破坏正方形等边条件；如果日后加入独立 setter，需重新考虑继承设计。</p>
+<hr />
+<h2 id="c6-q4">2020 年第 4 题：Flyable 接口</h2>
+<h3>原题</h3>
+<pre><code class="language-text">题目： 设计一个可飞行的接口 Flyable ，含有一个方法 fly() 。鸟类（Bird ）
+和昆虫（Insect ）都具有飞行的功能，写程序实现该功能，并编写测试类测试各
+方法。
+</code></pre>
+<h3>题意拆解</h3>
+<p>接口只说明具有 fly 这一能力；Bird 和 Insect 各自提供实现。将两者放入 Flyable 数组后，统一通过接口引用调用，各对象仍执行自己的实现。</p>
+<h3>完整参考实现：TestFlyable.java</h3>
+<pre><code class="language-java">interface Flyable { void fly(); }
+class Bird implements Flyable {
+    @Override public void fly() { System.out.println(&quot;鸟儿飞翔&quot;); }
+}
+class Insect implements Flyable {
+    @Override public void fly() { System.out.println(&quot;昆虫飞翔&quot;); }
+}
+public class TestFlyable {
+    public static void main(String[] args) {
+        Flyable[] flyers = {new Bird(), new Insect()};
+        for (Flyable flyer : flyers) flyer.fly();
+    }
+}
+</code></pre>
+<h3>一次 Java 21 实测输出</h3>
+<pre><code class="language-text">鸟儿飞翔
+昆虫飞翔
+</code></pre>
+<h3>易错点与边界</h3>
+<p>类用 implements，接口方法隐式 public abstract，具体实现方法必须 public。<code>new Flyable()</code> 无法直接创建接口实例；这里创建的是实现类对象，再进行接口向上转型。</p>
+<hr /></main></body></html>

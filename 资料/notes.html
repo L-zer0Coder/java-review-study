@@ -1,0 +1,227 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Java 原题与解析</title><style>body{margin:0;background:#f0f5f2;color:#172e39;font:16px/1.85 'Microsoft YaHei',system-ui,sans-serif}main{max-width:900px;margin:30px auto;background:#fff;padding:36px;border:1px solid #d7e3df;border-radius:14px}h1,h2,h3{line-height:1.4;color:#163b40}h2{padding-top:25px;border-top:1px solid #d7e3df}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f9f7;padding:18px;border-radius:8px}code{font-family:Consolas,monospace}a{color:#147e75}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{padding:7px;border:1px solid #d7e3df}@media(max-width:600px){main{margin:0;padding:20px;border:0}}</style></head><body><main><p><a href="../index.html">← 返回练习页</a></p><h1>Java 面向对象复习笔记（第一版）</h1>
+<p>深入阅读： <a href="course-environment-arrays.html">开发环境与方法数组</a> · <a href="course-classes.html">类、对象与封装</a> · <a href="course-inheritance.html">继承、多态与接口</a></p>
+<p>以文件夹现有课件和题目为线索，按 Java 21 组织。这是一份考前总览；深入学习请结合另外三份带课件页码索引的章节详解。原课件为扫描页，自动识别可能出现错字或遗漏；遇到关键代码和图片时应回到对应原页核对。</p>
+<p><img alt="Java 运行、引用与同步三幅关系图" src="学习图解.svg" /></p>
+<h2>1. Java 程序怎么运行（课 0，课 1）</h2>
+<pre><code class="language-text">人写 Hello.java ──javac──&gt; Hello.class（字节码）
+                                │
+                ┌───────────────┼───────────────┐
+             Windows JVM     Linux JVM       macOS JVM
+</code></pre>
+<p>JDK 是开发工具包，包含编译器等开发工具与运行所需组件；JVM 是执行字节码的抽象计算机。JRE 常用来指运行环境，现代 JDK 的具体分发目录不一定再单独提供独立 JRE。跨平台的核心是不同平台各自实现兼容 JVM，程序依赖的本地库、文件路径、字符编码和 JVM 版本仍可能影响可移植性。</p>
+<p>基本流程：<code>javac Hello.java</code> 编译；<code>java Hello</code> 按类名启动。Java 也有其他源文件启动方式，考试如果明确要求传统两步流程，就按两步回答。<code>public class Hello</code> 的普通源文件名通常应为 <code>Hello.java</code>。程序入口一般写 <code>public static void main(String[] args)</code>；<code>static</code> 让启动器不必先创建该类实例。</p>
+<h2>2. 类型、表达式和控制流程（综合作业；补充 100 题）</h2>
+<h3>2.1 数值类型和默认值</h3>
+<p>Java 的 int 是 32 位有符号整数，long 是 64 位；float、double 是浮点类型；char 是 16 位 UTF-16 码元；boolean 不能与整数自动互转。整数除以整数会截去小数部分，例如 <code>5/2</code> 是 2，而 <code>5/2.0</code> 是 2.5。整数溢出按类型位宽回绕，<code>Integer.MAX_VALUE + 1</code> 得 <code>Integer.MIN_VALUE</code>，不会自动抛异常。</p>
+<p>字段和数组元素有默认值；局部变量在读取前必须确定已经赋值。<code>float f = 2.5</code> 不合法，因为 2.5 默认 double；写 <code>2.5f</code>。<code>char c='A'+2</code> 可以编译，是因为结果是范围内的编译期整数常量；把其中 2 换成普通 int 变量就不能直接赋给 char。</p>
+<h3>2.2 求值顺序和短路</h3>
+<p>表达式按 Java 规定求值；不要因为数学代数里可以交换就随意改变有副作用表达式的顺序。<code>i++</code> 先产生旧值再增加，<code>++i</code> 先增加再产生新值。<code>i=i++</code> 先取旧值、内部自增，再将旧值赋回 i，最终数值不变。</p>
+<p>布尔 <code>&amp;&amp;</code>、<code>||</code> 会短路；布尔 <code>&amp;</code>、<code>|</code> 会计算两边。检查空值常用 <code>x != null &amp;&amp; x.length() &gt; 0</code>：前者为假时后者不执行。<code>switch</code> 传统冒号形式若省略 break 可能穿透到下一个分支；Java 21 的箭头形式不同，应按题目写法分析。<code>continue label</code> 转向指定外层循环的下一轮，不只是跳过当前内层的一步。</p>
+<h2>3. 方法、数组与参数（课 3）</h2>
+<p>方法声明由修饰符、返回类型、方法名、参数和方法体等组成。入门题里的方法签名通常比较方法名与形参类型列表；只改变返回类型不能构成重载。重载发生在同名不同参数的方法之间；调用时由编译期类型参与选择。</p>
+<p><strong>Java 一律按值传参。</strong>基本类型复制数值；引用类型复制引用值。副本和原引用可以指向同一对象，所以通过副本修改对象内容，外面看得到；若给形参重新赋一个新引用，外面的变量不跟着改。</p>
+<pre><code class="language-text">调用前       a ─────→ [1, 2] ←───── 形参副本
+修改元素     a ─────→ [9, 2] ←───── 形参副本
+形参重赋值   a ─────→ [9, 2]        形参副本 ─→ [7]
+</code></pre>
+<p>数组长度创建后固定，<code>arr.length</code> 是字段，不带括号；字符串长度是 <code>s.length()</code>。二维数组是数组的数组，各行长度可以不同，遍历时用 <code>a[i].length</code>，不要假定每一行一样长。<code>Arrays.toString(a)</code> 可打印一维数组内容，多维数组可用 <code>Arrays.deepToString(a)</code>。</p>
+<p>递归要有能达到的终止条件，且每次调用都应向终止条件靠近；否则可能耗尽线程栈。常见数组反转从两端向中间交换；冒泡排序每轮比较相邻元素，交换后把较大值逐步移向末尾。</p>
+<h2>4. 类、对象、构造器和封装（课 4、课 4.2、课 4.3）</h2>
+<p>类描述状态和行为，对象是具体实例。实例字段属于对象；static 字段属于已加载的类，多个对象共享。静态方法没有隐含当前对象，不能直接使用 this，也不能直接访问需要实例的成员。</p>
+<p>构造器名与类名相同，没有返回类型。没有声明任何构造器时才会自动得到默认构造器；一旦自行声明带参构造器，就不会再自动补无参构造器。Java 21 中 <code>this(...)</code> 或 <code>super(...)</code> 的显式构造器调用必须在该构造器首条语句；<code>this(...)</code> 委托同类另一个构造器，<code>super(...)</code> 调父类构造器。</p>
+<p>封装不是机械地给每个字段加 getter/setter，而是让对象控制有效状态。例如 <code>sell(n)</code> 先验证数量和库存，再决定是否扣减。将字段设为 private 可阻止外部绕过规则直接写入。</p>
+<p>访问范围常用表（假设声明类型本身可访问）：</p>
+<table>
+<thead>
+<tr>
+<th>修饰符</th>
+<th>本类</th>
+<th>同包其他类</th>
+<th>不同包子类</th>
+<th>不同包非子类</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>private</td>
+<td>是</td>
+<td>否</td>
+<td>否</td>
+<td>否</td>
+</tr>
+<tr>
+<td>不写</td>
+<td>是</td>
+<td>是</td>
+<td>否</td>
+<td>否</td>
+</tr>
+<tr>
+<td>protected</td>
+<td>是</td>
+<td>是</td>
+<td>有条件</td>
+<td>否</td>
+</tr>
+<tr>
+<td>public</td>
+<td>是</td>
+<td>是</td>
+<td>是</td>
+<td>是</td>
+</tr>
+</tbody>
+</table>
+<p>跨包子类访问 protected 实例成员时还受访问表达式的类型限制，不能认为拿任意父类对象都能通过该引用访问。嵌套类、模块边界等还有额外规则，不能仅靠这张入门表解决所有情形。</p>
+<p><code>==</code> 比较引用时判断是否同一对象；<code>equals</code> 由对象类型决定相等语义。重写 equals 时必须遵守相等对象具有相同 hashCode 的契约，否则 HashSet/HashMap 可能表现不符合预期；反过来 hashCode 相同并不意味着 equals 一定为 true。</p>
+<h2>5. 继承、重写和多态（课 5、课 5.2、课 5.3）</h2>
+<p>继承表达“子类是一种父类”；不是所有复用代码的场景都应继承，例如汽车有发动机更适合组合。Java 类至多有一个直接父类，但一个类可实现多个接口。父类的 private 成员不能被子类直接访问；构造器不会被继承，但子类构造器会调用父类构造器完成父类部分初始化。</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>重载 overload</th>
+<th>重写 override</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心</td>
+<td>同名、参数列表不同</td>
+<td>子类为可重写的继承实例方法提供新实现</td>
+</tr>
+<tr>
+<td>选择</td>
+<td>编译期按声明类型和适用性</td>
+<td>选定签名后，运行期按实际对象动态分派</td>
+</tr>
+<tr>
+<td>约束</td>
+<td>不能仅靠返回类型区分</td>
+<td>访问权限不能更窄；返回类型可协变；受检异常不能扩大</td>
+</tr>
+</tbody>
+</table>
+<p>字段与静态方法不参与实例方法式的动态重写：通常依据引用的声明类型选择。<code>Parent p = new Child()</code> 中，调用重写实例方法可执行 Child 版本，但访问同名字段或通过引用访问静态方法时要按对应规则判断。<code>instanceof</code> 检查实际对象是否属于目标类型；对 null 得 false。不兼容的向下转型可能在运行时抛 ClassCastException，部分完全不可能的转换则编译期就禁止。</p>
+<p>初始化可按“父类静态 → 子类静态；父类实例初始化与构造 → 子类实例初始化与构造”的顺序建立初步模型。静态初始化通常在类初始化时一次完成；每次 new 都有各自实例初始化。父类构造器调用可重写方法时，动态分派可能提前进入子类，而子类字段初始化尚未执行，这是常见难题。</p>
+<p>final 类不可继承，final 方法不可重写，final 变量不能再次赋值。final 引用不能改指其他对象，但引用指向的数组或可变对象内容未必不可修改。抽象类不能直接实例化，但可以有构造器、字段、具体方法，也可以没有抽象方法；未实现所有抽象方法的子类仍须声明 abstract。</p>
+<h2>6. 接口（课 6）</h2>
+<p>接口定义类型和能力契约，类使用 implements 实现，一个接口可 extends 多个接口。接口字段隐式 public static final；引用常量本身不可重赋值，但其指向对象可否改变要另看对象类型。</p>
+<p>普通接口抽象方法隐式 public abstract，实现方法必须 public；Java 21 接口还可有 default 实例方法、static 方法和 private 辅助方法，因此“接口里所有方法都是抽象方法”已经不成立。一个类若同时继承两个无关接口冲突的同签名默认方法，需要显式解决冲突，可在合适条件下使用 <code>接口名.super.方法()</code>。</p>
+<p>抽象类可以包含实例状态和构造器，并共享部分实现；接口适合统一表达能力。两者都可作为引用类型。接口方法的重写仍受访问权限、返回类型和受检异常约束。</p>
+<h2>7. 异常、字符串和线程（题库与综合作业补充）</h2>
+<p>Throwable 下有 Error 和 Exception；Exception 下的 RuntimeException 及其子类属于非受检异常，其他符合规则的 Exception 子类通常是受检异常。受检异常若能从方法传播，通常必须捕获或在方法头声明。多重 catch 的备选类型不能互为父子类；多个 catch 应将更具体的异常放在较宽泛类型之前。</p>
+<p>try 中执行 <code>return x</code> 时先计算返回值，再执行 finally；finally 正常完成后返回先前结果。finally 本身如果 return 或抛异常，会改变原来的完成方式。平常应避免在 finally 中 return，因为它会掩盖先前返回或异常。</p>
+<p>String 不可变，concat、toUpperCase 等返回结果，未赋回原变量就不会改变该变量指向的内容。StringBuilder 可变，append 通常修改自身。字符串内容比较用 equals；常量表达式拼接、运行期拼接与 intern 涉及引用相同性，不能用 <code>==</code> 替代一般的内容比较。</p>
+<p><code>run()</code> 是普通方法调用；<code>start()</code> 启动新线程。<code>join()</code> 可让调用者等待目标线程结束；sleep 暂停当前线程，不自动释放已有监视器锁。多个线程保护共享变量时，检查和修改要放在使用同一把锁的临界区中。<code>wait()</code> 须在持有对应对象监视器时调用；<code>notify()</code> 不会立刻把锁交给被唤醒的线程。</p>
+<h2>8. 做题时的通用顺序</h2>
+<ol>
+<li>先判断代码能否编译：类型、可访问性、方法签名、受检异常、是否可达等。</li>
+<li>能编译后再逐行判断：哪些表达式执行、值如何变化、对象实际类型是什么。</li>
+<li>遇到多个对象画引用箭头；遇到继承分别标出声明类型和实际类型；遇到线程画共享对象和锁。</li>
+<li>区分“题目的课堂意图”与语言规范：选项不完整或存在多个正确答案时，写明条件，不强行背错结论。</li>
+</ol>
+<p>规范参考：<a href="https://docs.oracle.com/javase/specs/jls/se21/html/index.html">Java SE 21 语言规范</a>、<a href="https://docs.oracle.com/en/java/javase/21/docs/api/">Java SE 21 API</a>。</p>
+<h2>9. 通过代码跟踪真正理解三个难点</h2>
+<h3>9.1 形参引用：改内容与换指向</h3>
+<pre><code class="language-java">static void edit(int x, int[] a) {
+    x = 9;                // 修改基本类型形参的副本
+    a[0] = 9;             // 通过副本访问同一个数组，修改数组内容
+    a = new int[]{5, 6};  // 只改变形参副本的指向
+}
+
+int x = 1;
+int[] a = {1, 2};
+edit(x, a);
+System.out.println(x + &quot; &quot; + a[0]); // 1 9
+</code></pre>
+<p>不要说“数组按引用传参”。更准确的是，引用本身的值被复制了一份；两个引用值一开始都能找到同一个数组。画图时为变量画箭头，为数组画格子：<code>a[0]=9</code> 改格子，<code>a=new...</code> 换箭头。若将 a 设为 null 后再访问 <code>a[0]</code>，会抛 NullPointerException，而不是修改外面的 a。</p>
+<h3>9.2 重载和重写要分成两次判断</h3>
+<pre><code class="language-java">class Printer {
+    void print(Object x) { System.out.println(&quot;父:Object&quot;); }
+    void print(String x) { System.out.println(&quot;父:String&quot;); }
+}
+class ColorPrinter extends Printer {
+    @Override void print(Object x) { System.out.println(&quot;子:Object&quot;); }
+}
+Printer p = new ColorPrinter();
+Object v = &quot;hello&quot;;
+p.print(v);       // 子:Object
+p.print(&quot;hello&quot;); // 父:String
+</code></pre>
+<p>第一步看编译器：<code>v</code> 声明为 Object，因此选中 Object 参数的方法；字符串字面量声明类型为 String，因此第二次选中更具体的 String 参数方法。第二步看运行时：针对已经选定的 Object 签名，实际对象是 ColorPrinter，所以调用子类重写实现。String 签名未被子类重写，于是调用继承的父类实现。</p>
+<p>如果把 <code>Object v</code> 改成 <code>String v</code>，第一步选中的签名就改变。运行时不会重新根据“v 实际放的字符串”选择重载。字段不是这种动态分派：父子类有同名字段时，通过哪个声明类型的引用访问会影响所看到的字段。</p>
+<h3>9.3 线程锁：锁住整个“检查后修改”</h3>
+<pre><code class="language-java">class Counter {
+    private int value;
+    synchronized void increment() { value++; }
+    synchronized int get() { return value; }
+}
+</code></pre>
+<p><code>value++</code> 可拆成读取、加一、写回；两个线程可能都读到 0，最后都写入 1，结果丢失一次增加。<code>synchronized</code> 让使用同一把监视器的临界区互斥，并建立相应的可见性关系。关键是<strong>相同对象、相同锁、锁住完整操作</strong>：若每个线程创建一个新的 Counter 或使用不同锁，就不构成对同一操作的互斥保护。</p>
+<p><code>sleep</code> 不释放已持有的监视器锁；<code>wait</code> 在正确持有目标对象监视器时调用，进入等待并释放该对象监视器，被通知后还要重新竞争锁。<code>join</code> 让当前线程等待目标线程结束；在无超时、未中断并正常返回的典型情形下，可在之后汇总已结束线程的结果。</p>
+<h2>10. 上机排错：按编译、运行、结果三个阶段找原因</h2>
+<p>文件夹里的《Java 上机考试常见报错整理》把易错信息按类别排列；复习时不要只背英文，要问编译器“期待什么、实际看到什么”。</p>
+<table>
+<thead>
+<tr>
+<th>常见提示</th>
+<th>首先检查</th>
+<th>一个容易忽略的原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cannot find symbol</code></td>
+<td>名称大小写、声明位置、导入和引用类型</td>
+<td>父类引用不能直接调用子类独有方法</td>
+</tr>
+<tr>
+<td><code>';' expected</code> / <code>illegal start of expression</code></td>
+<td>报错行和前一行的分号、括号、方法所在位置</td>
+<td>上一行少分号可能让下一行报错</td>
+</tr>
+<tr>
+<td><code>incompatible types</code></td>
+<td>左边目标类型与右边表达式类型</td>
+<td><code>5/2</code> 先算整数，不能靠接收变量反向改变除法</td>
+</tr>
+<tr>
+<td><code>cannot be applied to given types</code></td>
+<td>构造器或方法参数的数量、顺序和类型</td>
+<td>父类只有带参构造器却隐式调用 <code>super()</code></td>
+</tr>
+<tr>
+<td><code>non-static ... from static context</code></td>
+<td>是否需要先有对象</td>
+<td>main 是 static，不能无对象直接用实例字段</td>
+</tr>
+<tr>
+<td><code>has private access</code></td>
+<td>所在类和访问位置</td>
+<td>子类也不能直接访问父类 private 字段</td>
+</tr>
+<tr>
+<td><code>does not override</code></td>
+<td>名称大小写、参数列表、父类声明</td>
+<td><code>toString</code> 拼成 <code>tostring</code> 不构成重写</td>
+</tr>
+<tr>
+<td><code>might not have been initialized</code></td>
+<td>局部变量是否所有可能路径都已赋值</td>
+<td>成员字段有默认值不代表局部变量也有</td>
+</tr>
+<tr>
+<td><code>ArrayIndexOutOfBoundsException</code></td>
+<td>数组长度与下标</td>
+<td>长度 3 的合法下标是 0、1、2</td>
+</tr>
+<tr>
+<td><code>NullPointerException</code></td>
+<td>哪个引用为 null、发生在哪一行</td>
+<td>自动拆箱 null 也会触发空指针</td>
+</tr>
+</tbody>
+</table>
+<p>先修第一条编译错误，再重新编译；后续错误可能只是前一处错误引起的连锁反应。编译通过不等于答案正确：还要检查运行时异常、计算逻辑、输入顺序及输出格式。</p>
+<p>文件夹里的 <a href="../test.java">test.java</a> 用静态字段 count 统计构造次数；创建两个对象后输出 2，因为每次构造都会执行 count++，而 count 为类共享。<code>PingPong.java</code> 中两个 <code>new PingPong(...)</code> 当前都没有调用 <code>start()</code>，因此只创建对象而不会启动打印线程；若启用代码中被注释的 <code>start()</code>，线程进入无限循环，会不断输出，运行实验时需明确停止方式。</p></main></body></html>

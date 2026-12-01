@@ -1,0 +1,441 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Java 原题与解析</title><style>body{margin:0;background:#f0f5f2;color:#172e39;font:16px/1.85 'Microsoft YaHei',system-ui,sans-serif}main{max-width:900px;margin:30px auto;background:#fff;padding:36px;border:1px solid #d7e3df;border-radius:14px}h1,h2,h3{line-height:1.4;color:#163b40}h2{padding-top:25px;border-top:1px solid #d7e3df}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f9f7;padding:18px;border-radius:8px}code{font-family:Consolas,monospace}a{color:#147e75}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{padding:7px;border:1px solid #d7e3df}@media(max-width:600px){main{margin:0;padding:20px;border:0}}</style></head><body><main><p><a href="../index.html">← 返回练习页</a></p><h1>综合作业：编程题原题与解析</h1>
+<p>来源：面向对象编程技术_综合作业.pdf。按 Java 21 解答。</p>
+<h2 id="q1">第 1 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">1. 图书类的设计（封装、构造器、toString）
+
+设计并实现一个图书类 Book，包含以下私有属性：书名 title（String）、作者 author（String）、 ISBN
+
+编号 isbn（String）、单价 price（double，单位为元）和库存数量 stock（int）。要求：
+
+  1. 只提供一个带参数的构造器，用于初始化全部属性。
+
+ 2. 定义方法 boolean sell(int n)：卖出 n 本书。只有当 n &gt; 0 且库存足够时才扣减库存并返回 true，
+
+  否则不改变库存并返回 false。
+
+ 3. 定义方法 void discount(double rate)：按折扣率调整单价，例如 rate 为 0.8 表示打八折。 rate
+  必须满足 0 &lt; rate ≤ 1，否则单价保持不变。
+
+ 4. 改写 Object 类的 toString() 方法，返回图书的全部信息。
+
+再编写主类 BookTest，在 main 方法中：创建一本图书，书名为“Java 程序设计”，作者为“李明”，ISBN
+
+为“978-7-111-00001-2”， 单价 59.0 元，库存 10 本；先输出它的信息；然后依次卖出 3 本、卖出 20
+
+本，分别输出是否成功； 再打八折，并尝试用 1.5 的折扣率调价；最后输出图书的当前信息。
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>1. 图书：把不变量放进对象的方法</h2>
+<p>代码：<a href="综合作业代码/BookTest.java">BookTest.java</a>。<code>Book</code> 保存状态，<code>BookTest</code> 负责创建对象并调用方法。五个属性私有；唯一构造器一次初始化完整信息。<code>sell(n)</code> 先判断 <code>n &lt;= 0 || n &gt; stock</code>：非法时提前返回 false，不做扣减；有效时扣减并返回 true。<code>discount(rate)</code> 只在 <code>0 &lt; rate &lt;= 1</code> 时修改价格。<code>toString</code> 被 println 自动调用。</p>
+<p>状态变化：库存 <code>10 → 7 → 7</code>；价格 <code>59.0 → 47.2 → 47.2</code>。第二次卖书和 1.5 折扣率都不满足条件，不能改变原状态。要注意“八折”表示乘以 0.8，而不是减去 0.8；返回 false 不能漏掉，否则调用方无法区分失败和成功。</p>
+<p>本题按题设使用 double；实际财务软件通常采用适当的十进制表示和明确的舍入规则，不能直接依赖 double 显示为精确货币结果。</p>
+<p>完整参考代码：</p>
+<pre><code class="language-java">class Book {
+    private String title, author, isbn;
+    private double price;
+    private int stock;
+
+    public Book(String title, String author, String isbn, double price, int stock) {
+        this.title = title;
+        this.author = author;
+        this.isbn = isbn;
+        this.price = price;
+        this.stock = stock;
+    }
+
+    public boolean sell(int n) {
+        if (n &lt;= 0 || n &gt; stock) return false;
+        stock -= n;
+        return true;
+    }
+
+    public void discount(double rate) {
+        if (rate &gt; 0 &amp;&amp; rate &lt;= 1) price *= rate;
+    }
+
+    @Override public String toString() {
+        return &quot;书名=&quot; + title + &quot;, 作者=&quot; + author + &quot;, ISBN=&quot; + isbn
+                + &quot;, 单价=&quot; + price + &quot;, 库存=&quot; + stock;
+    }
+}
+
+public class BookTest {
+    public static void main(String[] args) {
+        Book book = new Book(&quot;Java 程序设计&quot;, &quot;李明&quot;, &quot;978-7-111-00001-2&quot;, 59.0, 10);
+        System.out.println(book);
+        System.out.println(&quot;卖出 3 本：&quot; + book.sell(3));
+        System.out.println(&quot;卖出 20 本：&quot; + book.sell(20));
+        book.discount(0.8);
+        book.discount(1.5);
+        System.out.println(book);
+    }
+}
+
+</code></pre>
+<p>一次实测输出：</p>
+<pre><code class="language-text">书名=Java 程序设计, 作者=李明, ISBN=978-7-111-00001-2, 单价=59.0, 库存=10
+
+卖出 3 本：true
+
+卖出 20 本：false
+
+书名=Java 程序设计, 作者=李明, ISBN=978-7-111-00001-2, 单价=47.2, 库存=7
+
+
+</code></pre>
+<hr />
+<h2 id="q2">第 2 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">2. 员工工资系统（继承、抽象类、接口、多态、UML）
+
+某公司有全职员工和兼职员工两类，需要统一生成工资条并统计工资。按以下要求设计并实现程序：
+
+  1. 定义接口 Payable，声明两个方法：double monthlyPay() 返回月工资（元）； String payslip()
+
+  返回一行工资条文字。
+
+ 2. 定义抽象类 Employee 实现接口 Payable，包含私有属性工号 id（String）和姓名 name（String），
+  只提供一个带参构造器。Employee 中实现 payslip()，返回“工号 姓名 类别 月工资”， 其中“类别”
+
+  由抽象方法 String category() 给出；monthlyPay() 和 category() 都留给子类实现。
+
+ 3. 定义 Employee 的两个子类：
+
+   全职员工 FullTimeEmployee，私有属性基本工资 baseSalary 和绩效奖金 bonus（均为
+      double）， 月工资 = 基本工资 + 绩效奖金，类别为“全职”；
+
+   兼职员工 PartTimeEmployee，私有属性时薪 hourlyRate（double）和本月工时 hours（int），
+   月工资 = 时薪 × 工时，其中超过 80 小时的部分按 1.5 倍时薪计算，类别为“兼职”。
+
+  每个类只提供一个带参构造器，通过 super(...) 初始化父类部分。
+
+ 4. 编写主类 PayrollTest，其中定义静态方法 static double total(Payable[] list) 返回数组中
+
+  所有人的工资总额。 在 main 中创建一个 Payable 类型的数组，存放： 全职员工（E01，“王芳”，基
+
+  本工资 8000，奖金 2500）、全职员工（E02，“孙磊”，基本工资 7000，奖金 1200）、 兼职员工
+  （P01，“赵强”，时薪 60，工时 100）。用一个循环输出每人的工资条，再调用 total 输出工资总额，
+
+  最后找出月工资最高的员工并输出其工资条。
+
+ 5. 画出上述设计的 UML 类图，标出类、接口、属性、方法以及它们之间的继承和实现关系。
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>2. 员工：接口统一入口，子类各自算工资</h2>
+<p>代码：<a href="综合作业代码/PayrollTest.java">PayrollTest.java</a>。关系图：</p>
+<pre><code class="language-text">                 «interface» Payable
+           + monthlyPay(): double
+           + payslip(): String
+                       △ 实现
+                       │
+              «abstract» Employee
+      - id: String, - name: String
+      + Employee(id: String, name: String)
+      + payslip(): String
+      ~ category(): String {abstract}
+                       △ 继承
+                ┌──────┴──────┐
+       FullTimeEmployee    PartTimeEmployee
+       - baseSalary        - hourlyRate
+       - bonus             - hours
+       + FullTimeEmployee(...)  + PartTimeEmployee(...)
+       + monthlyPay()      + monthlyPay()
+       ~ category()        ~ category()
+</code></pre>
+<p><code>+</code> 表示 public，<code>-</code> 表示 private，<code>~</code> 表示包访问权限。接口定义的是“能计算月工资并生成工资条”；抽象类保存所有员工共有的工号姓名和工资条模板；具体子类决定类别和月工资。虽然 <code>payslip()</code> 写在父类中，调用 <code>monthlyPay()</code> 和 <code>category()</code> 时仍按实际对象动态分派。</p>
+<p>全职工资分别为 <code>8000+2500=10500</code>、<code>7000+1200=8200</code>；兼职前 80 小时 <code>80×60=4800</code>，超出 20 小时 <code>20×60×1.5=1800</code>，合计 6600。总额 25300，最高为 E01 的 10500。<code>total(Payable[] list)</code> 不需要知道具体员工类别。比较工资时从第一个元素初始化最高项；题目提供非空数组，若推广到允许空数组的系统，要另行约定空数组行为。</p>
+<p>完整参考代码：</p>
+<pre><code class="language-java">interface Payable {
+    double monthlyPay();
+    String payslip();
+}
+
+abstract class Employee implements Payable {
+    private String id, name;
+    public Employee(String id, String name) { this.id = id; this.name = name; }
+    abstract String category();
+    @Override public String payslip() {
+        return String.format(&quot;%s %s %s %.2f&quot;, id, name, category(), monthlyPay());
+    }
+}
+
+class FullTimeEmployee extends Employee {
+    private double baseSalary, bonus;
+    public FullTimeEmployee(String id, String name, double baseSalary, double bonus) {
+        super(id, name); this.baseSalary = baseSalary; this.bonus = bonus;
+    }
+    @Override public double monthlyPay() { return baseSalary + bonus; }
+    @Override String category() { return &quot;全职&quot;; }
+}
+
+class PartTimeEmployee extends Employee {
+    private double hourlyRate;
+    private int hours;
+    public PartTimeEmployee(String id, String name, double hourlyRate, int hours) {
+        super(id, name); this.hourlyRate = hourlyRate; this.hours = hours;
+    }
+    @Override public double monthlyPay() {
+        return Math.min(hours, 80) * hourlyRate + Math.max(hours - 80, 0) * hourlyRate * 1.5;
+    }
+    @Override String category() { return &quot;兼职&quot;; }
+}
+
+public class PayrollTest {
+    static double total(Payable[] list) {
+        double sum = 0;
+        for (Payable item : list) sum += item.monthlyPay();
+        return sum;
+    }
+    public static void main(String[] args) {
+        Payable[] list = {
+            new FullTimeEmployee(&quot;E01&quot;, &quot;王芳&quot;, 8000, 2500),
+            new FullTimeEmployee(&quot;E02&quot;, &quot;孙磊&quot;, 7000, 1200),
+            new PartTimeEmployee(&quot;P01&quot;, &quot;赵强&quot;, 60, 100)
+        };
+        Payable highest = list[0];
+        for (Payable employee : list) {
+            System.out.println(employee.payslip());
+            if (employee.monthlyPay() &gt; highest.monthlyPay()) highest = employee;
+        }
+        System.out.printf(&quot;工资总额：%.2f%n&quot;, total(list));
+        System.out.println(&quot;最高工资：&quot; + highest.payslip());
+    }
+}
+
+</code></pre>
+<p>一次实测输出：</p>
+<pre><code class="language-text">E01 王芳 全职 10500.00
+
+E02 孙磊 全职 8200.00
+
+P01 赵强 兼职 6600.00
+
+工资总额：25300.00
+
+最高工资：E01 王芳 全职 10500.00
+
+
+</code></pre>
+<hr />
+<h2 id="q3">第 3 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">3. 银行账户与自定义异常
+
+设计一个简单的银行账户程序，练习异常的定义、抛出、声明和捕获：
+
+  1. 定义受检异常类 InsufficientBalanceException（继承 Exception），包含私有属性 shortage
+
+   （double）， 表示还差多少钱；构造器接收异常信息和差额，并提供 getShortage() 方法。
+
+ 2. 定义类 BankAccount，包含私有属性户名 owner（String）和余额 balance（double），以及：
+
+     带参构造器；getBalance() 方法返回余额；
+
+      void deposit(double amount)：存款，若 amount ≤ 0，抛出 IllegalArgumentException；
+
+      void withdraw(double amount) throws InsufficientBalanceException：取款，若余额不
+   足， 抛出 InsufficientBalanceException，并给出差额，余额保持不变。
+
+ 3. 编写主类 BankTest：为户名“陈晨”开户，初始余额 500 元；依次存入 300 元、取出 200 元、取出
+
+   1000 元、存入 -50 元。 每一步操作都要用 try-catch 处理可能出现的异常并输出提示信息（取款失败
+
+  时输出差额），并用 finally 在每一步操作之后输出当前余额。
+
+ 4. 简要回答：为什么 withdraw 的方法头必须写 throws InsufficientBalanceException， 而
+
+    deposit 不必写 throws IllegalArgumentException？
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>3. 银行账户：先检查，再修改；异常区分受检与非受检</h2>
+<p>代码：<a href="综合作业代码/BankTest.java">BankTest.java</a>。余额从 500 出发，存 300 后为 800；取 200 后为 600；再取 1000 时抛异常，差额为 <code>1000-600=400</code>，余额仍为 600；存入 -50 抛 IllegalArgumentException，余额仍为 600。每次 <code>finally</code> 都显示当时余额。</p>
+<p><code>InsufficientBalanceException extends Exception</code> 而不是 RuntimeException，因此属于受检异常。<code>withdraw</code> 内部没有捕获它，方法声明要写 <code>throws InsufficientBalanceException</code>；调用者再选择捕获或继续声明。<code>IllegalArgumentException</code> 属于 RuntimeException，属于非受检异常，编译器不强制声明，但调用者仍然可以捕获。</p>
+<p>关键不是“任何异常都必须 throws”，而是按异常类型和方法体能否向外传播来判断。抛出前先比较余额，保证失败时不扣款。示例依题目要求演示存款非法和取款余额不足，若用于真实业务，还需明确非正数取款等输入的业务规则。</p>
+<p>完整参考代码：</p>
+<pre><code class="language-java">class InsufficientBalanceException extends Exception {
+    private final double shortage;
+    public InsufficientBalanceException(String message, double shortage) {
+        super(message); this.shortage = shortage;
+    }
+    public double getShortage() { return shortage; }
+}
+
+class BankAccount {
+    private String owner;
+    private double balance;
+    public BankAccount(String owner, double balance) { this.owner = owner; this.balance = balance; }
+    public double getBalance() { return balance; }
+    public void deposit(double amount) {
+        if (amount &lt;= 0) throw new IllegalArgumentException(&quot;存款金额必须大于 0&quot;);
+        balance += amount;
+    }
+    public void withdraw(double amount) throws InsufficientBalanceException {
+        if (amount &gt; balance) throw new InsufficientBalanceException(&quot;余额不足&quot;, amount - balance);
+        balance -= amount;
+    }
+}
+
+public class BankTest {
+    public static void main(String[] args) {
+        BankAccount account = new BankAccount(&quot;陈晨&quot;, 500);
+        try { account.deposit(300); System.out.println(&quot;存款 300 成功&quot;); }
+        catch (IllegalArgumentException e) { System.out.println(e.getMessage()); }
+        finally { System.out.println(&quot;余额：&quot; + account.getBalance()); }
+        try { account.withdraw(200); System.out.println(&quot;取款 200 成功&quot;); }
+        catch (InsufficientBalanceException e) { System.out.println(e.getMessage() + &quot;，差额：&quot; + e.getShortage()); }
+        finally { System.out.println(&quot;余额：&quot; + account.getBalance()); }
+        try { account.withdraw(1000); System.out.println(&quot;取款 1000 成功&quot;); }
+        catch (InsufficientBalanceException e) { System.out.println(e.getMessage() + &quot;，差额：&quot; + e.getShortage()); }
+        finally { System.out.println(&quot;余额：&quot; + account.getBalance()); }
+        try { account.deposit(-50); System.out.println(&quot;存款成功&quot;); }
+        catch (IllegalArgumentException e) { System.out.println(e.getMessage()); }
+        finally { System.out.println(&quot;余额：&quot; + account.getBalance()); }
+    }
+}
+
+</code></pre>
+<p>一次实测输出：</p>
+<pre><code class="language-text">存款 300 成功
+
+余额：800.0
+
+取款 200 成功
+
+余额：600.0
+
+余额不足，差额：400.0
+
+余额：600.0
+
+存款金额必须大于 0
+
+余额：600.0
+
+
+</code></pre>
+<hr />
+<h2 id="q4">第 4 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">4. 多窗口售票（多线程与同步）
+
+某场演出共有 30 张票，由 3 个售票窗口同时出售。用多线程模拟售票过程：
+
+  1. 定义类 TicketOffice 实现 Runnable 接口，用私有属性 tickets 记录剩余票数（初值 30）， sold
+
+  记录已售出的总张数。在 run() 中循环售票，每次卖出一张， 输出“窗口名 卖出第 n 号票”（n 从 1 开
+
+  始编号），票卖完后结束循环。
+
+ 2. 3 个窗口线程共享同一个 TicketOffice 对象，线程名分别为“窗口1”“窗口2”“窗口3”。 用
+    synchronized 保证同一张票不会被卖两次，也不会卖出超过 30 张。
+
+ 3. 主线程启动 3 个线程后，用 join() 等待它们全部结束，然后输出“售票结束，共售出 X 张”。
+
+ 4. 简要回答：如果去掉 synchronized，可能出现什么问题？为什么？
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>4. 售票：三个线程必须共享同一份状态与同一把锁</h2>
+<p>代码：<a href="综合作业代码/TicketOfficeTest.java">TicketOfficeTest.java</a>。三个 Thread 的构造器都接收同一个 <code>office</code>；因此它们共享 tickets、sold 和 <code>synchronized(this)</code> 对应的锁。检查剩余票数、减库存、增加已售数和输出编号都位于同一个临界区。若每个窗口各自创建 TicketOffice，则会得到三份库存，即使每个对象内部加锁，也不能保证总共只卖 30 张。</p>
+<pre><code class="language-text">窗口1 ─┐
+窗口2 ─┼─→ 同一个 TicketOffice ─→ 同一把 this 锁 ─→ 检查 + 扣减 + 编号
+窗口3 ─┘
+</code></pre>
+<p>如果移除同步，两个线程可能同时读到剩余一张，并各自通过检查；<code>tickets--</code> 和 <code>sold++</code> 也包含读、计算、写，并非整个操作天然原子，可能丢失更新、重复编号或超卖。主线程先 start 三个窗口，再 join 三次，确保全部结束后统计。join 正常返回也建立相应的可见性关系，所以随后读取 sold 能看到已结束线程的更新。不同次运行各窗口取得票的分配不固定；可能一个窗口占据大部分甚至全部票，不影响总量正确性。</p>
+<p>完整参考代码：</p>
+<pre><code class="language-java">class TicketOffice implements Runnable {
+    private int tickets = 30;
+    private int sold = 0;
+
+    @Override public void run() {
+        while (true) {
+            synchronized (this) {
+                if (tickets == 0) break;
+                tickets--;
+                sold++;
+                System.out.println(Thread.currentThread().getName() + &quot; 卖出第 &quot; + sold + &quot; 号票&quot;);
+            }
+        }
+    }
+    public int getSold() { return sold; }
+}
+
+public class TicketOfficeTest {
+    public static void main(String[] args) throws InterruptedException {
+        TicketOffice office = new TicketOffice();
+        Thread a = new Thread(office, &quot;窗口1&quot;);
+        Thread b = new Thread(office, &quot;窗口2&quot;);
+        Thread c = new Thread(office, &quot;窗口3&quot;);
+        a.start(); b.start(); c.start();
+        a.join(); b.join(); c.join();
+        System.out.println(&quot;售票结束，共售出 &quot; + office.getSold() + &quot; 张&quot;);
+    }
+}
+
+</code></pre>
+<p>一次实测输出：</p>
+<pre><code class="language-text">窗口1 卖出第 1 号票
+
+窗口1 卖出第 2 号票
+
+窗口3 卖出第 3 号票
+
+窗口3 卖出第 4 号票
+
+窗口3 卖出第 5 号票
+
+窗口3 卖出第 6 号票
+
+窗口3 卖出第 7 号票
+
+窗口3 卖出第 8 号票
+
+窗口3 卖出第 9 号票
+
+窗口3 卖出第 10 号票
+
+窗口3 卖出第 11 号票
+
+窗口3 卖出第 12 号票
+
+窗口3 卖出第 13 号票
+
+窗口3 卖出第 14 号票
+
+窗口3 卖出第 15 号票
+
+窗口3 卖出第 16 号票
+
+窗口3 卖出第 17 号票
+
+窗口3 卖出第 18 号票
+
+窗口3 卖出第 19 号票
+
+窗口3 卖出第 20 号票
+
+窗口3 卖出第 21 号票
+
+窗口3 卖出第 22 号票
+
+窗口3 卖出第 23 号票
+
+窗口3 卖出第 24 号票
+
+窗口3 卖出第 25 号票
+
+窗口3 卖出第 26 号票
+
+窗口3 卖出第 27 号票
+
+窗口3 卖出第 28 号票
+
+窗口3 卖出第 29 号票
+
+窗口3 卖出第 30 号票
+
+售票结束，共售出 30 张
+
+
+</code></pre>
+<hr /></main></body></html>

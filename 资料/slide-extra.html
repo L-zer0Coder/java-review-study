@@ -1,0 +1,81 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Java 原题与解析</title><style>body{margin:0;background:#f0f5f2;color:#172e39;font:16px/1.85 'Microsoft YaHei',system-ui,sans-serif}main{max-width:900px;margin:30px auto;background:#fff;padding:36px;border:1px solid #d7e3df;border-radius:14px}h1,h2,h3{line-height:1.4;color:#163b40}h2{padding-top:25px;border-top:1px solid #d7e3df}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f9f7;padding:18px;border-radius:8px}code{font-family:Consolas,monospace}a{color:#147e75}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{padding:7px;border:1px solid #d7e3df}@media(max-width:600px){main{margin:0;padding:20px;border:0}}</style></head><body><main><p><a href="../index.html">← 返回练习页</a></p><h1>课件补充题：原题与解析</h1>
+<p>这里收录没有直接对应到“100 道复习题”逐题讲义的课件练习。图像原题仍保留在练习网页中，以原始页面为准。</p>
+<h2 id="slide-0-15">课 0 第 15 页：环境与两个输出练习</h2>
+<h3>原题</h3>
+<ol>
+<li>自己完成 Java 开发包的安装，并设置环境变量 Path 和工作路径 Classpath。</li>
+<li>创建名为 HelloWorldApp 的 Java 应用程序，在屏幕上显示 <code>Hello World!</code>。</li>
+<li>编写一个程序，按课件图片显示由一行 <code>&amp;</code>、一行 <code>This is a java program!</code>、一行 <code>*</code> 组成的内容。</li>
+</ol>
+<h3>解题</h3>
+<p>本机已安装 <code>D:\Java21</code>。在新 PowerShell 中运行 <code>java -version</code> 和 <code>javac -version</code>；如果显示旧版本，用 <code>where.exe java</code>、<code>where.exe javac</code> 找优先路径。临时精确调用可用 <code>&amp; 'D:\Java21\bin\java.exe' -version</code>。<code>PATH</code> 主要帮助命令行找到可执行程序；类路径帮助 Java 寻找类，简单无包程序可使用默认当前目录或显式 <code>-cp .</code>，不必盲目设置全局 CLASSPATH。</p>
+<p>保存为 <code>HelloWorldApp.java</code>：</p>
+<pre><code class="language-java">public class HelloWorldApp {
+    public static void main(String[] args) {
+        System.out.println(&quot;Hello World!&quot;);
+    }
+}
+</code></pre>
+<p>编译 <code>javac HelloWorldApp.java</code>，运行 <code>java HelloWorldApp</code>。文件名与 public 类名一致；java 命令传类名而不是 <code>.class</code> 文件名。</p>
+<p>第三题可用三次 println；符号行长度以课件图片或在线平台的精确要求为准：</p>
+<pre><code class="language-java">public class PrintPattern {
+    public static void main(String[] args) {
+        System.out.println(&quot;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&amp;&quot;);
+        System.out.println(&quot;This is a java program!&quot;);
+        System.out.println(&quot;*******************&quot;);
+    }
+}
+</code></pre>
+<p>特别检查大小写、空格、感叹号和换行；示例符号数量需要与实际判题要求逐个核对，不能把截图不清晰处当作已经精确确认。</p>
+<h2 id="slide-3-40">课 3 第 40 页：数组与参数的三个思考题</h2>
+<h3>原题</h3>
+<ol>
+<li>为什么 <code>swap(a, b)</code> 交换两个 int 一定失败？</li>
+<li><code>a.length</code> 和 <code>a[0].length</code> 分别是什么？</li>
+<li><code>System.out.println(a)</code> 打印数组为什么是“乱码”？</li>
+</ol>
+<h3>解题</h3>
+<p>第一问中若 swap 的参数是两个 int，调用时得到的是值的副本；方法内交换副本不改变调用方的两个局部变量。它不是说任何交换都不可能：可以在调用方重新赋值、返回两个值再接收，或在方法中修改共享数组的两个元素。</p>
+<p>第二问针对二维数组 <code>int[][] a</code>：<code>a.length</code> 是外层数组的长度，即有多少行引用；<code>a[0].length</code> 是第 0 行数组长度。各行可以不同长；如果外层长度为 0，访问 <code>a[0]</code> 会越界；如果第 0 行为 null，则读取其 length 会空指针。</p>
+<p>第三问的输出不是随机“乱码”。数组对象继承默认的 Object.toString 风格，通常显示数组类型标识、<code>@</code> 和哈希值的十六进制表示，不能当作数组内容。<code>Arrays.toString(a)</code> 用于一维数组；二维数组可用 <code>Arrays.deepToString(a)</code>；使用前 <code>import java.util.Arrays;</code>。</p>
+<h2 id="slide-4-7">课 4 第 7 页：Box 的 UML 类图</h2>
+<h3>原题</h3>
+<p>绘出一个类 Box 图：包含三个私有域表示长、宽、高；每个域有 get 和 set 方法；有计算体积的公共方法 <code>getVolume()</code>。</p>
+<h3>解题</h3>
+<p>题目没有规定字段类型，此处选择 double。UML 中 <code>-</code> 为 private，<code>+</code> 为 public；方法冒号后是返回类型，void 表示无返回值。</p>
+<pre><code class="language-text">              Box
+--------------------------------
+- length: double
+- width: double
+- height: double
+--------------------------------
++ getLength(): double
++ setLength(length: double): void
++ getWidth(): double
++ setWidth(width: double): void
++ getHeight(): double
++ setHeight(height: double): void
++ getVolume(): double
+</code></pre>
+<p>实现时 <code>getVolume</code> 返回 <code>length * width * height</code>，不会改变三个字段。若要求长度必须为正，应在构造器和 setter 明确验证；题干未要求具体验证策略。</p>
+<h2 id="slide-5-17">课 5 第 17 页：Animal、Dog 与 Cat 的方法重写</h2>
+<h3>原题</h3>
+<p>定义 Animal 类，其中有无参、无返回值、什么也不做的非抽象方法 cry。派生 Dog、Cat，分别重写 cry，输出 <code>It's a dog: bark,bark,bark</code> 与 <code>It's a cat: meow,meow,meow</code>。</p>
+<h3>解题</h3>
+<pre><code class="language-java">class Animal {
+    void cry() { }
+}
+class Dog extends Animal {
+    @Override void cry() { System.out.println(&quot;It's a dog: bark,bark,bark&quot;); }
+}
+class Cat extends Animal {
+    @Override void cry() { System.out.println(&quot;It's a cat: meow,meow,meow&quot;); }
+}
+public class AnimalTest {
+    public static void main(String[] args) {
+        Animal[] animals = {new Dog(), new Cat()};
+        for (Animal animal : animals) animal.cry();
+    }
+}
+</code></pre>
+<p><code>Animal.cry()</code> 有空方法体 <code>{}</code>，所以是具体方法，不是抽象方法；两个子类的方法同名同参、返回类型一致，因而构成重写。循环变量声明为 Animal，但实际对象分别是 Dog 与 Cat，实例方法调用动态分派到对应实现。<code>@Override</code> 让编译器检查是否真的满足重写条件；与之相对，改参数列表会形成重载，不会替代这个无参 cry。</p></main></body></html>

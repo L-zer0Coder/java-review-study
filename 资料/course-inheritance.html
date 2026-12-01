@@ -1,0 +1,809 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Java 原题与解析</title><style>body{margin:0;background:#f0f5f2;color:#172e39;font:16px/1.85 'Microsoft YaHei',system-ui,sans-serif}main{max-width:900px;margin:30px auto;background:#fff;padding:36px;border:1px solid #d7e3df;border-radius:14px}h1,h2,h3{line-height:1.4;color:#163b40}h2{padding-top:25px;border-top:1px solid #d7e3df}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f9f7;padding:18px;border-radius:8px}code{font-family:Consolas,monospace}a{color:#147e75}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{padding:7px;border:1px solid #d7e3df}@media(max-width:600px){main{margin:0;padding:20px;border:0}}</style></head><body><main><p><a href="../index.html">← 返回练习页</a></p><h1>课件逐页详解：继承、多态、Object、record 与接口</h1>
+<p>本讲义对应现有四份扫描课件：<code>课5.pdf</code> 40 页、<code>课5.2.pdf</code> 29 页、<code>课5.3.pdf</code> 12 页、<code>课6.pdf</code> 28 页，共 109 页。先逐页读取 OCR，再对识别不清且影响规则的示例查阅页面图；下面的代码是按课件意图重新整理的教学示例，除明确标出的内容外，不应视为课件源代码的逐字符转录。部分课件页面重复出现同一知识点，页码索引均保留。语言版本以 Java 21 普通规则为准；少量课件截图有旧版本规则或简化说法，下面会纠正。</p>
+<p>学习顺序：先理解 <code>extends</code> 与对象，再理解重载/重写，随后分清引用类型与实际对象、初始化顺序，最后学习接口与多个接口的冲突。阅读页面索引可回到原图；知识点讲解和代码在索引之后。</p>
+<h2>一、109 页逐页索引</h2>
+<p>页号指各个 PDF 文件中的页数，不是课件底部章节页码。选择题具体选项仍以对应原页及练习网页为准，这里记录考点和所指向的本讲内容。</p>
+<h3>《课5.pdf》：继承与多态，40 页</h3>
+<table>
+<thead>
+<tr>
+<th>页码</th>
+<th>页面内容与阅读提示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>第五章封面：继承与多态。</td>
+</tr>
+<tr>
+<td>2</td>
+<td>章节路线：继承、重写、多态、抽象；注意“接口”是能力契约，不是类的第二个父类。</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Dog、Cat、Bird 重复编写 name/eat，引出抽取共性。</td>
+</tr>
+<tr>
+<td>4</td>
+<td>比较扩展、聚集、关联/协作；“能复用代码”本身不足以证明应继承。</td>
+</tr>
+<tr>
+<td>5</td>
+<td>extends、类的单继承、Object；基本类型不是 Object 的子类型，装箱会创建或取得包装对象。</td>
+</tr>
+<tr>
+<td>6</td>
+<td>图形、直线、多边形等类层次图；看箭头从具体类走向抽象父类。</td>
+</tr>
+<tr>
+<td>7</td>
+<td>子类对象赋给父类型引用、作为方法参数；父类型引用转回子类型需满足转换规则。</td>
+</tr>
+<tr>
+<td>8</td>
+<td>把 name/eat 放入 Animal，bark/meow/fly 放在各子类。</td>
+</tr>
+<tr>
+<td>9</td>
+<td>extends 的 Animal/Dog 示例；示意代码以本讲后文为准，OCR 对引号与括号识别不可靠。</td>
+</tr>
+<tr>
+<td>10</td>
+<td>public/protected/同包成员、private 与构造器；父类私有字段仍是对象的父类状态，但不被子类直接继承访问。</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Dog is-an Animal；Car has-an Engine 更适合组合。</td>
+</tr>
+<tr>
+<td>12</td>
+<td>选择题：C，子类可继承符合访问规则的公有和受保护成员；类不能多继承、私有成员不直接访问、构造器不继承。</td>
+</tr>
+<tr>
+<td>13</td>
+<td>选择题：C 错，构造器不被子类继承；Object 自身没有父类，课件“所有类继承 Object”应理解为其他类。</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Dog 重写 eat；<code>@Override</code> 可检查重写，注解本身并非重写的必要条件。</td>
+</tr>
+<tr>
+<td>15</td>
+<td>对照重载和重写；原页说返回值必须相同，Java 21 允许符合规则的协变返回类型。</td>
+</tr>
+<tr>
+<td>16</td>
+<td>重写权限、受检异常与修饰符；“异常不能扩大”专指受检异常，不是所有 RuntimeException。</td>
+</tr>
+<tr>
+<td>17</td>
+<td>主观题 Animal/Dog/Cat 的 cry；题目及示例见网页“课件补充题”，也可用本讲第 3 节模型练习。</td>
+</tr>
+<tr>
+<td>18</td>
+<td>字段隐藏与实例方法重写的区别：一个对象可同时有父、子同名字段。</td>
+</tr>
+<tr>
+<td>19</td>
+<td>访问表达式的声明类型决定字段选择，实例方法重写再按实际对象分派。</td>
+</tr>
+<tr>
+<td>20</td>
+<td>SuperShow/ExtendShow 对照程序：两次 show 调子类，父类引用读父字段、子类引用读子字段。</td>
+</tr>
+<tr>
+<td>21</td>
+<td>private 方法不被子类重写；同签名子类方法不是其覆盖版本。</td>
+</tr>
+<tr>
+<td>22</td>
+<td>静态方法是隐藏而非重写；通过引用调用静态成员时以引用的编译期类型参与选择。</td>
+</tr>
+<tr>
+<td>23</td>
+<td>重写规则：签名、权限、受检异常；还需理解协变返回。</td>
+</tr>
+<tr>
+<td>24</td>
+<td>That/More 的 this、父类引用与 super 对照；原页已人工查看，输出为 More、More、That。</td>
+</tr>
+<tr>
+<td>25</td>
+<td>在重写方法中 <code>super.eat()</code> 可先调用可访问的父类实现，再追加子类行为。</td>
+</tr>
+<tr>
+<td>26</td>
+<td>父类构造过程先于子类构造器主体；隐式 super() 可能因父类无可访问无参构造器而失败。</td>
+</tr>
+<tr>
+<td>27</td>
+<td>判断：可用 super(...) 显式调用匹配的直接父类构造器。</td>
+</tr>
+<tr>
+<td>28</td>
+<td>判断：Java 21 中显式 super(...) 是构造器首条语句；不是要求写在源文件物理第一行。</td>
+</tr>
+<tr>
+<td>29</td>
+<td>重写选择题：返回类型可协变；其他项混淆参数、权限或 @Override。</td>
+</tr>
+<tr>
+<td>30</td>
+<td>super 选择题：<code>super.method()</code> 从父类方向查找；静态上下文不可直接用 super，构造器调用也不能随意放置。</td>
+</tr>
+<tr>
+<td>31</td>
+<td>未写 this(...) 或 super(...) 时，普通子类构造器隐式调用 super()；能否成功还看父类无参构造器是否可访问。</td>
+</tr>
+<tr>
+<td>32</td>
+<td>重写错误项：返回类型并非必须完全相同，允许符合规则的子类型。</td>
+</tr>
+<tr>
+<td>33</td>
+<td>多态章节分隔页。</td>
+</tr>
+<tr>
+<td>34</td>
+<td>强类型与赋值兼容：先满足编译期规则，部分强转还要运行期检查。</td>
+</tr>
+<tr>
+<td>35</td>
+<td>赋值、返回值的类型兼容；引用的向上与向下转换。</td>
+</tr>
+<tr>
+<td>36</td>
+<td>二元数值提升与引用宽化；<code>byte/short/char</code> 运算常先提升为 int。</td>
+</tr>
+<tr>
+<td>37</td>
+<td>基本类型显式转换：精度、范围和截断；boolean 不可直接数值强转。</td>
+</tr>
+<tr>
+<td>38</td>
+<td>Coffee/Mocha 引用强转；原 OCR 的符号残缺，本讲使用独立可编译示例。</td>
+</tr>
+<tr>
+<td>39</td>
+<td>instanceof 与 null；对象真正类型不兼容时不能靠强转变成另一种对象。</td>
+</tr>
+<tr>
+<td>40</td>
+<td>填空：进行运行期类型测试的运算符为 <code>instanceof</code>。</td>
+</tr>
+</tbody>
+</table>
+<h3>《课5.2.pdf》：多态、初始化和抽象类，29 页</h3>
+<table>
+<thead>
+<tr>
+<th>页码</th>
+<th>页面内容与阅读提示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>相同 eat 消息发给不同实际对象，执行不同行为。</td>
+</tr>
+<tr>
+<td>2</td>
+<td>“编译看左边、运行看右边”是入门口诀，不适合字段、static 方法、重载或 private 方法。</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Animal 引用指向 Dog：可访问成员先受声明类型限制，重写方法再动态分派。</td>
+</tr>
+<tr>
+<td>4</td>
+<td>引用向上转型通常自动；向下转型可能通过编译但在运行时失败。</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Java 21 的 <code>instanceof Dog d</code> 模式变量，作用域由控制流决定。</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Animal 数组循环调用 eat，增加子类型时调用代码可不变。</td>
+</tr>
+<tr>
+<td>7</td>
+<td>向下转型到不兼容类型：ClassCastException；区别于 NullPointerException。</td>
+</tr>
+<tr>
+<td>8</td>
+<td>合法引用向上转型通常自动完成。</td>
+</tr>
+<tr>
+<td>9</td>
+<td>被重写实例方法的实际版本由运行时对象决定，而重载签名先由编译期选择。</td>
+</tr>
+<tr>
+<td>10</td>
+<td>final 与初始化顺序分隔页。</td>
+</tr>
+<tr>
+<td>11</td>
+<td>final 修饰变量、方法、类三种不同含义。</td>
+</tr>
+<tr>
+<td>12</td>
+<td>静态初始化与实例初始化、构造器的基本顺序；各字段与块按声明顺序交错执行。</td>
+</tr>
+<tr>
+<td>13</td>
+<td>父类有参构造器和隐式 super()；表格是具名普通子类的常见情况，匿名类构造器机制另有规定。</td>
+</tr>
+<tr>
+<td>14</td>
+<td>对象字段默认值、父构造器、字段/初始化块、本类构造器主体的顺序。</td>
+</tr>
+<tr>
+<td>15</td>
+<td>X/Y 掩码初始化表；已查看原图，<code>fullMask |= yMask</code>，结果 <code>0xffff</code>，十进制 65535。</td>
+</tr>
+<tr>
+<td>16</td>
+<td>静态字段与静态块按源码顺序；实例字段与实例块也按源码顺序。构造器没有声明返回类型，不能当作普通方法。</td>
+</tr>
+<tr>
+<td>17</td>
+<td>final 选择题：final 方法不可重写，但可以按不同参数重载。</td>
+</tr>
+<tr>
+<td>18</td>
+<td>final 引用变量不能重赋新引用，对象内部状态仍可能改变。</td>
+</tr>
+<tr>
+<td>19</td>
+<td>抽象类章节分隔页。</td>
+</tr>
+<tr>
+<td>20</td>
+<td>抽象类可有构造器和具体方法；非抽象子类需具备所有应实现的抽象方法，也可能从父类继承实现。</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Shape 是抽象概念，具体 Circle、Rectangle 可以创建实例。</td>
+</tr>
+<tr>
+<td>22</td>
+<td><code>abstract double area();</code> 没有方法体；抽象类可以含普通方法。</td>
+</tr>
+<tr>
+<td>23</td>
+<td>圆形子类实现 area；未完成实现的子类仍须声明 abstract。</td>
+</tr>
+<tr>
+<td>24</td>
+<td>多选：A、B；类含抽象方法须抽象，抽象类可有 final 具体方法；static 方法不能是 abstract。</td>
+</tr>
+<tr>
+<td>25</td>
+<td>抽象类选择题：含普通方法不意味着类必须 abstract。</td>
+</tr>
+<tr>
+<td>26</td>
+<td>抽象方法没有方法体，具体实现由合适子类或继承来的实现提供。</td>
+</tr>
+<tr>
+<td>27</td>
+<td>Object 与 record 分隔页。</td>
+</tr>
+<tr>
+<td>28</td>
+<td>Object 是其他类的共同根，数组也是对象；Object 自身没有父类。</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Object 的 equals、hashCode、clone、getClass、toString、finalize；finalize 在 Java 21 已弃用并不保证按期待执行。</td>
+</tr>
+</tbody>
+</table>
+<h3>《课5.3.pdf》：Object 与 record，12 页</h3>
+<table>
+<thead>
+<tr>
+<th>页码</th>
+<th>页面内容与阅读提示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Object 与 record 分隔页。</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Object 与 String、普通类、数组的共同根关系，与《课5.2》第 28 页重复。</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Object 方法概览，与《课5.2》第 29 页重复；哈希值并非唯一标识。</td>
+</tr>
+<tr>
+<td>4</td>
+<td>toString、equals、hashCode 的不同职责。</td>
+</tr>
+<tr>
+<td>5</td>
+<td>HashSet 先用 hashCode 定位候选桶，再结合 equals 判断；只重写 equals 可能破坏集合契约。</td>
+</tr>
+<tr>
+<td>6</td>
+<td>record Point 示例：自动提供规范构造器、访问器、equals/hashCode/toString。</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Point(3,4) 的输出与相等比较；课件 OCR 将数字误识别，原意是 <code>new Point(3, 4)</code>。</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Object 选择题：B 为入门意图，但 Object 自身并非自己的父类。</td>
+</tr>
+<tr>
+<td>9</td>
+<td>equals/hashCode 选择题：只实现一方可能使散列集合查找失败。</td>
+</tr>
+<tr>
+<td>10</td>
+<td>重写返回类型可协变；@Override 非必须。</td>
+</tr>
+<tr>
+<td>11</td>
+<td>“抽象类不能包含普通方法”错误。</td>
+</tr>
+<tr>
+<td>12</td>
+<td>多态题：声明类型限制可调用成员，不能把字段访问也当动态分派。</td>
+</tr>
+</tbody>
+</table>
+<h3>《课6.pdf》：接口，28 页</h3>
+<table>
+<thead>
+<tr>
+<th>页码</th>
+<th>页面内容与阅读提示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>第六章封面。</td>
+</tr>
+<tr>
+<td>2</td>
+<td>接口概念分隔页。</td>
+</tr>
+<tr>
+<td>3</td>
+<td>接口声明、字段、普通抽象方法与 default；“接口不含实现”不是 Java 21 的完整规则。</td>
+</tr>
+<tr>
+<td>4</td>
+<td>类和接口的超类型关系、接口多继承；default 方法让“只继承约定不继承实现”的绝对说法不准确。</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Comparable 作为可比较能力约定。</td>
+</tr>
+<tr>
+<td>6</td>
+<td>类只继承一个直接父类，但可实现多个接口。</td>
+</tr>
+<tr>
+<td>7</td>
+<td>普通接口抽象方法隐式 public；具体实现必须 public。</td>
+</tr>
+<tr>
+<td>8</td>
+<td>default 方法自带实现，实现类可继承或重写；冲突时需按规则解决。</td>
+</tr>
+<tr>
+<td>9</td>
+<td>public 接口抽象方法的实现不能缩小权限。</td>
+</tr>
+<tr>
+<td>10</td>
+<td>default 方法可被实现类继承或重写；多接口冲突是额外条件。</td>
+</tr>
+<tr>
+<td>11</td>
+<td>选择合法接口声明；接口普通无方法体声明可省略 public abstract。</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Comparable 比较天体示例；课件为原始类型与占位代码，本讲用泛型版本说明。</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Shape 接口两个方法：具体实现类要满足相应 public 抽象方法。</td>
+</tr>
+<tr>
+<td>14</td>
+<td>接口引用不能直接调用实现类独有方法；可调用适用的 Object public 方法，如 toString。</td>
+</tr>
+<tr>
+<td>15</td>
+<td>接口字段、成员类型、方法；Java 9 起接口可有 private 辅助方法，不能说所有成员都一律 public。</td>
+</tr>
+<tr>
+<td>16</td>
+<td>接口 extends 多个接口，类 implements 多个接口；接口引用可赋给 Object，null 也可赋值。</td>
+</tr>
+<tr>
+<td>17</td>
+<td>接口字段隐式 public static final。</td>
+</tr>
+<tr>
+<td>18</td>
+<td>普通无 default/static/private 的接口方法隐式 public abstract；不代表所有接口方法都是抽象。</td>
+</tr>
+<tr>
+<td>19</td>
+<td>接口可以 extends 多个接口，不是 implements 接口或 extends 类。</td>
+</tr>
+<tr>
+<td>20</td>
+<td>接口引用可转换到 Object 的教学题；接口不是 Object 的子接口。</td>
+</tr>
+<tr>
+<td>21</td>
+<td>多接口同名常量导致简单名歧义；可用接口名限定。</td>
+</tr>
+<tr>
+<td>22</td>
+<td>隐藏字段/常量按编译期类型解析；推荐接口名限定而不依赖转换绕开歧义。</td>
+</tr>
+<tr>
+<td>23</td>
+<td>多接口同名方法、参数、返回值与异常；原图“返回类型不同不能同时实现”过于绝对，可协变兼容，见第 10 节。</td>
+</tr>
+<tr>
+<td>24</td>
+<td>访问无继承层次的同名接口常量，应限定 <code>X.val</code> 或 <code>Y.val</code>。</td>
+</tr>
+<tr>
+<td>25</td>
+<td>不同参数列表形成重载，实现类需满足尚未实现的两个抽象签名，也可继承已有实现。</td>
+</tr>
+<tr>
+<td>26</td>
+<td>一接口 setup 声明受检异常、另一接口未声明，实现可不声明该异常。</td>
+</tr>
+<tr>
+<td>27</td>
+<td>接口可继承多个接口；类不能继承多个直接父类。</td>
+</tr>
+<tr>
+<td>28</td>
+<td>三个填空分别为“是、是、是”：实现类可有实例字段及静态方法；接口的超接口与子类的实现关系均可传递。</td>
+</tr>
+</tbody>
+</table>
+<h2>二、继承：先分清“是什么”和“有什么”</h2>
+<p><strong>对应：课5第3—13页。</strong> Animal 表示共有的状态和行为，Dog 是一种 Animal；Car 不是 Engine，但 Car 可以拥有一个 Engine。</p>
+<pre><code class="language-text">                  Animal  name, eat()
+                 /      \
+               Dog      Cat
+              bark()   meow()
+
+Car ──拥有──&gt; Engine       （组合；不是 Engine 的子类）
+</code></pre>
+<pre><code class="language-java">class Animal {
+    private String name;
+    Animal(String name) { this.name = name; }
+    public String getName() { return name; }
+    public void eat() { System.out.println(name + &quot;在吃东西&quot;); }
+}
+class Dog extends Animal {
+    Dog(String name) { super(name); }
+    public void bark() { System.out.println(&quot;汪&quot;); }
+}
+</code></pre>
+<p><code>Dog</code> 可使用继承的 public <code>eat()</code> 和 <code>getName()</code>；不能在 Dog 中直接写父类的 private 字段 <code>name</code>。这不意味着构造 Dog 时丢掉了父类状态：Animal 构造器仍为这个 Dog 对象初始化相应字段。构造器不被继承，但子类构造器可以调用匹配的父类构造器。</p>
+<p><strong>常见追问：</strong> Java 的单继承是每个普通类至多一个直接父类，不是父类只能有一个子类。接口可以有多个直接父接口，类也可以实现多个接口。</p>
+<h2>三、重载与重写：先选哪一个签名，再看实际实现</h2>
+<p><strong>对应：课5第14—16、21—23、29—32页；课5.3第10页。</strong></p>
+<table>
+<thead>
+<tr>
+<th>比较点</th>
+<th>重载 overload</th>
+<th>重写 override</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>关系</td>
+<td>同名方法、参数列表不同</td>
+<td>子类提供继承的可重写实例方法的新实现</td>
+</tr>
+<tr>
+<td>选择阶段</td>
+<td>编译期依据声明类型、适用性和最具体方法选择签名</td>
+<td>选定签名后，被重写的实例方法按对象实际类型分派</td>
+</tr>
+<tr>
+<td>返回类型</td>
+<td>不能只靠返回类型不同建立重载</td>
+<td>可相同，也可为允许的协变子类型</td>
+</tr>
+<tr>
+<td>权限与异常</td>
+<td>每个声明分别检查</td>
+<td>不能缩小权限；受检异常不能超出被重写方法允许的范围</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-java">class Parent {
+    Number value() { return 1; }
+    void show(Object x) { System.out.println(&quot;父 Object&quot;); }
+    void show(String x) { System.out.println(&quot;父 String&quot;); }
+}
+class Child extends Parent {
+    @Override Integer value() { return 2; } // 协变返回
+    @Override void show(Object x) { System.out.println(&quot;子 Object&quot;); }
+}
+// Parent p = new Child(); Object x = &quot;hello&quot;;
+// p.show(x);        // 子 Object：先选 Object，再动态分派
+// p.show(&quot;hello&quot;);  // 父 String：选 String，子类未重写该签名
+</code></pre>
+<p><code>show(Object)</code> 与 <code>show(String)</code> 是重载；<code>Child.show(Object)</code> 与 <code>Parent.show(Object)</code> 是重写。<code>x</code> 内部引用 String 对象，也不会让编译器把它的声明类型 Object 改成 String 来重新选择重载。</p>
+<p><code>private</code> 方法不参与子类重写；static 方法与字段发生同名时属于隐藏。<code>@Override</code> 建议写，因为签名拼错时编译器会提醒，但没有该注解并不会使一个合法重写自动失效。构造器可重载，不能被重写或继承。</p>
+<p><strong>异常容易错在哪里？</strong> 父方法允许 IOException，子方法可以不声明受检异常，或声明 FileNotFoundException 等兼容的更具体受检异常；不能改为声明更宽的 Exception。RuntimeException 及其子类是非受检异常，不受这条受检异常约束。</p>
+<h2>四、字段隐藏、静态隐藏与实例方法动态分派</h2>
+<p><strong>对应：课5第18—22页。</strong> 下面是根据原页结构重写的完整对照例子：</p>
+<pre><code class="language-java">class Base {
+    String name = &quot;Base字段&quot;;
+    static String kind() { return &quot;Base静态&quot;; }
+    String show() { return &quot;Base方法&quot;; }
+}
+class Child extends Base {
+    String name = &quot;Child字段&quot;;
+    static String kind() { return &quot;Child静态&quot;; }
+    @Override String show() { return &quot;Child方法&quot;; }
+}
+// Base p = new Child();
+// System.out.println(p.name);   // Base字段
+// System.out.println(p.kind()); // Base静态；实际写法宜用 Base.kind()
+// System.out.println(p.show()); // Child方法
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>表达式</th>
+<th>主要依据</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>p.name</code></td>
+<td>引用的声明类型 Base</td>
+<td>Base 的字段</td>
+</tr>
+<tr>
+<td><code>p.kind()</code></td>
+<td>静态方法的编译期选择</td>
+<td>Base 的静态方法</td>
+</tr>
+<tr>
+<td><code>p.show()</code></td>
+<td>被重写实例方法的运行期分派</td>
+<td>Child 的方法</td>
+</tr>
+</tbody>
+</table>
+<p>把 <code>p</code> 强转成 Child 再读取字段，是换了一种访问表达式的静态类型，不是把 Base 字段从对象里删除。<code>super.show()</code> 则从父类方向查找实现；<code>super</code> 不是一个可以像普通变量一样保存、传递的独立“父类对象引用”，它是 Java 规定的特殊访问形式。课5第24页的 <code>this.nm()</code> 和父类类型引用 <code>sref.nm()</code> 都执行 More 的重写实现；<code>super.nm()</code> 才调用 That 的实现。</p>
+<h2>五、多态、instanceof 与转换</h2>
+<p><strong>对应：课5第7、34—40页；课5.2第1—9页。</strong></p>
+<pre><code class="language-java">Animal a = new Dog(&quot;旺财&quot;); // 向上转型：Dog 是 Animal
+a.eat();                    // 有访问权限时，按实际对象分派重写方法
+// a.bark();                // 编译错误：Animal 未声明 bark
+if (a instanceof Dog dog) { // Java 21 模式匹配
+    dog.bark();
+}
+</code></pre>
+<p><code>Animal a = new Dog(...)</code> 不创建一个额外的 Animal 对象，也不改变原对象种类；只是把 Dog 对象的引用存放到 Animal 类型变量。要能通过编译，<code>Animal</code> 必须声明或继承可访问的 <code>eat()</code>；如果 Dog 重写它，运行时执行 Dog 的实现。</p>
+<pre><code class="language-text">Dog ──自动向上──&gt; Animal
+                    │
+                    ├── 实际是 Dog： (Dog) a 成功
+                    ├── 实际是 Cat： (Dog) a 抛 ClassCastException
+                    └── 值为 null：  (Dog) a 得 null；之后调用实例方法才可能空指针
+</code></pre>
+<p><code>null instanceof Dog</code> 为 false。强转表达式能否通过编译，要先看两侧类型是否允许转换；即使编译通过，也还要在运行时检验非 null 对象的实际类型。<code>instanceof</code> 模式变量只有在编译器能确定匹配成功的控制流中才能使用。</p>
+<p>课5第36—37页还讨论基本数值转换。<code>byte</code>、<code>short</code>、<code>char</code> 参与一般算术运算时通常先提升为 int；<code>short s=1; s=s+1;</code> 不能直接赋值，而 <code>s += 1</code> 的复合赋值有相应的隐式转换规则。<code>boolean</code> 不与 int 互转；double 到 float 可能损失精度。引用强转与数值强转是不同机制，不要把“截掉高位”用于解释引用类型强转。</p>
+<h2>六、构造器链与对象初始化</h2>
+<p><strong>对应：课5第24—28页；课5.2第12—16页。</strong> Java 21 中显式 <code>this(...)</code> 或 <code>super(...)</code> 必须出现在相应构造器的第一条语句；不写时，普通子类构造器会隐式尝试 <code>super()</code>。如果父类没有可访问的无参构造器，需要显式调用可用的父类带参构造器。</p>
+<pre><code class="language-text">首次需要初始化子类时：父类静态字段/静态块 → 子类静态字段/静态块
+每次创建子类对象时：对象字段默认值
+     → 父类实例字段/实例块 → 父类构造器主体
+     → 子类实例字段/实例块 → 子类构造器主体
+</code></pre>
+<p>同一类中的字段初始化和初始化块按源码出现顺序交错执行；静态部分属于类初始化，不应理解为每次 new 都重新执行。类已初始化时再次 new 不会重做类初始化。此图省略了 this 委托链、构造器实参计算与特殊类加载情形，是入门轨迹。</p>
+<p><strong>原页掩码实例（课5.2第15页，人工核对原图）：</strong></p>
+<pre><code class="language-java">class X {
+    protected int xMask = 0x00ff;
+    protected int fullMask;
+    X() { fullMask = xMask; }
+}
+class Y extends X {
+    protected int yMask = 0xff00;
+    Y() { fullMask |= yMask; }
+}
+// System.out.println(new Y().fullMask);  // 65535，即 0xffff
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>时点</th>
+<th>xMask</th>
+<th>yMask</th>
+<th>fullMask</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>默认值后</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>X 字段初始化后</td>
+<td>0x00ff</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>X 构造器主体后</td>
+<td>0x00ff</td>
+<td>0</td>
+<td>0x00ff</td>
+</tr>
+<tr>
+<td>Y 字段初始化后</td>
+<td>0x00ff</td>
+<td>0xff00</td>
+<td>0x00ff</td>
+</tr>
+<tr>
+<td>Y 构造器主体后</td>
+<td>0x00ff</td>
+<td>0xff00</td>
+<td>0xffff</td>
+</tr>
+</tbody>
+</table>
+<p><code>|=</code> 是按位或并赋值。父构造器中若调用可重写方法，动态分派可能提前进入子类，而此时子类字段显式初始化还没执行：数值字段仍为 0、引用仍为 null。设计时避免依赖尚未初始化的子类状态。</p>
+<h2>七、final 与 abstract</h2>
+<p><strong>对应：课5.2第10—26页。</strong></p>
+<pre><code class="language-java">final int[] a = {1, 2};
+a[0] = 9;              // 合法：修改数组内容
+// a = new int[]{3};   // 不合法：final 变量再次赋值
+</code></pre>
+<p>final 变量限制变量赋值；final 方法不允许被重写，但同名不同参数仍可以重载；final 类不能被继承。final 不等于 static，也不意味着对象深度不可变。blank final 可在符合确定赋值规则的位置赋一次值。</p>
+<pre><code class="language-java">abstract class Shape {
+    abstract double area();
+    void printArea() { System.out.println(area()); }
+}
+class Circle extends Shape {
+    private final double radius;
+    Circle(double radius) { this.radius = radius; }
+    @Override double area() { return Math.PI * radius * radius; }
+}
+</code></pre>
+<p>抽象方法没有方法体；包含抽象方法的普通类必须声明 abstract。抽象类可以没有抽象方法，可以有字段、构造器和普通方法。不能直接创建 Shape 自身的实例，但可以 <code>Shape s = new Circle(2);</code>。Circle 未提供必须实现的方法时，要么自身仍声明 abstract，要么通过可继承的已有具体方法满足要求。</p>
+<h2>八、Object、equals、hashCode 与 record</h2>
+<p><strong>对应：课5.2第27—29页；课5.3第1—12页。</strong> Object 是其他类的根超类，数组也是对象；Object 本身没有超类。<code>==</code> 对引用判断是否同一个对象，<code>equals</code> 的含义取决于类的实现。Object 默认的 equals 使用身份相等语义，String 与 record 等提供不同的相等规则。</p>
+<p>hashCode 不是对象的唯一编号：不同对象可以产生相同值。同一执行期间，在影响 equals 的信息没有改变的前提下应保持一致；equals 为 true 的两个对象必须有相同 hashCode，反过来 hashCode 相同不能保证 equals 为 true。HashSet/HashMap 的正确查找依赖这一契约；只重写 equals 而保留不兼容的 hashCode 可能使“逻辑相等”的对象无法按预期查找。</p>
+<pre><code class="language-java">record Point(int x, int y) { }
+// Point a = new Point(3, 4), b = new Point(3, 4);
+// System.out.println(a.x());       // 3
+// System.out.println(a.equals(b)); // true
+// System.out.println(a == b);      // false
+</code></pre>
+<p>record 会提供规范构造器、与组件同名的访问器和合适的 equals/hashCode/toString；它是<strong>浅不可变</strong>的数据载体，不保证引用组件指向的对象本身不可变。<code>record Box(java.util.List&lt;String&gt; xs) {}</code> 中，xs 引用不能重新赋值不代表列表不能修改；数组组件也不会自动按内容深度比较。</p>
+<p><code>clone()</code> 的可访问性和 Cloneable 约定需要具体检查，不等于一律深拷贝。Java 21 的 <code>finalize()</code> 已弃用且不保证及时或必然执行，资源关闭应使用 try-with-resources 等明确机制，不能依赖终结方法。</p>
+<h2>九、接口：能力、实现与引用</h2>
+<p><strong>对应：课6第3—20页。</strong></p>
+<pre><code class="language-java">interface Flyable {
+    int MAX = 100;             // public static final
+    void fly();                // public abstract
+    default void land() { System.out.println(&quot;降落&quot;); }
+    static void info() { System.out.println(&quot;飞行接口&quot;); }
+}
+class Bird implements Flyable {
+    @Override public void fly() { System.out.println(&quot;扇翅膀&quot;); }
+}
+// Flyable f = new Bird(); f.fly(); f.land(); Flyable.info();
+</code></pre>
+<p>接口字段隐式 public static final，但 final 引用所指对象可能可变。没有显式 private/default/static 的普通接口方法隐式 public abstract；实现它的具体方法须 public，不能降为包权限。接口还可以有 default、static，以及 Java 9 起的 private 辅助方法，所以课件中“接口只有抽象方法、所有成员都是 public”只适用于特定旧版或特定成员。</p>
+<p>接口引用 <code>Flyable f</code> 能调用 Flyable 可访问的实例方法，也能调用 Object 中适用的 public 实例方法，例如 <code>toString()</code>；不能直接调用 Bird 独有的 <code>sing()</code>。接口 static 方法应通过 <code>Flyable.info()</code> 调用，而不是 <code>f.info()</code>。接口可以 <code>extends A, B</code>；类可以 <code>extends Parent implements A, B</code>，而非 <code>extends A, B</code>。</p>
+<p>一个非抽象类实现接口时，必须最终满足接口的抽象方法，但具体方法可以由父类继承，不必在该类中重复写；抽象实现类可以暂不完成全部实现。接口类型的引用可赋给 Object 变量，这是引用类型转换规则；接口本身不是 <code>extends Object</code> 的子接口，且接口引用也可能为 null。</p>
+<h3>Comparable：不要用减法误判大小</h3>
+<p>课6第12—14页的天体比较代码是说明性片段，OCR 中省略字段及构造器。实际 Java 21 常用泛型：</p>
+<pre><code class="language-java">class Body implements Comparable&lt;Body&gt; {
+    private final int distance;
+    Body(int distance) { this.distance = distance; }
+    @Override public int compareTo(Body other) {
+        return Integer.compare(distance, other.distance);
+    }
+}
+</code></pre>
+<p>负数、零、正数分别表示小于、相等、 大于的排序关系；不要求返回 -1、0、1。<code>distance - other.distance</code> 在整数极值时可能溢出，因此优先用 <code>Integer.compare</code>。泛型示例是为说明规则而重写的版本，不是课件原始代码的逐字复制。</p>
+<h2>十、多个接口：字段、签名、返回值与异常</h2>
+<p><strong>对应：课6第21—28页；第23页已人工查看原图。</strong></p>
+<h3>10.1 同名字段</h3>
+<pre><code class="language-java">interface X { int VAL = 1; }
+interface Y { int VAL = 2; }
+class Z implements X, Y {
+    void show() {
+        // System.out.println(VAL); // 歧义
+        System.out.println(X.VAL + Y.VAL); // 3
+    }
+}
+</code></pre>
+<p>接口常量按声明类型选取，不是实例多态。简单名称 VAL 同时匹配两个无关接口时有歧义；用接口名限定能清楚表达选取。</p>
+<h3>10.2 同名方法</h3>
+<table>
+<thead>
+<tr>
+<th>两接口声明</th>
+<th>结果与例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>void f(int)</code> 与 <code>void f(String)</code></td>
+<td>不同签名，可作为重载；具体类最终要满足两个抽象签名</td>
+</tr>
+<tr>
+<td>两者都 <code>void f()</code></td>
+<td>一个符合规则的 public 实现可同时满足</td>
+</tr>
+<tr>
+<td><code>Number f()</code> 与 <code>Integer f()</code></td>
+<td>可由 <code>public Integer f()</code> 同时满足，返回类型协变兼容</td>
+</tr>
+<tr>
+<td><code>String f()</code> 与 <code>Integer f()</code></td>
+<td>返回类型互不兼容，通常不存在可同时满足两者的合法实现</td>
+</tr>
+<tr>
+<td>两个无关接口都提供 <code>default void f()</code></td>
+<td>实现类需解决默认方法冲突，例如显式重写</td>
+</tr>
+</tbody>
+</table>
+<p>原课件第23页说“两个方法仅返回类型不同，两超接口不能同时实现”。这是教学上的过度简化：若返回类型存在可替代关系（如 Number 与 Integer），一个更具体的返回类型可满足双方；无法协变兼容的情况才冲突。不同签名也不因“只差返回类型”而自动构成重载：重载首先要看参数签名。</p>
+<pre><code class="language-java">interface A { Number value(); }
+interface B { Integer value(); }
+class Both implements A, B {
+    @Override public Integer value() { return 42; }
+}
+</code></pre>
+<p>对于两个同签名的接口方法，具体实现的受检异常声明须同时满足两边。若 X 的 <code>setup()</code> 声明 <code>throws IOException</code>，而 Y 的 <code>setup()</code> 不声明受检异常，实现类可以不声明 IOException；不能为了满足 X 而忽略 Y 的限制。非受检异常不受这一受检异常声明规则限制。</p>
+<h3>10.3 默认方法冲突</h3>
+<pre><code class="language-java">interface Left { default String hi() { return &quot;L&quot;; } }
+interface Right { default String hi() { return &quot;R&quot;; } }
+class BothHi implements Left, Right {
+    @Override public String hi() {
+        return Left.super.hi() + Right.super.hi();
+    }
+}
+// new BothHi().hi() 得到 &quot;LR&quot;
+</code></pre>
+<p>这个例子中必须解决两个无关默认实现的冲突；若涉及父类已有具体方法、一个接口是另一个接口的子接口等，则按相应的更具体方法和类优先规则处理，不能机械地把所有同名方法都判为冲突。</p>
+<h2>十一、考前一页：辨认错误类型</h2>
+<ol>
+<li><strong>先看能否编译</strong>：未实现抽象方法、缩小重写权限、赋值类型不兼容、在静态上下文直接用 this/super、引用声明类型没有该方法，都是常见编译期问题。</li>
+<li><strong>再看运行期真实对象</strong>：强转不匹配抛 ClassCastException；对 null 调实例方法可能抛 NullPointerException；<code>null instanceof T</code> 自身是 false。</li>
+<li><strong>再定方法或字段</strong>：重载先编译期选签名；被重写的实例方法才动态分派；字段与静态方法不按对象动态类型做相同的选择。</li>
+<li><strong>涉及构造先列时间线</strong>：类初始化是否已发生？字段默认值是什么？父类构造器和初始化块何时执行？子类字段何时显式赋值？</li>
+<li><strong>接口先分类</strong>：字段、普通抽象方法、default、static、private；再判断访问权限、继承路径、返回类型及受检异常是否兼容。</li>
+</ol>
+<p>参考依据：<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html">Java 21 语言规范：类</a>、<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-9.html">接口</a>、<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-12.html">执行与初始化</a>、<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Record.html">Record API</a>。页码、题目和课件中的示例以本地四份扫描 PDF 为依据。</p></main></body></html>

@@ -1,0 +1,1353 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Java 原题与解析</title><style>body{margin:0;background:#f0f5f2;color:#172e39;font:16px/1.85 'Microsoft YaHei',system-ui,sans-serif}main{max-width:900px;margin:30px auto;background:#fff;padding:36px;border:1px solid #d7e3df;border-radius:14px}h1,h2,h3{line-height:1.4;color:#163b40}h2{padding-top:25px;border-top:1px solid #d7e3df}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f9f7;padding:18px;border-radius:8px}code{font-family:Consolas,monospace}a{color:#147e75}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{padding:7px;border:1px solid #d7e3df}@media(max-width:600px){main{margin:0;padding:20px;border:0}}</style></head><body><main><p><a href="../index.html">← 返回练习页</a></p><h1>历年判断题：原题、文件答案与复核</h1>
+<p>按 Java 21 审查；题目与原解析来自整理 PDF，未宣称逐题运行或核对原始试卷。</p>
+<h2 id="y2013-q1">2013 年第 1 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">1. 接口中不能有数据成员。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 接口中可以定义数据成员，但它们默认且只能是 public static
+       final 修饰的常量，并必须显式初始化。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。接口可以有字段；字段隐式 public static final，引用所指对象不一定不可变。</p>
+<hr />
+<h2 id="y2013-q2">2013 年第 2 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">2. Java 中抽象类不能创建对象。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√</p>
+<p>解析： 抽象类不能直接通过 new 抽象类() 实例化，必须由其非抽象子类继
+   承实现后才能创建对象（注：匿名内部类本质上是创建了隐式子类的对</p>
+<pre><code>象）。
+</code></pre>
+<h3>独立复核</h3>
+<p><strong>√ 意图可判</strong>。抽象类不能被直接实例化；匿名子类对象是具体子类对象，不是直接 new 抽象类本身。</p>
+<hr />
+<h2 id="y2013-q3">2013 年第 3 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">3. Java 中类和接口都只支持单一继承机制。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 类只支持单继承（一个类只能有一个直接父类），但接口支持多继承
+   （一个接口可以 extends 多个父接口）。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。类单继承，接口可扩展多个接口。</p>
+<hr />
+<h2 id="y2013-q4">2013 年第 4 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">4. final 类可以派生子类。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： final 修饰的类是最终类（如 String ），不能被继承，无法派生</p>
+<p>子类。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。final 类不能有子类。</p>
+<hr />
+<h2 id="y2013-q5">2013 年第 5 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">5. 4 的类型是 long 。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 整型字面量默认为 int 类型；要表示 long 类型需加后缀 L 或 l
+   （如 4L ）。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。字面量 4 是 int，不是 long。</p>
+<hr />
+<h2 id="y2013-q6">2013 年第 6 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">6. 私有方法不能被改写。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√</p>
+<p>解析： private 方法仅在本类内部可见，子类无法继承它，即使子类定义
+   了同名同参方法，也只是新定义的方法而非重写。</p>
+<h3>独立复核</h3>
+<p><strong>√ 可沿用</strong>。private 方法不被子类重写；同签名另行声明不构成覆盖。</p>
+<hr />
+<h2 id="y2013-q7">2013 年第 7 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">7. 0.5 的类型是 double 。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√</p>
+<p>解析： 浮点型字面量默认为 double 类型；要表示 float 类型需加后缀
+       f 或 F 。</p>
+<h3>独立复核</h3>
+<p><strong>√ 可沿用</strong>。0.5 为 double 字面量。</p>
+<hr />
+<h2 id="y2013-q8">2013 年第 8 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">8. 作为程序执行入口的 main 方法中可以使用任意的访问控制修饰符。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×
+   解析： 作为 JVM 启动入口的 main 方法必须声明为 public static void
+       main(String[] args) ，访问修饰符必须是 public 。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。Java 21 普通启动入口不是任意访问权限；<code>String...</code> 是数组参数的可变参数写法。</p>
+<hr />
+<h2 id="y2013-q9">2013 年第 9 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">9. Java 中构造器可以被继承。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 构造器不能被子类继承，子类只能通过 super(...) 调用父类构造</p>
+<p>器。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。构造器不被继承，但可通过适当的 super 构造器调用完成初始化。</p>
+<hr />
+<h2 id="y2013-q10">2013 年第 10 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">10. 通过对象引用无法访问静态成员。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×
+   解析： 虽然推荐通过 类名.静态成员 访问，但 Java 语法允许通过对象引用
+   访问静态域和静态方法（甚至引用为 null 时也能访问）。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。可用对象表达式访问可访问的静态成员；推荐使用类名。</p>
+<hr />
+<h2 id="y2013-q11">2013 年第 11 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">11. 一个类只能实现一个接口。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 一个类可以用 implements 同时实现多个接口，接口名之间用逗号</p>
+<p>分隔。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。类可实现多个接口。</p>
+<hr />
+<h2 id="y2013-q12">2013 年第 12 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">12. 数组对象的 length 域不允许被程序修改。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√</p>
+<p>解析： 数组创建后长度固定，其 length 是 public final int 常量域，
+   程序只能读取不能修改。</p>
+<h3>独立复核</h3>
+<p><strong>√ 可沿用</strong>。数组 length 不能赋值；原解析把它叫“常量域”时勿误解成可用于编译期常量表达式的常量变量。</p>
+<hr />
+<h2 id="y2013-q13">2013 年第 13 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">13. Java 中任何类都有缺省的构造器。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 只有当类中没有显式定义任何构造器时，编译器才会自动生成一个
+   无参缺省构造器；一旦定义了带参构造器，系统不再自动生成无参构造器。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。显式定义构造器后不再自动提供默认构造器。</p>
+<hr />
+<h2 id="y2013-q14">2013 年第 14 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">14. 局部变量没有缺省值。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√
+   解析： 成员变量和数组元素会自动赋予默认值，但方法/代码块中的局部变
+   量没有默认值，使用前必须显式初始化。</p>
+<h3>独立复核</h3>
+<p><strong>√ 可沿用</strong>。局部变量读取前须确定已赋值；可以先声明，再在后续语句中赋值。</p>
+<hr />
+<h2 id="y2013-q15">2013 年第 15 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">15. 方法在被改写时，访问控制修饰符不能改变。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 子类重写父类方法时，访问权限可以扩大（如父类为 protected ，
+   子类改为 public ），只是不能缩小。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。重写时访问范围可扩大，但不能缩小。</p>
+<hr />
+<h2 id="y2015-q1">2015 年第 1 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">1. 抽象方法必须定义在抽象类中，所以抽象类中的方法都是抽象方法。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 前半句正确（接口除外），但后半句错误：抽象类中既可以包含抽象
+   方法，也可以包含普通的具体方法，甚至可以一个抽象方法都没有。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。抽象类可以含具体方法；前半句还忽略接口中的抽象方法。</p>
+<hr />
+<h2 id="y2015-q2">2015 年第 2 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">2. 接口中只能定义常量和抽象方法。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√（按 Java 8 之前课程教材口径；Java 8+ 为 ×）
+   解析： 2015 年课程与教材基于 Java 8 之前规范，接口只允许定义 public
+       static final 常量和 public abstract 方法，原参考答案为 √。注：从
+      Java 8 起接口支持 default 和 static 方法，Java 9 起还支持 private
+   方法。</p>
+<h3>独立复核</h3>
+<p><strong>√ 旧口径／Java 21 ×</strong>。原题“只能”还漏掉嵌套类型，见高风险问题 1。</p>
+<hr />
+<h2 id="y2015-q3">2015 年第 3 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">3. 一个类中如果没有定义构造器，那么这个类就没有构造器。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 若类未显式定义任何构造器，编译器会自动为其提供一个无参缺省</p>
+<p>构造器。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用，指普通类</strong>。没有显式构造器时通常有默认构造器；匿名类构造器机制另行规定。</p>
+<hr />
+<h2 id="y2015-q4">2015 年第 4 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">4. static 关键字可以修饰成员变量，也可以修饰局部变量。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： static 只能修饰类成员（成员变量、方法、初始化块、内部类），
+   不能修饰局部变量。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。static 不修饰普通局部变量；原解析称 static 类为“内部类”不严谨，静态嵌套类不是狭义 inner class。</p>
+<hr />
+<h2 id="y2015-q5">2015 年第 5 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">5. Java 配置环境变量 path 的目的是为了可以查找到 .class 文件。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： PATH 用于定位 javac 、java 等可执行程序；用于查找 .class
+   字节码文件的环境变量是 CLASSPATH 。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。PATH 用于查找可执行命令；类路径可通过 CLASSPATH、<code>-cp</code> 等指定。</p>
+<hr />
+<h2 id="y2015-q6">2015 年第 6 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">6. 一个实例对象只能被一个变量引用。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 同一个堆中对象可以被多个引用变量同时指向（别名引用）。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。一个对象可由多个引用变量指向。</p>
+<hr />
+<h2 id="y2015-q7">2015 年第 7 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">7. 子类中改写父类的方法需要和父类被改写的方法具有相同的方法名、参数列表
+  以及返回值类型。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×
+   解析： 自 Java 5 引入协变返回类型后，子类重写方法的返回类型可以是父
+   类方法返回类型的子类型，不必完全相同（注：若返回基本类型或 void
+    则必须相同）。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。重写允许协变返回类型。</p>
+<hr />
+<h2 id="y2015-q8">2015 年第 8 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">8. 构造器不是方法，不能名复用。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 构造器虽然不是普通成员方法，但完全支持重载（名复用），一个类
+   可以定义多个参数列表不同的构造器。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。构造器不是方法，但可以重载。</p>
+<hr />
+<h2 id="y2015-q9">2015 年第 9 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">9. Android 技术由 Google 公司创立。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√
+   解析： 按课程教材及 2015 年参考答案口径判为 √（由 Google 主导推出并
+    发展）。</p>
+<h3>独立复核</h3>
+<p><strong>√ 意图可判，历史表述有争议</strong>。Google 主导发布和发展 Android；“创立”是否指最早起源需明确。</p>
+<hr />
+<h2 id="y2015-q10">2015 年第 10 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">10. I 为接口，由于不能用 I 创建对象，因此也不能利用 new I[10] 创建数组对
+  象。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×
+   解析： new I[10] 创建的是一个可存放 10 个 I 类型引用的数组对象（每
+   个元素初始化为 null ），并非实例化接口 I ，因此完全合法。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。<code>new I[10]</code> 创建引用数组，不创建接口实例。</p>
+<hr />
+<h2 id="y2015-q11">2015 年第 11 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">11. 基本数据类型的局部变量没有缺省值，但引用数据类型的局部变量有缺省值。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 无论基本类型还是引用类型，局部变量一律没有缺省值，使用前都</p>
+<p>必须显式赋值。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。无论基本类型或引用类型，局部变量都没有自动默认值。</p>
+<hr />
+<h2 id="y2015-q12">2015 年第 12 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">12. 接口中的方法都是 final 的。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 接口中的抽象方法需要由实现类重写，不能是 final （abstract
+   与 final 互斥）。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。接口方法不能一概为 final；现代接口还有不同种类的方法。</p>
+<hr />
+<h2 id="y2015-q13">2015 年第 13 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">13. 在 Java 中，子类可以改写父类中的任意方法。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 父类的 private 方法、final 方法和 static 方法均不能被子类</p>
+<p>重写。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。private、final 和 static 方法都不能按普通实例方法被重写。</p>
+<hr />
+<h2 id="y2015-q14">2015 年第 14 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">14. 抽象类不能定义引用。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 抽象类不能直接实例化，但完全可以声明其类型的引用变量，用于</p>
+<p>指向具体子类的对象以实现多态。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。可声明抽象类类型的引用。</p>
+<hr />
+<h2 id="y2015-q15">2015 年第 15 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">15. Java 中没有缺省的访问控制修饰符。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×（2015 原答案） / √（见《答案订正》）
+   解析： Java 存在“缺省（包级别）”这一访问控制权限，但该权限没有对应的
+   关键字修饰符（即不写 public / protected / private ）。2015 年参考答案
+    按“存在缺省访问权限”判 ×；而《java往年试卷答案订正.doc》中则按“不存
+   在缺省访问修饰符关键字”将类似表述订正为 √。考试遇到此题需注意区分
+    “权限”与“修饰符关键字”。</p>
+<h3>独立复核</h3>
+<p><strong>×／√ 存在原资料列明的口径冲突</strong>。存在默认包访问权限，但没有一个名为 default 的访问修饰关键字；要明确问“权限”还是“关键字”。</p>
+<hr />
+<h2 id="y2016-q1">2016 年第 1 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">1. Java 的 int 类型所占字节由具体软硬件环境决定。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×
+   解析： Java 具有平台无关性，所有基本数据类型的长度严格固定，int 恒
+   占 4 字节（32 位）。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。int 规定为 32 位。原解析称“所有基本类型长度严格固定”不宜推广到 boolean 的实际存储大小。</p>
+<hr />
+<h2 id="y2016-q2">2016 年第 2 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">2. Java 语言的形参唯一可用的修饰符是 final 。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√</p>
+<p>解析： 方法或构造器的形式参数只能使用 final 修饰符，不能使用访问控
+   制符或 static 。</p>
+<h3>独立复核</h3>
+<p><strong>√ 意图可判／字面不严谨</strong>。若包含注解则 final 并非唯一变量修饰符，见高风险问题 2。</p>
+<hr />
+<h2 id="y2016-q3">2016 年第 3 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">3. 在局部变量中，如果没有给定初始值，Java 会按照默认值进行赋值。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 局部变量不会获得默认值，未初始化就读取会导致编译错误。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。局部变量不会自动初始化。</p>
+<hr />
+<h2 id="y2016-q4">2016 年第 4 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">4. Java 程序里，可以将一个数组赋给一个类型为 Object 的变量。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√
+   解析： Java 中所有数组（包括基本类型数组和引用类型数组）都是对象，
+   其直接父类为 Object ，故可向上转型赋给 Object 变量。</p>
+<h3>独立复核</h3>
+<p><strong>√ 可沿用</strong>。任何数组对象都可赋给 Object 引用。</p>
+<hr />
+<h2 id="y2016-q5">2016 年第 5 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">5. 在类型转换中有些类型转换是不允许的，如 boolean 不能转换为 int 型。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√
+   解析： Java 中 boolean 与任何数值类型之间都不能进行隐式或显式强制
+   转换。</p>
+<h3>独立复核</h3>
+<p><strong>√ 可沿用</strong>。boolean 与数值类型不能通过 Java 内建数值转换互转。</p>
+<hr />
+<h2 id="y2016-q6">2016 年第 6 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">6. null instanceof Object 语句的返回结果总是 false 。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√</p>
+<p>解析： null 不是任何类的实例，故 instanceof 结果恒为 false 。</p>
+<h3>独立复核</h3>
+<p><strong>√ 意图可判</strong>。<code>null instanceof Object</code> 表达式为 false；把它单独称作可执行“语句”不严格。</p>
+<hr />
+<h2 id="y2016-q7">2016 年第 7 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">7. Java 源文件中最多只能有一个 public 类，所以编译后只能生成一个 .class
+  文件。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 前半句正确，但一个 .java 源文件可以包含多个非 public 类、
+   内部类或接口，编译后会为每个类/接口分别生成一个 .class 文件。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用，但前半解释过宽</strong>。一源文件可产生多个 class 文件；public 顶层类通常受文件名限制，public 嵌套类不在“最多一个 public 类”的简单说法内。</p>
+<hr />
+<h2 id="y2016-q8">2016 年第 8 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">8. 子类中如果使用 super() 调用超类构造器，必须是子类构造器的第一条语句。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√</p>
+<p>解析： super(...) 或 this(...) 只能出现在构造器的第一条语句位
+   置，且二者不能同时出现。</p>
+<h3>独立复核</h3>
+<p><strong>√ 可沿用，限 Java 21</strong>。显式 super 构造器调用必须是该构造器第一条语句。</p>
+<hr />
+<h2 id="y2016-q9">2016 年第 9 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">9. 如果超类没有无参构造器，则子类必须至少提供一个构造器。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√</p>
+<p>解析： 若子类不写构造器，编译器生成的默认无参构造器会隐式调用
+       super() ，而超类无无参构造器会导致编译失败；因此子类必须显式定义
+   构造器并调用超类的带参构造器。</p>
+<h3>独立复核</h3>
+<p><strong>√ 意图可判，不宜按原解析绝对化</strong>。匿名子类反例见高风险问题 3。</p>
+<hr />
+<h2 id="y2016-q10">2016 年第 10 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">10. 子类重写超类的方法抛出的异常只可以列出比其超类更少或更具体的类型（子
+  类型）。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√（针对受检异常）
+   解析： 对受检异常（Checked Exception）而言，子类重写方法的 throws
+   列表只能是父类对应方法异常集合的子集或子类型（非受检异常
+       RuntimeException 与 Error 不受此限制）。</p>
+<h3>独立复核</h3>
+<p><strong>√ 仅限受检异常／字面应判 ×</strong>。非受检异常可新增，见高风险问题 4。</p>
+<hr />
+<h2 id="y2016-q11">2016 年第 11 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">11. 如果一个方法会抛出异常，必须用 try-catch 语句进行处理。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 除了用 try-catch 捕获处理外，还可以通过 throws 将受检异常
+   继续向上抛出给调用者处理；非受检异常则既可不捕获也可不声明。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。受检异常可声明向上传播，非受检异常不强制捕获或声明。</p>
+<hr />
+<h2 id="y2016-q12">2016 年第 12 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">12. 在 Java 语言中，十六进制整型常量是以数字字符 0x 开头进行表示的。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√
+   解析： Java 中十六进制整型字面量以 0x 或 0X 开头。</p>
+<h3>独立复核</h3>
+<p><strong>√ 可沿用</strong>。十六进制整数字面量前缀为 0x 或 0X。</p>
+<hr />
+<h2 id="y2016-q13">2016 年第 13 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">13. 在 Java 语言中，利用对象引用作为实参调用 System.out.println 方法可以
+  得到该对象的字符串表示。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√</p>
+<p>解析： System.out.println(Object x) 内部调用
+       String.valueOf(x) ，若 x 非空则调用 x.toString() ，若为 null 则
+   输出 "null" 。</p>
+<h3>独立复核</h3>
+<p><strong>√ 意图可判</strong>。以 Object 重载和可正常执行的 toString 为例；null 会输出 <code>null</code>。</p>
+<hr />
+<h2 id="y2016-q14">2016 年第 14 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">14. 一个源文件中最多只能有一个 main 方法。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 一个源文件可以包含多个类，每个类都可以各自拥有一个 main 方
+   法，运行时通过 java 类名 指定执行哪一个。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。不同类可以各自有 main 方法。</p>
+<hr />
+<h2 id="y2016-q15">2016 年第 15 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">15. 实现接口的类可以有非静态域，也可以有静态方法。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√</p>
+<p>解析： 接口本身不限制实现类定义自己的实例域、静态域、实例方法或静</p>
+<p>态方法。</p>
+<h3>独立复核</h3>
+<p><strong>√ 可沿用</strong>。实现类可以有实例字段和静态方法。</p>
+<hr />
+<h2 id="y2017-q1">2017 年第 1 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">1. 因为抽象的类不能实例化，故抽象的类中不能有构造器。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 抽象类可以有构造器（若未显式定义，编译器也会生成默认无参构
+   造器），用于在创建子类对象时通过 super(...) 初始化抽象类自身定义的
+   成员变量。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。抽象类可以定义构造器，供构造子类对象时调用。</p>
+<hr />
+<h2 id="y2017-q2">2017 年第 2 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">2. 父类中的 final 方法不能被子类改写。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√</p>
+<p>解析： final 修饰方法的核心作用就是禁止子类重写该方法。</p>
+<h3>独立复核</h3>
+<p><strong>√ 可沿用</strong>。可继承的 final 方法不能重写。</p>
+<hr />
+<h2 id="y2017-q3">2017 年第 3 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">3. 如果一个类声明实现某个接口，就必须给出该接口的所有方法的具体实现。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 如果该实现类本身被声明为 abstract （抽象类），它可以只实现部
+   分方法甚至不实现任何方法，将剩余抽象方法留给子类实现。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。抽象实现类可暂不实现所有抽象方法；接口还可能有 default/static/private 方法。</p>
+<hr />
+<h2 id="y2017-q4">2017 年第 4 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">4. 表达式 3.0 + 2 的类型是 double 。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√</p>
+<p>解析： 3.0 是 double 型，2 是 int 型，运算时 int 自动提升为
+       double ，结果为 double 。</p>
+<h3>独立复核</h3>
+<p><strong>√ 可沿用</strong>。3.0 + 2 的表达式类型为 double。</p>
+<hr />
+<h2 id="y2017-q5">2017 年第 5 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">5. 接口中可以声明非静态的属性（域）。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 接口中所有域均隐含为 public static final ，不能声明非静态实
+   例域。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。接口字段隐式 static。</p>
+<hr />
+<h2 id="y2017-q6">2017 年第 6 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">6. 当且 X 是一个接口，Y 是一个类时，&quot;X extends Y&quot; 是正确的。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 接口只能继承接口（interface X extends Y 中 Y 必须是接
+    口），不能继承类。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。接口不能扩展类；PDF 原题“当且”疑似文字错误，不影响该规则。</p>
+<hr />
+<h2 id="y2017-q7">2017 年第 7 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">7. 异常处理时，应先捕获父类异常，再捕获子类异常。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 恰好相反，必须先 catch 子类异常，再 catch 父类异常，否则子
+   类异常的 catch 块永远不可达，导致编译报错。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。同一 try 的多个 catch 若同时覆盖父子类，子类捕获应在父类之前。</p>
+<hr />
+<h2 id="y2017-q8">2017 年第 8 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">8. 既然调用线程对象 start() 方法时会执行 run() 方法，我们也可以直接调用
+  线程对象的 run() 方法来实现多线程功能。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 直接调用 run() 只是在当前线程中执行普通方法调用，不会启动新
+   线程；只有调用 start() 才能真正创建并调度新线程。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。直接调用 run 不会启动新线程。</p>
+<hr />
+<h2 id="y2017-q9">2017 年第 9 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">9. Java 内部的符号编码是 Unicode 码。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√
+   解析： Java 内部字符统一采用 Unicode 编码。</p>
+<h3>独立复核</h3>
+<p><strong>√ 意图可判</strong>。Java 字符表示基于 Unicode/UTF-16 码元，不能据此说所有字符固定占 16 位。</p>
+<hr />
+<h2 id="y2017-q10">2017 年第 10 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">10. protected 修饰的成员变量，只能被自身或同一个包中的类访问。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×
+   解析： 遗漏了“不同包中的子类”。protected 成员可被本类、同包其他类
+   以及不同包中的子类访问。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。跨包子类在特定限制下也可以访问 protected 成员。</p>
+<hr />
+<h2 id="y2017-q11">2017 年第 11 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">11. Java 方法重载（方法名复用）不受方法返回值的限制。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√</p>
+<p>解析： 方法重载只看方法名相同且参数列表（个数、类型、顺序）不同，
+   返回类型可以相同也可以不同（但仅返回类型不同不能构成重载）。</p>
+<h3>独立复核</h3>
+<p><strong>√ 意图可判</strong>。合法重载可有相同或不同返回类型；只改返回类型不能构成重载。</p>
+<hr />
+<h2 id="y2017-q12">2017 年第 12 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">12. Java 语言中，只要某个对象不是 null ，都可以调用该对象 toString() 方
+  法。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√
+   解析： Java 中所有类都直接或间接继承自 Object 类（数组亦然），因此
+   任何非 null 对象都继承有 public String toString() 方法。</p>
+<h3>独立复核</h3>
+<p><strong>√ 意图可判</strong>。非 null 对象通常可调用继承的 public toString；可调用不保证调用一定正常返回。</p>
+<hr />
+<h2 id="y2017-q13">2017 年第 13 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">13. 异常处理时，必须要有 finally 程序块。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： try 可以只搭配 catch （try-catch ），也可以只搭配 finally
+      （try-finally ），finally 并非必须。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。异常处理并非一定需要 finally。</p>
+<hr />
+<h2 id="y2017-q14">2017 年第 14 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">14. 创建二维数组时，其第二个维度的大小可以不固定。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√
+   解析： Java 的二维数组本质是“数组的数组”，支持不规则数组（锯齿数
+    组），如 int[][] a = new int[3][]; 后再为每行分配不同长度。</p>
+<h3>独立复核</h3>
+<p><strong>√ 可沿用</strong>。二维数组是数组的数组，可各行不同长度或为 null。</p>
+<hr />
+<h2 id="y2017-q15">2017 年第 15 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">15. Java 语言中，Exception 类是 Error 类的子类。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： Exception 和 Error 是平级关系，它们都是 Throwable 的直接
+   子类。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。Exception 与 Error 都直接继承 Throwable。</p>
+<hr />
+<h2 id="y2018-q1">2018 年第 1 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">1. Java 中一个类只能实现一个接口。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 一个类可以通过 implements 同时实现多个接口。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。类可以实现多个接口。</p>
+<hr />
+<h2 id="y2018-q2">2018 年第 2 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">2. 方法在被改写时，其 throws 子句中的异常类型和数目都不能改变。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 子类重写方法时，声明抛出的受检异常可以比父类更少、更具体
+   （子类），甚至不抛出任何异常。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。重写时受检异常声明可缩小或省略。</p>
+<hr />
+<h2 id="y2018-q3">2018 年第 3 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">3. final 变量必须在声明的同时进行初始化。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×
+   解析： Java 支持“空白 final ”（blank final）：局部变量可在首次使用前赋
+   值；实例 final 域可在实例初始化块或构造器中初始化；静态 final 域
+   可在静态初始化块中初始化。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。blank final 可在满足确定赋值规则的后续位置赋值。</p>
+<hr />
+<h2 id="y2018-q4">2018 年第 4 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">4. super(1, 2); 是对超类方法的调用。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： super(1, 2); 是对超类带参构造器的调用；调用超类方法应写作
+      super.方法名(...) 。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。super(...) 调用构造器，而不是普通方法。</p>
+<hr />
+<h2 id="y2018-q5">2018 年第 5 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">5. 如果 A 是 B 的子类，则 A[] 是 B[] 的子类型。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√
+   解析： Java 中的数组是协变的（covariant）：若 A 是 B 的子类型，则
+       A[] 是 B[] 的子类型，可以将 A[] 赋给 B[] 引用。</p>
+<h3>独立复核</h3>
+<p><strong>√ 可沿用</strong>。引用类型数组协变，A 为 B 子类型时 A[] 亦为 B[] 子类型。</p>
+<hr />
+<h2 id="y2018-q6">2018 年第 6 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">6. 私有方法不能被改写。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√</p>
+<p>解析： private 方法对子类不可见，不能被继承或改写。</p>
+<h3>独立复核</h3>
+<p><strong>√ 可沿用</strong>。private 方法不能被重写。</p>
+<hr />
+<h2 id="y2018-q7">2018 年第 7 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">7. 静态方法不能被改写。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√</p>
+<p>解析： 静态方法属于类而非实例，不参与动态绑定，不能被改写（子类定
+   义同名同参静态方法属于隐藏）。</p>
+<h3>独立复核</h3>
+<p><strong>√ 可沿用</strong>。静态方法可隐藏而非实例重写。</p>
+<hr />
+<h2 id="y2018-q8">2018 年第 8 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">8. 用 Runnable 接口实现类所创建的对象是线程。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： Runnable 实现类的对象只是一个可执行任务，不是线程对象，必
+   须传入 new Thread(runnable) 才能创建线程对象。</p>
+<h3>独立复核</h3>
+<p><strong>× 意图可判</strong>。普通 Runnable 实例通常是任务，未必是线程对象；但 Thread 自身实现 Runnable，原解析“一律不是线程对象”过度概括。</p>
+<hr />
+<h2 id="y2018-q9">2018 年第 9 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">9. 静态方法可以被隐藏。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√</p>
+<p>解析： 子类定义与父类签名相同的 static 方法时，父类静态方法会被隐
+   藏，调用哪个版本取决于引用的声明类型。</p>
+<h3>独立复核</h3>
+<p><strong>√ 可沿用</strong>。符合规则的同签名子类静态方法隐藏父类静态方法。</p>
+<hr />
+<h2 id="y2018-q10">2018 年第 10 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">10. 构造器中可以调用本类中的其他构造器。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√</p>
+<p>解析： 可在构造器的第一条语句中使用 this(实参列表) 调用本类的其他重
+   载构造器。</p>
+<h3>独立复核</h3>
+<p><strong>√ 可沿用，限 Java 21</strong>。可用 this(...) 委托本类另一构造器，必须满足构造器调用位置和不能循环委托等规则。</p>
+<hr />
+<h2 id="y2018-q11">2018 年第 11 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">11. 抽象类不能派生子类。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 抽象类存在的目的正是为了被子类继承扩展。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。抽象类可有子类。</p>
+<hr />
+<h2 id="y2018-q12">2018 年第 12 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">12. 静态方法中不能出现 this 引用。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√</p>
+<p>解析： 静态方法属于类，调用时可能不存在任何对象实例，因此方法体内
+   不能使用 this （也不能使用 super ）。</p>
+<h3>独立复核</h3>
+<p><strong>√ 意图可判</strong>。静态方法自身没有当前 this；方法体中局部或匿名类的实例上下文另有规则。</p>
+<hr />
+<h2 id="y2018-q13">2018 年第 13 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">13. public 方法在被改写时，访问控制修饰符不能改变。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√</p>
+<p>解析： 重写时访问权限不能缩小，而 public 已经是最高访问权限，因此
+   只能保持 public 。</p>
+<h3>独立复核</h3>
+<p><strong>√ 可沿用</strong>。重写 public 实例方法仍需 public。</p>
+<hr />
+<h2 id="y2018-q14">2018 年第 14 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">14. 定义方法时，参数的数目必须确定下来。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×
+   解析： Java 5 起支持可变参数列表（如 void f(int... x) ），允许在调
+   用时传入任意个数的同类型实参。</p>
+<h3>独立复核</h3>
+<p><strong>× 不宜强判</strong>。定义时形参个数与调用时实参个数不同，见高风险问题 5。</p>
+<hr />
+<h2 id="y2018-q15">2018 年第 15 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">15. final 类的所有方法隐含地成为 final 。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√</p>
+<p>解析： final 类不能被继承，因此其所有方法天然无法被子类改写，等效
+   于隐含 final 。</p>
+<h3>独立复核</h3>
+<p><strong>√ 意图可判</strong>。在不能被子类重写的效果上相近，但不是所有声明都自动带有反射可见的 final 标志。</p>
+<hr />
+<h2 id="y2020-q1">2020 年第 1 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">1. private 修饰的成员变量可以在本类或其本包中子类中使用。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： private 成员仅限本类内部访问，即使是同一包中的子类也无法直
+   接访问。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。同包子类不能仅因同包而直接访问父类 private 字段；嵌套类访问情况另有规则。</p>
+<hr />
+<h2 id="y2020-q2">2020 年第 2 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">2. Java 类只能继承一个父类，但可以同时实现多个接口。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√
+   解析： Java 采用“类单继承、接口多实现”机制。</p>
+<h3>独立复核</h3>
+<p><strong>√ 可沿用</strong>。普通类至多一个直接父类，可以实现多个接口；Object 无直接父类。</p>
+<hr />
+<h2 id="y2020-q3">2020 年第 3 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">3. static 修饰的成员变量可以不经过实例化直接通过类名引用。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√</p>
+<p>解析： 静态变量（类变量）随类加载而存在，可直接通过 类名.变量名 访
+   问。</p>
+<h3>独立复核</h3>
+<p><strong>√ 意图可判</strong>。可访问的静态字段可通过类名访问，不需要创建类的实例。</p>
+<hr />
+<h2 id="y2020-q4">2020 年第 4 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">4. static 不可以和 abstract 修饰符同时使用。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√</p>
+<p>解析： 抽象方法没有实现体，需要子类通过动态绑定重写；而静态方法属
+   于类且不可重写，两者不能同时修饰方法（注：静态内部类可以是
+       abstract 的，但在本科期末题中本题专指方法修饰符冲突，判 √）。</p>
+<h3>独立复核</h3>
+<p><strong>√ 不宜按原文强判</strong>。两修饰符同用于方法非法，但 static abstract 成员类合法，见高风险问题 6。</p>
+<hr />
+<h2 id="y2020-q5">2020 年第 5 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">5. 子类必须通过 super 关键字调用父类的构造函数。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 若父类存在无参构造器，子类构造器可以不显式写 super() ，编译
+   器会自动隐式插入对父类无参构造器的调用。</p>
+<h3>独立复核</h3>
+<p><strong>× 意图可判</strong>。子类源码不一定显式写 super，可有隐式调用；匿名类构造机制也不同。</p>
+<hr />
+<h2 id="y2020-q6">2020 年第 6 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">6. 一个 Java 源程序编译后可能产生几个字节码文件。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√</p>
+<p>解析： 源文件中每定义一个类（含内部类、匿名类）或接口，编译后都会
+   生成一个独立的 .class 文件。</p>
+<h3>独立复核</h3>
+<p><strong>√ 可沿用</strong>。一个源文件可能生成多个 class 文件。</p>
+<hr />
+<h2 id="y2020-q7">2020 年第 7 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">7. Java 中，构造方法可以有返回值。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 构造器不能声明返回类型（连 void 也不能写），也不能通过
+       return 值; 返回数值（注：允许写无值 return; 提前退出构造器）。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。构造器不声明返回类型；允许不带值的 return。</p>
+<hr />
+<h2 id="y2020-q8">2020 年第 8 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">8. 用 abstract 修饰的类称为抽象类，它不能实例化。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√</p>
+<p>解析： 抽象类不能用 new 直接创建本类实例。</p>
+<h3>独立复核</h3>
+<p><strong>√ 意图可判</strong>。抽象类不能直接实例化，子类对象可包含其父类部分。</p>
+<hr />
+<h2 id="y2020-q9">2020 年第 9 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">9. 每个类中，必须有 main 方法，否则程序无法运行。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×
+   解析： 一个 Java 应用程序只需在作为启动入口的主类中包含 main 方法即
+   可，其他辅助类不需要 main 方法。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。辅助类不需要 main；运行入口另按具体启动方式确定。</p>
+<hr />
+<h2 id="y2020-q10">2020 年第 10 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">10. 实现接口时，需对接口中的所有方法都要实现。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 只有非抽象类实现接口时才必须实现全部抽象方法；若实现类是抽
+   象类，则可以只实现部分或不实现。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。抽象实现类不必实现全部抽象方法；具体类也可继承已有实现。</p>
+<hr />
+<h2 id="y2020-q11">2020 年第 11 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">11. 局部变量在使用之前无需初始化，因为有该变量类型的默认值。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 局部变量没有默认值，使用前必须显式初始化。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。局部变量没有默认值。</p>
+<hr />
+<h2 id="y2020-q12">2020 年第 12 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">12. for 语句中定义的变量，当 for 语句执行完时，该变量就消亡了。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√</p>
+<p>解析： 在 for (int i = 0; ...) 初始化部分声明的循环变量，其作用域
+   仅限于该 for 语句块内，循环结束后即超出作用域失效。</p>
+<h3>独立复核</h3>
+<p><strong>√ 意图可判</strong>。for 初始化声明的局部变量在循环语句外不可按名称访问；“作用域结束”不应直接等同于运行时存储立刻消亡，捕获值等仍可能存在。</p>
+<hr />
+<h2 id="y2020-q13">2020 年第 13 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">13. 声明一个类时，必须用 public 修饰符。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 顶层类可以不写 public ，此时具有默认（包级别）访问权限。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。顶层类可以不写 public。</p>
+<hr />
+<h2 id="y2020-q14">2020 年第 14 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">14. 一个 Java 源程序可以包含多个 class 类。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√</p>
+<p>解析： 一个 .java 文件中可以定义多个类，但最多只能有一个 public
+   顶层类，且其类名必须与文件名一致。</p>
+<h3>独立复核</h3>
+<p><strong>√ 可沿用</strong>。一个源文件可以有多个类；普通文件名规则主要约束 public 顶层类型。</p>
+<hr />
+<h2 id="y2020-q15">2020 年第 15 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">15. 编译过程中出现的问题称为异常。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×
+   解析： 编译过程中出现的是编译错误（语法/类型错误）；异常
+    （Exception）是指程序在运行期间发生的不正常事件。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。编译错误与程序运行时抛出的异常不是同一个概念。</p>
+<hr />
+<h2 id="y2021-q1">2021 年第 1 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">1. 在 Java 中，类的单一继承机制指的是，任何类只能派生一个子类。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×
+   解析： 单一继承指的是“每个子类只能有一个直接父类”，而不是“一个父类
+   只能有一个子类”；一个父类可以派生任意多个子类。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。单继承限制直接父类数量，不限制派生子类数量。</p>
+<hr />
+<h2 id="y2021-q2">2021 年第 2 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">2. 方法在被改写时，参数的数目不能改变。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√</p>
+<p>解析： 方法重写要求方法名和参数列表（个数、类型、顺序）完全一致；</p>
+<p>若参数数目改变则变成方法重载。</p>
+<h3>独立复核</h3>
+<p><strong>√ 可沿用，按普通非泛型重写入门规则</strong>。改变参数数量不会重写该方法。</p>
+<hr />
+<h2 id="y2021-q3">2021 年第 3 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">3. 在名复用的方法之间，参数的数目既可以相同，也可以不同。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√
+   解析： 方法重载（名复用）只要参数列表不同即可——参数数目可以不
+   同，数目相同时只要对应位置参数类型不同也构成重载。</p>
+<h3>独立复核</h3>
+<p><strong>√ 可沿用</strong>。重载可同参数个数而类型不同，也可参数个数不同。</p>
+<hr />
+<h2 id="y2021-q4">2021 年第 4 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">4. 对于任何非抽象类，都可以利用无参构造器创建其对象。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 如果一个非抽象类显式定义了带参构造器而未定义无参构造器，或
+   者将无参构造器声明为 private ，外部就无法用无参构造器创建对象。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。具体类可以没有无参构造器或无权访问它。</p>
+<hr />
+<h2 id="y2021-q5">2021 年第 5 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">5. 自定义异常必须是检测异常（也称为受检查异常）。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 自定义异常既可以继承 Exception （受检异常），也可以继承
+       RuntimeException （非受检异常）。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。可以自定义 RuntimeException 子类。</p>
+<hr />
+<h2 id="y2021-q6">2021 年第 6 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">6. Java 是跨平台语言，因此 J2ME 程序可以在 J2EE 上运行。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 跨平台指同一套符合规范的字节码可在不同操作系统的 JVM 上运
+   行；但 J2ME（嵌入式/移动版）与 J2EE（企业版）的类库 API 体系不同，
+   二者程序并不直接通用。</p>
+<h3>独立复核</h3>
+<p><strong>× 意图可判</strong>。跨平台不保证不同 Java 平台 API 彼此兼容；特定程序、库和适配层条件下仍有可能运行。</p>
+<hr />
+<h2 id="y2021-q7">2021 年第 7 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">7. 局部变量只能是基本数据类型，而不能是引用数据类型。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 局部变量既可以是基本数据类型，也可以是类、接口、数组等引用</p>
+<p>数据类型。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。局部变量也可以是引用类型。</p>
+<hr />
+<h2 id="y2021-q8">2021 年第 8 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">8. 在 Java 中，线程是线程类的对象；反过来，用线程类创建的对象就是线程。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×
+   解析： 按 2021 参考答案口径判 ×：仅 new Thread() 创建的是处于新建
+   状态的线程对象，尚未启动成为正在运行的执行线索；且更严格地说，线程
+   是进程中的一条动态执行路径，对象只是其在 Java 中的句柄封装。</p>
+<h3>独立复核</h3>
+<p><strong>× 不宜强判</strong>。线程对象与执行活动的术语混用，见高风险问题 8。</p>
+<hr />
+<h2 id="y2021-q9">2021 年第 9 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">9. Java 中任何类都是 Object 的子类。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√（2021 原答案）
+   解析： 除 Object 类本身外，Java 中所有其他类都直接或间接继承自
+       Object 类（课程考试常规表述判 √）。</p>
+<h3>独立复核</h3>
+<p><strong>√ 按课堂口径；严格字面为 ×</strong>。Object 自身反例见高风险问题 7。</p>
+<hr />
+<h2 id="y2021-q10">2021 年第 10 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">10. Java 程序需要编译后才能运行，优化的编译器能使 Java 程序具有和 C 语言一
+  样的运行效率。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×
+   解析： Java 编译生成的是字节码而非直接的本地机器码，运行依赖 JVM
+     解释/JIT 及垃圾回收等机制，在教材口径下不能说具有和 C 语言完全一样
+   的底层运行效率。</p>
+<h3>独立复核</h3>
+<p><strong>× 不宜强判</strong>。运行效率取决于实现和工作负载；见高风险问题 8。</p>
+<hr />
+<h2 id="y2021-q11">2021 年第 11 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">11. 包移入语句使用的关键字是 package 。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 包移入（导入）语句使用的是 import 关键字；package 用于包声</p>
+<p>明。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。import 是导入，package 是包声明。</p>
+<hr />
+<h2 id="y2021-q12">2021 年第 12 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">12. 和接口类似，抽象类中所有方法都是抽象方法。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 抽象类可以包含具体实现的非抽象方法。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。抽象类可以有具体方法；Java 21 接口方法也不全是 abstract。</p>
+<hr />
+<h2 id="y2021-q13">2021 年第 13 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">13. Java 程序中，包声明语句必须是第一条语句。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√</p>
+<p>解析： 如果源文件中包含 package 语句，它必须位于所有 import 和类
+   型声明之前，即第一条非注释语句。</p>
+<h3>独立复核</h3>
+<p><strong>√ 意图可判</strong>。若存在包声明，它先于 import 和类型声明；源文件也可以没有显式包声明，空行、注释及包注解不能机械理解成普通语句。</p>
+<hr />
+<h2 id="y2021-q14">2021 年第 14 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">14. 实例变量（非静态域）没有缺省值，使用前必须明确赋值。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 实例变量在对象创建时会自动赋予对应类型的默认值（数值为
+       0 / 0.0 ，boolean 为 false ，char 为 '\u0000' ，引用为 null ）；没
+   有默认值的是局部变量。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。实例字段有默认值；blank final 还受确定赋值规则约束。</p>
+<hr />
+<h2 id="y2021-q15">2021 年第 15 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">15. 如果子类实例变量隐藏了父类的实例变量，则子类对象中不存在被隐藏的实例
+  变量。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 父类中被隐藏的实例变量依然存在于子类对象的内存中，只是被子
+   类同名变量遮蔽了，仍可通过 super.变量名 或父类引用访问。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。隐藏不删除父类字段；super 访问需在允许的实例上下文中。</p>
+<hr />
+<h2 id="y2022-q1">2022 年第 1 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">1. 字符串对象的长度是可以变化的。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×
+   解析： String 是不可变对象（immutable），一旦创建其内容和长度都不
+   能改变（可变字符串应使用 StringBuilder 或 StringBuffer ）。</p>
+<h3>独立复核</h3>
+<p><strong>× 意图可判</strong>。若“字符串对象”特指 String，其长度不可变；StringBuilder 是不同的可变字符序列类型。</p>
+<hr />
+<h2 id="y2022-q2">2022 年第 2 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">2. 可以使用 length 属性获得字符串的长度。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 数组使用 length 属性（域），而 String 必须调用 length() 方
+   法获取长度。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。String 使用 length() 方法，数组使用 length 字段。</p>
+<hr />
+<h2 id="y2022-q3">2022 年第 3 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">3. Java 的源代码中定义几个类，编译结果就生成几个以 .class 后缀的字节码。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√（常规口径；严格意义若含接口/匿名内部类则不止，原卷按 √ 理
+   解）</p>
+<p>解析： 每个类（含成员内部类、局部类、匿名类）在编译后都会各自对应
+   生成一个 .class 字节码文件；若仅考虑普通类，定义几个类就生成几个
+       .class 文件。</p>
+<h3>独立复核</h3>
+<p><strong>√ 仅限简化口径</strong>。接口、匿名类及编译器生成的其他类文件可使“几个类恰好几个 class 文件”不成立；题目若按所有源代码情形严格判断应为 ×。</p>
+<hr />
+<h2 id="y2022-q4">2022 年第 4 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">4. Java 语言的标识符是区分大小写的。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√
+   解析： Java 严格区分大小写，例如 count 与 Count 是两个不同的标识
+   符。</p>
+<h3>独立复核</h3>
+<p><strong>√ 可沿用</strong>。Java 标识符区分大小写。</p>
+<hr />
+<h2 id="y2022-q5">2022 年第 5 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">5. 即使方法没有返回值，在方法体中也可以使用 return 。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√</p>
+<p>解析： 返回类型为 void 的方法可以使用不带返回值的 return; 语句提
+   前结束方法执行。</p>
+<h3>独立复核</h3>
+<p><strong>√ 可沿用</strong>。void 方法中可使用 <code>return;</code>。</p>
+<hr />
+<h2 id="y2022-q6">2022 年第 6 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">6. 抽象的方法可以用 final 修饰。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： abstract 要求子类必须重写，final 禁止子类重写，二者不能同
+   时修饰同一个方法。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。同一方法不能同时 abstract 和 final。</p>
+<hr />
+<h2 id="y2022-q7">2022 年第 7 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">7. 私有的方法用不用 final 修饰，效果一样。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√</p>
+<p>解析： private 方法对子类不可见，天然无法被子类重写，因此在继承语
+   义上与 private final 效果相同（隐含 final 特性）。</p>
+<h3>独立复核</h3>
+<p><strong>√ 不宜按‘所有效果相同’强判</strong>。应限定重写语义，见高风险问题 9。</p>
+<hr />
+<h2 id="y2022-q8">2022 年第 8 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">8. 已知接口 I 为：public interface I { public void eat(); } ，则右边的
+  代码能通过编译：public abstract class T implements I { void
+    toEat() { this.eat(); } }
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√</p>
+<p>解析： T 是抽象类，实现接口 I 时不必给出 eat() 的实现，且 T 继承
+   了接口的抽象方法 eat() ，因此在 toEat() 中调用 this.eat() 完全合
+   法，可以通过编译。</p>
+<h3>独立复核</h3>
+<p><strong>√ 可沿用</strong>。抽象实现类可暂不实现 eat，实例方法里可调用其抽象方法。</p>
+<hr />
+<h2 id="y2022-q9">2022 年第 9 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">9. 每个类只允许有一个私有的构造器。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 构造器可以重载，一个类可以有任意多个参数列表不同的 private
+   构造器。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。private 构造器可以重载。</p>
+<hr />
+<h2 id="y2022-q10">2022 年第 10 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">10. catch 后面一对小括号中的变量一定是 Throwable 类的实例。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√
+   解析： Java 规定只有 Throwable 及其子类的类型才能被 throw 抛出和
+   被 catch 捕获，因此 catch 参数必然是 Throwable 类型的实例。</p>
+<h3>独立复核</h3>
+<p><strong>√ 意图可判</strong>。catch 参数的类型属于 Throwable 类型层次，接收到的是抛出的非 null 可抛对象；变量不是对象本身。</p>
+<hr />
+<h2 id="y2022-q11">2022 年第 11 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">11. Java switch 语句中，default 必须放在所有 case 的最后。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： default 分支可以放在 switch 语句块中的任意位置（开头、中间
+   或末尾），只是习惯上放在最后；若不在最后且没有 break ，匹配后会继续
+   穿透执行后续分支。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。default 不要求必须最后；传统 switch 要考虑穿透。</p>
+<hr />
+<h2 id="y2022-q12">2022 年第 12 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">12. 对于某个类中访问控制是 public 的成员，其他任何类都可以访问。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 成员的可访问性受限于其所属类的可访问性。如果该类本身是默认
+   （包级别）访问权限（非 public ），则其他包中的类无法访问该类，也就
+   无法直接访问其 public 成员。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用，须修正原举例</strong>。见高风险问题 10。</p>
+<hr />
+<h2 id="y2022-q13">2022 年第 13 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">13. 一个数组一旦被创建，其元素一定会被初始化。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√</p>
+<p>解析： 无论数组是成员变量还是局部变量，只要通过 new 创建数组对象，
+   其所有元素都会被自动初始化为对应类型的默认值（如 0 、false 、
+       null ）。</p>
+<h3>独立复核</h3>
+<p><strong>√ 可沿用</strong>。数组元素在创建时初始化；显式初始化器可覆盖默认值。</p>
+<hr />
+<h2 id="y2022-q14">2022 年第 14 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">14. 子类的方法中可以用 super 关键字调用从父类继承的静态方法。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>√（在子类实例方法中合法，静态方法中不可用）
+   解析： 根据 JLS §15.12.1，在子类的非静态（实例）方法中，super.静态
+     方法名() 语法完全合法，能够通过编译并调用父类的静态方法（尽管规范
+   不推荐这样写；需注意在子类的 static 方法中不能使用 super ）。</p>
+<h3>独立复核</h3>
+<p><strong>√ 可沿用，限子类实例方法和可访问的父类静态方法</strong>。<code>super.method()</code> 可调用继承的静态方法，静态上下文不能直接使用 super。</p>
+<hr />
+<h2 id="y2022-q15">2022 年第 15 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">15. 不使用强制转换，表达式的类型不可能是 short 。
+</code></pre>
+<h3>文件答案与原解析</h3>
+<p>×</p>
+<p>解析： 单独的 short 类型变量（如 short s = 1; 中的表达式 s ）、
+       short 数组元素 arr[0] 或返回 short 的方法调用，其表达式类型本身
+   就是 short ，无需强制转换。容易混淆的是二元算术运算（如 s1 + s2 ）
+   才会自动提升为 int 。</p>
+<pre><code>         38三、编程题（共 题）
+</code></pre>
+<p>说明：以下按年份整理历年期末试卷全部编程与 UML 设计题（25 题），并补充课
+ 程课件第 3–9 章课后编程作业（13 题）。每题均给出解题思路与易错点解析以及
+ 规范可运行的参考代码（同一题若含多个类，按单文件非 public 辅助类 + 一个
+  public 主类的形式给出，可直接编译运行；不同题目间若有同名类如 Test 、
+  I 、Number ，练习时请分目录保存）。</p>
+<h3>独立复核</h3>
+<p><strong>× 可沿用</strong>。short 变量、数组元素或 short 返回方法调用都可形成 short 类型表达式。</p>
+<hr /></main></body></html>

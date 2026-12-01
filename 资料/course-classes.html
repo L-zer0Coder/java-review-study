@@ -1,0 +1,437 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Java 原题与解析</title><style>body{margin:0;background:#f0f5f2;color:#172e39;font:16px/1.85 'Microsoft YaHei',system-ui,sans-serif}main{max-width:900px;margin:30px auto;background:#fff;padding:36px;border:1px solid #d7e3df;border-radius:14px}h1,h2,h3{line-height:1.4;color:#163b40}h2{padding-top:25px;border-top:1px solid #d7e3df}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f9f7;padding:18px;border-radius:8px}code{font-family:Consolas,monospace}a{color:#147e75}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{padding:7px;border:1px solid #d7e3df}@media(max-width:600px){main{margin:0;padding:20px;border:0}}</style></head><body><main><p><a href="../index.html">← 返回练习页</a></p><h1>第四章：类、对象与封装——课件逐页复习笔记</h1>
+<p>覆盖 <a href="../课4.pdf">课4.pdf</a> 第 1—25 页、<a href="../课4.2.pdf">课4.2.pdf</a> 第 1—22 页和 <a href="../课4.3.pdf">课4.3.pdf</a> 第 1—20 页，共 67 页。三份课件之间有重复页；下文将重复内容合并讲解，并逐处标注来源页码。课件中的绿色选项标记被保留为“课件答案”，有歧义时另说明。代码以 Java 21 为准。</p>
+<h2>一、学习地图：一个对象究竟是什么</h2>
+<p><strong>对应课 4 第 1—5 页。</strong>这一章先回答四个问题：怎样描述一类事物、怎样产生一个具体对象、对象怎样维护自己的状态、不同类怎样组织与协作。</p>
+<p>一个类可以理解为“数据结构和行为的约定”，对象是按该类创建的具体实例。例如 Student 规定每个学生有姓名、分数和打印信息的行为；张三和李四分别是两个对象，可以有不同姓名和分数。</p>
+<pre><code class="language-text">          Student 类：name、score、printInfo()
+                    │ new
+             ┌──────┴──────┐
+          对象 A          对象 B
+       name = 张三      name = 李四
+       score = 95       score = 82
+</code></pre>
+<p>字段（field）保存状态，方法（method）定义行为；类中还可以声明嵌套类或接口。构造器与类同名，负责对象创建过程中的初始化，它<strong>不是普通方法</strong>。一个对象不是只有字段：调用对象方法时，方法通过当前对象来读取或改变相应状态。</p>
+<pre><code class="language-java">class Student {
+    String name;              // 每个对象各有自己的实例字段
+    int score;
+    void printInfo() {        // 实例方法
+        System.out.println(name + &quot;: &quot; + score);
+    }
+}
+</code></pre>
+<p>这里示例只为说明字段和方法。后文会把需要保护的字段改为 private，并通过有意义的操作维护数据合法性。</p>
+<h2>二、UML 类图：从图翻译为代码</h2>
+<p><strong>对应课 4 第 5—7 页。</strong>UML 类图常画成三层：类名、字段、构造器和方法。第 6 页的 Rectangle2D 以私有的 x、y、width、height 描述矩形，其中 x、y 表示矩形中心，另列出两个构造器、getter/setter、周长与面积方法。看图时要同时看名称、类型、参数和可见性。</p>
+<table>
+<thead>
+<tr>
+<th>图中符号</th>
+<th>在类成员处的常见含义</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+</code></td>
+<td>public</td>
+<td><code>+getArea(): double</code></td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>private</td>
+<td><code>-width: double</code></td>
+</tr>
+<tr>
+<td><code>#</code></td>
+<td>protected</td>
+<td><code>#name: String</code></td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td>包访问权限</td>
+<td><code>~count: int</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>+getArea(): double</code> 表示无参数、返回 double 的公开方法；<code>-width: double</code> 表示私有 double 字段。构造器的名字与类名相同，不写返回类型。</p>
+<h3>课件主观题：Box 类图（课 4 第 7 页）</h3>
+<p><strong>原题：</strong>绘出 Box 类图，该类包括三个私有域表示长、宽、高；每个域的 get 和 set 方法；计算 Box 对象体积的公共方法 <code>getVolume()</code>。</p>
+<p>一种符合题意的答案如下；字段名和数值类型题目未指定，这里选择 double：</p>
+<p><img alt="UML 类与关系图" src="uml-course-b-1.svg" /></p>
+<p>对应核心计算为 <code>return length * width * height;</code>。三个字段都带 <code>-</code>，七个方法带 <code>+</code>。不要只画三个字段却漏掉六个访问方法；setter 有参数且通常返回 void，getter 无参数且返回相应类型。若加入构造器属于可选设计，原题并未指定必须有哪个构造器。</p>
+<h2>三、定义类、继承、接口与类之间的关系</h2>
+<p><strong>对应课 4 第 8—12 页。</strong>基本声明形式为：</p>
+<pre><code class="language-java">class NewPoint extends Point implements Drawable, Movable {
+    // 字段、构造器、方法、嵌套类型
+}
+</code></pre>
+<p>一个类至多有一个<strong>直接父类</strong>，但可实现多个接口；接口之间可以扩展多个接口。图中的继承是“子类是一种父类”，实现是“这个类提供接口规定的能力”。Java 的单类继承限制减少了多重类继承中的某些冲突，但多个接口的默认方法仍可能冲突，需要按规则处理。</p>
+<p>课 4 第 9 页介绍 <code>enum</code> 与 <code>record</code>：</p>
+<pre><code class="language-java">enum Season { SPRING, SUMMER, AUTUMN, WINTER }
+record Point(double x, double y) { }
+</code></pre>
+<p>枚举用有限命名常量表示有限选项；record 是以组件描述状态的数据载体，编译器会按规则提供构造器、<code>x()</code>/<code>y()</code> 访问器、equals、hashCode 和 toString。注意访问器默认名是 <code>x()</code>，不是自动生成 <code>getX()</code>；record 的组件引用不可重新赋值，但所引用的可变对象仍可能变化，因此只保证浅层不可变。</p>
+<p>课 4 第 10 页讲顶层类：可用 public 或不写访问修饰符，不能把顶层类声明为 private/protected；一个类不能同时 abstract 与 final。公开顶层类通常要求源文件与该类同名，例如 <code>public class Demo</code> 放在 <code>Demo.java</code>。<code>strictfp</code> 在现代 Java 的浮点严格求值下通常不再改变结果，不必将它误认成访问权限。</p>
+<h3>六种关系如何看（课 4 第 11—12 页）</h3>
+<table>
+<thead>
+<tr>
+<th>关系</th>
+<th>核心意思</th>
+<th>图形和例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>依赖</td>
+<td>临时使用另一类型</td>
+<td>虚线箭头；方法参数使用读卡器</td>
+</tr>
+<tr>
+<td>关联</td>
+<td>对象之间有联系</td>
+<td>普通实线；书与作者</td>
+</tr>
+<tr>
+<td>聚合</td>
+<td>整体与可独立存在的部分</td>
+<td>整体端空心菱形；书架与可搬走的书</td>
+</tr>
+<tr>
+<td>组合</td>
+<td>整体对部分具有更强的组成和生命周期约束</td>
+<td>整体端实心菱形；课件用图书馆和书架举例</td>
+</tr>
+<tr>
+<td>泛化/继承</td>
+<td>子类是父类的一种</td>
+<td>指向父类的实线空心三角</td>
+</tr>
+<tr>
+<td>实现</td>
+<td>类提供接口承诺的操作</td>
+<td>指向接口的虚线空心三角</td>
+</tr>
+</tbody>
+</table>
+<p>课件把“关联/聚合”放在同一行并列出空心菱形，严格画图时要区分：<strong>普通关联不必画菱形</strong>；空心菱形表示共享聚合。组合关系强调模型里的组成约束，并非仅凭 Java 是否使用 new 或 private 就能自动判断。</p>
+<pre><code class="language-text">Library ◆──── Shelf ◇──── Book ──── Author
+  │                             △
+  └ ┄ ┄→ CardReader       PaperBook / EBook
+                           └ ┄▷ Borrowable 接口
+</code></pre>
+<p>箭头、菱形和空心三角的方向比图是否好看更重要：菱形在整体一端，继承三角指向父类，实现三角指向接口。</p>
+<h2>四、创建对象：默认值、引用与初始化</h2>
+<p><strong>对应课 4 第 13—17 页。</strong>课堂中可先按这个顺序理解：检查并按需初始化类 → 为对象准备存储 → 字段取得默认值 → 执行父类和本类的初始化过程、构造器体 → 得到对象引用。</p>
+<pre><code class="language-java">Student first = new Student();
+Student second = first;
+second.score = 90;
+System.out.println(first.score); // 90
+</code></pre>
+<p>赋值后两个变量引用同一对象，修改该对象字段双方都能看到；如果 <code>second = new Student()</code>，只改变 second 指向，不会自动改变 first。课件用“栈变量存堆地址”作教学模型，但 Java 语言规范并不保证引用一定是可直接操作的裸地址，也不保证所有对象和引用必须按某个物理位置实现；考试先掌握“引用指向同一对象”这个语义。</p>
+<table>
+<thead>
+<tr>
+<th>字段或数组元素类型</th>
+<th>默认值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>byte、short、int、long</td>
+<td>数值 0</td>
+</tr>
+<tr>
+<td>float、double</td>
+<td>正的 0.0</td>
+</tr>
+<tr>
+<td>char</td>
+<td><code>\u0000</code></td>
+</tr>
+<tr>
+<td>boolean</td>
+<td>false</td>
+</tr>
+<tr>
+<td>引用类型</td>
+<td>null</td>
+</tr>
+</tbody>
+</table>
+<p>局部变量不同：读取前必须经过确定赋值检查，没有“可直接使用的默认值”。<code>null</code> 不是新对象，访问 <code>null.name</code> 会抛 NullPointerException。</p>
+<h2>五、构造器、默认构造器与 this</h2>
+<p><strong>对应课 4 第 15—25 页，课 4.2 第 1—2、22 页，课 4.3 第 1 页。</strong>构造器名与类名相同，无返回类型（连 void 也不能写）；可带参数、可重载，不可声明为 static、final、abstract。</p>
+<pre><code class="language-java">class Point {
+    double x, y;
+    Point() { this(0.0, 0.0); }
+    Point(double x) { this(x, 0.0); }
+    Point(double x, double y) {
+        this.x = x;
+        this.y = y;
+    }
+}
+</code></pre>
+<p>这里 <code>this.x</code> 是当前对象字段，右边 <code>x</code> 是参数；<code>this(...)</code> 是调用<strong>本类另一个构造器</strong>，不是新建第二个对象。Java 21 中显式 <code>this(...)</code> 或 <code>super(...)</code> 必须是构造器第一条语句；this 与 super 不能在同一构造器中分别作为两条显式构造调用。构造器之间不能形成循环调用。</p>
+<p><strong>最常错的区分：默认构造器与无参构造器。</strong>一个类没有声明任何构造器时，编译器会自动声明默认无参构造器；一旦自己声明构造器，编译器不再自动补一个默认无参构造器。但你仍可以自己再写 <code>Student(){}</code>，它是“显式声明的无参构造器”，不是编译器自动生成的默认构造器。</p>
+<p>课 4 第 15 页把默认构造器一概称为 public；应补充：其访问级别通常与类的可访问性对应，不是所有类自动得到 public 默认构造器。类名大小写也必须相同：<code>Student(){}</code> 与 <code>student(){}</code> 不一样。</p>
+<h3>构造器课堂题逐项比较</h3>
+<p><strong>课 4 第 18 页原题：</strong>类 A 的构造器声明，A <code>void A(){}</code>；B <code>A f(A a){return a;}</code>；C <code>void A(int x){}</code>；D <code>A(){}</code>。课件标记 <strong>D</strong>。A 和 C 有 void，所以是名为 A 的普通方法，不是构造器；B 的方法名为 f，返回类型是 A；D 名称与类相同且无返回类型，符合构造器形式。</p>
+<p><strong>第 19 页原题：</strong>关于构造器，A 可以有返回值；B 名称必须与类名相同；C 必须用 void 声明；D 一个类只能有一个构造器。课件答案 <strong>B</strong>。A/C 都错在把构造器当普通有返回类型的方法；D 忽略构造器重载。</p>
+<p><strong>第 21 页原题：</strong>选不正确项：A 构造器名与类名相同；B 方法体包含变量声明和合法语句；C 类已定义构造器仍可使用该类默认构造器；D 私有方法不能被其他类直接访问。课件标记 <strong>C</strong>，意图是已显式声明构造器时不再自动生成默认构造器；但自己显式写无参构造器仍然可以 <code>new</code>。D 以普通不同顶层类为语境；同一顶层类中的嵌套类之间有特殊 private 访问规则，不宜无限泛化。</p>
+<p><strong>第 22 页原题：</strong>已定义 <code>Student(String name)</code>，还要 <code>new Student()</code>：A 自动提供；B 再定义 <code>Student(){}</code>；C 把构造器改成 <code>void Student(String name)</code>；D 无法实现。课件答案 <strong>B</strong>。A 错在默认构造器不再自动生成；C 会声明普通方法，不是构造器；D 忽略了显式重载。</p>
+<p><strong>第 25 页原题：</strong>参数与字段同名，用 A super、B this、C self、D that 区分。课件答案 <strong>B</strong>：<code>this.name=name</code>。super 用于父类相关访问；self、that 不是 Java 当前对象关键字。</p>
+<h2>六、static 与初始化块</h2>
+<p><strong>对应课 4.2 第 3—12 页。</strong>实例字段是每个对象自己的状态；静态字段由同一个已加载类的实例共享。严格说，不同类加载器加载的同名类各有自己的类身份和静态状态；入门题一般按同一个类理解。</p>
+<pre><code class="language-java">class Student {
+    static int count = 0;
+    String name;
+    Student(String name) { this.name = name; count++; }
+}
+// 连续 new 两次后 Student.count 为 2；每个对象的 name 可不同。
+</code></pre>
+<p>上面例子中，课 4.2 第 5 页的原图写的是 <code>count = 0</code>，不是 OCR 可能误认出的 9。静态方法没有当前对象的 this，不能<strong>直接</strong>访问依赖某个对象的实例成员；它可以接收一个对象参数，随后通过该对象访问有权限的实例成员。建议 <code>Student.count</code>、<code>Math.random()</code> 用类名调用。</p>
+<h3>静态块与实例块的执行顺序</h3>
+<p>课 4.2 第 12 页的例子有两个静态块、两个实例块和构造器。第一次运行 main 并创建两个对象时，按课件示例可概括为：</p>
+<pre><code class="language-text">静态块 1 → 静态块 2 → main 开始
+→ 实例块 1 → 实例块 2 → 构造器
+→ 第二次创建 → 实例块 1 → 实例块 2 → 构造器
+</code></pre>
+<p>静态字段初始化和静态块在类<strong>初始化</strong>阶段按文本顺序执行；实例字段初始化和实例块在每次对象创建过程中按文本顺序执行。不要把“加载类”和“初始化类”当成同一个动作。涉及继承时，要先完成相应父类构造过程，再执行子类实例初始化和子类构造器体。</p>
+<h3>static 课堂题</h3>
+<p><strong>课 4.2 第 8 页：</strong>实例字段全类一份、静态字段每对象一份、实例字段每对象一份而静态字段全类一份、没有区别。课件答案 <strong>C</strong>。A/B 恰好颠倒，D 错；前提是讨论同一已加载类。</p>
+<p><strong>第 9 页：</strong>传统 main 为什么为 static？A 程序启动时没有对象；B main 是关键字；C main 不能有返回值；D main 属于类。课件标记 <strong>A</strong>，课堂意图是传统启动器可以不先创建主类实例就调用入口。更准确的表述是“启动器约定调用静态入口，不要求先构造该主类对象”，而不是声称 JVM 启动时绝对不存在任何对象；D 描述静态方法的性质，作为解释有重复或循环表述。B 错，main 是标识符；C 是入口签名的另一约束，不能解释为什么要 static。</p>
+<p><strong>第 10 页：</strong>无返回值且要用类名调用 f：A <code>abstract void f()</code>，B <code>final void f()</code>，C <code>static void f()</code>，D <code>public void f()</code>。课件答案 <strong>C</strong>；static 使其为类方法，abstract、final、public 本身均不能替代 static。</p>
+<p><strong>第 11 页：</strong>A 静态方法可直接访问实例字段；B 静态字段每对象一份；C 静态成员属于类；D 静态方法必须通过对象调用。课件答案 <strong>C</strong>；A 缺少对象，B 把共享字段当实例字段，D 反了：可以且通常应通过类名调用。</p>
+<h2>七、枚举、基本类型与方法重载</h2>
+<p><strong>对应课 4.2 第 13—19 页。</strong>枚举常量可作为有限值集合使用：</p>
+<pre><code class="language-java">enum Level { LOW, MEDIUM, HIGH }
+Level level = Level.MEDIUM;
+System.out.println(level.name());    // MEDIUM
+System.out.println(level.ordinal()); // 1，从 0 开始
+</code></pre>
+<p><code>values()</code> 返回枚举常量数组，<code>name()</code> 返回常量声明名，<code>ordinal()</code> 返回声明次序下标。枚举还可以有字段、构造器和方法；不要长期依赖 ordinal 作为稳定业务编号，因为改变声明顺序会改变它。</p>
+<table>
+<thead>
+<tr>
+<th>基本类型</th>
+<th>位数或说明</th>
+<th>常见包装类</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>byte / short / int / long</td>
+<td>8 / 16 / 32 / 64 位有符号整数</td>
+<td>Byte / Short / Integer / Long</td>
+</tr>
+<tr>
+<td>char</td>
+<td>16 位无符号 UTF-16 码元</td>
+<td>Character</td>
+</tr>
+<tr>
+<td>float / double</td>
+<td>32 / 64 位浮点数</td>
+<td>Float / Double</td>
+</tr>
+<tr>
+<td>boolean</td>
+<td>true 或 false</td>
+<td>Boolean</td>
+</tr>
+</tbody>
+</table>
+<p>课 4.2 第 15 页表格把 boolean 写成 1 字节；<strong>Java 语言规范不保证 boolean 固定占一个字节</strong>，其具体存储方式依实现而定。char 是 UTF-16 码元，不等于所有 Unicode 字符都只占 2 字节；补充字符可能需要两个码元。</p>
+<h3>方法声明与重载</h3>
+<p>一个方法的常见形式是 <code>修饰符 返回类型 方法名(形参) { 方法体 }</code>。void 表示没有返回值；非 void 方法正常返回时应返回兼容类型的值。重载是同名方法具有不同参数类型、个数或顺序；不能仅改变返回类型或形参名形成两个重载。</p>
+<pre><code class="language-java">int f(int n) { return n; }
+float f(float n) { return n; }
+// 调用 f(1234) 选 int；f(5678.345f) 选 float。
+</code></pre>
+<p>课 4.2 第 18 页原图的字面量是 <strong><code>5678.345f</code></strong>，OCR 可能把 f 识别成 D。若写成不带 f 的 double 字面量，又没有适用的 double 重载，则不能自动窄化到 float。</p>
+<p>课 4.2 第 19 页展示更难的“最具体重载”。类型关系为 ChocolateCake extends Cake extends Dessert，ButteredScone extends Scone extends Dessert；三个候选：</p>
+<pre><code class="language-text">① moorge(Dessert, Scone)
+② moorge(Cake, Dessert)
+③ moorge(ChocolateCake, Scone)
+</code></pre>
+<p>假设各变量声明类型与名称一致：<code>(Dessert,Scone)</code> 选①；<code>(ChocolateCake,Dessert)</code> 选②；<code>(ChocolateCake,ButteredScone)</code> 选③，因为③相对于①、②都更具体；<code>(Cake,Scone)</code> 同时适用①和②，却各在一个参数上更具体、互不支配，因而编译期调用有歧义。它说明“先找到所有适用候选，再比较最具体”，不能只盯某一个参数。</p>
+<h2>八、main、命令行参数与静态方法隐藏</h2>
+<p><strong>对应课 4.2 第 20—21 页。</strong>Java 21 传统类启动入口通常写：</p>
+<pre><code class="language-java">public static void main(String[] args) {
+    for (String arg : args) System.out.println(arg);
+}
+</code></pre>
+<p>运行 <code>java Echo in here</code> 时 <code>args[0]</code> 为 <code>"in"</code>，<code>args[1]</code> 为 <code>"here"</code>，都是字符串。不同类可以各自定义 main，启动时指定要执行的类。课件第 21 页称“子类 main 覆盖父类 main”；更精确应称<strong>同签名静态方法隐藏</strong>，不是实例方法的 override。普通重载在编译期选择；可重写实例方法的最终实现才涉及运行期动态分派。</p>
+<h2>九、封装：private 只是入口，规则才是目的</h2>
+<p><strong>对应课 4.3 第 2—6 页。</strong>如果允许外部随意写 <code>student.score=-999</code>，对象可能进入不符合业务要求的状态。封装通过控制可访问的操作，保护状态，同时隐藏调用者无需依赖的内部实现。</p>
+<pre><code class="language-java">class Student {
+    private int score;
+    public void setScore(int score) {
+        if (score &lt; 0 || score &gt; 100) {
+            throw new IllegalArgumentException(&quot;分数必须在 0 到 100 之间&quot;);
+        }
+        this.score = score;
+    }
+    public int getScore() { return score; }
+}
+</code></pre>
+<p>private 字段配 public getter/setter 是常见做法，但并非封装的全部：例如银行余额可以只提供 deposit、withdraw，而不提供任意 setBalance。getter 也要考虑是否直接暴露可变内部对象。</p>
+<p><strong>第 6 页原题：</strong>封装主要目的：A 提高运行速度；B 隐藏实现细节、保护数据；C 减少代码量；D 方便继承。课件答案 <strong>B</strong>。A/C 不是必然结果，D 不是核心目的。</p>
+<h2>十、equals、hashCode 与引用相等</h2>
+<p><strong>对应课 4.3 第 7—8 页。</strong><code>==</code> 比较引用时判断两个引用是否指向同一对象；Object 默认 equals 也是身份比较，但 String 等类会重写 equals 为内容比较。课件称比较“地址”是常用比喻，不要认为 Java 暴露了可算术操作的裸地址。</p>
+<p>HashSet/HashMap 的关键约定是：<strong>如果两个对象 equals 为 true，它们的 hashCode 必须相同</strong>；hashCode 相同并不要求 equals 必须 true，因为允许碰撞。只重写 equals、不维护 hashCode 契约，可能出现 logically 相等对象无法按预期去重或查询的情况。第 8 页用两个姓名均为 Tom 的 Person 说明，按姓名实现二者后集合大小为 1。</p>
+<pre><code class="language-java">import java.util.Objects;
+class Person {
+    final String name;
+    Person(String name) { this.name = name; }
+    @Override public boolean equals(Object other) {
+        if (this == other) return true;
+        if (!(other instanceof Person)) return false;
+        Person p = (Person) other;
+        return Objects.equals(name, p.name);
+    }
+    @Override public int hashCode() { return Objects.hashCode(name); }
+}
+</code></pre>
+<p>示例中 Objects.equals 同时处理可能为 null 的姓名。重写 equals 还应满足自反性、对称性、传递性、一致性和对 null 返回 false。若参与 hashCode 的字段可变，把对象放入哈希集合后再修改它，也可能破坏按原桶查找的预期。</p>
+<h2>十一、访问权限与包</h2>
+<p><strong>对应课 4.3 第 9—15 页。</strong>按一般入门场景：</p>
+<table>
+<thead>
+<tr>
+<th>修饰符</th>
+<th>本类</th>
+<th>同包其他类</th>
+<th>不同包子类</th>
+<th>不同包非子类</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>private</td>
+<td>是</td>
+<td>否</td>
+<td>否</td>
+<td>否</td>
+</tr>
+<tr>
+<td>不写</td>
+<td>是</td>
+<td>是</td>
+<td>否</td>
+<td>否</td>
+</tr>
+<tr>
+<td>protected</td>
+<td>是</td>
+<td>是</td>
+<td>有条件</td>
+<td>否</td>
+</tr>
+<tr>
+<td>public</td>
+<td>是</td>
+<td>是</td>
+<td>是</td>
+<td>是</td>
+</tr>
+</tbody>
+</table>
+<p>表格默认所属类型可访问，且不讨论模块导出与同一顶层类的嵌套类特殊访问。不同包的子类访问 protected <strong>实例成员</strong>还要检查引用类型，例如子类 B 中能否通过一个声明为父类 A 的任意引用访问 A 的 protected 字段，不能简单说“B 是子类所以一定可以”。</p>
+<p><strong>第 11 页原题：</strong>只允许本类访问的修饰符，选 private、package（默认）、protected、public 哪个？课件答案 <strong>A private</strong>；默认权限允许同包，protected 还允许满足条件的跨包子类，public 范围最广。<code>package</code> 是描述“包访问”的词，不是写在字段前的访问修饰符。</p>
+<p><strong>第 12 页原题：</strong>哪项不正确？A private 只能本类访问；B protected 同包和子类可访问；C 默认权限同包可访问；D public 只能同包访问。课件答案 <strong>D</strong>；public 不是仅限同包。A/B 是入门简写，前段已给出嵌套类和跨包 protected 的限定。</p>
+<p>包既用于组织类，也提供命名空间和包访问边界。<code>package cn.edu.demo;</code> 声明包；<code>import java.util.Scanner;</code> 可让代码用简单名 Scanner。<code>import java.util.*;</code> 不会递归导入 <code>java.util.concurrent</code> 等子包，也不会突破类型或成员的访问权限。包名约定小写并常使用反向域名，但不是说语法强制全部小写。</p>
+<p><strong>第 15 页原题：</strong>关于包何者正确？A package 语句必须放在文件第一行；B 包名必须大写；C import 可以导入所有类；D 包没有命名空间作用。课件标记 <strong>A</strong>；若“第一行”指物理第一行，A 也不严格：前面可以有注释、空行与适用的包注解。B 错，包名不强制大写；C 过宽，import 不能突破访问权限或自动递归导入所有子包；D 错，包正提供命名空间。严格按字面，本题没有完全准确选项；课堂意图可理解为“package 声明位于 import 和类型声明之前”。</p>
+<h2>十二、包装类、自动装箱与常见陷阱</h2>
+<p><strong>对应课 4.3 第 16—19 页。</strong>包装类将基本值表示为对象，例如：</p>
+<pre><code class="language-java">Integer a = 100;   // 自动装箱
+int b = a;         // 自动拆箱
+Integer x = null;
+// int y = x;      // 对 null 拆箱会抛 NullPointerException
+</code></pre>
+<p>装箱/拆箱让源代码更简洁；泛型类型参数不能是 int 这类基本类型，所以写 <code>List&lt;Integer&gt;</code> 而不是 <code>List&lt;int&gt;</code>。比较包装类数值时可在处理 null 的前提下使用 equals、Objects.equals 或显式拆箱；两个 Integer 引用使用 <code>==</code> 比较的是引用身份。</p>
+<p>课件第 18 页给出 127 的两个自动装箱引用相同、128 的两个引用不同。<strong>保留课件示例，同时限定结论：</strong><code>Integer.valueOf</code> 保证缓存 -128—127，某些实现或配置可缓存更大的范围；因此 128 的引用比较结果不能作为所有 JVM/配置下必然 false 的语言规则。只有一个包装类与基本类型数值比较时，还要检查是否触发拆箱。<code>Integer x=null; int y=x;</code> 则会抛空指针。</p>
+<h2>十三、综合上机排错（课 4.3 第 20 页）</h2>
+<ol>
+<li><strong>cannot find symbol</strong>：先看拼写、大小写、变量是否在作用域内、类是否导入；例如 <code>getDescripton</code> 与 <code>getDescription</code> 不相同。</li>
+<li><strong><code>;</code> expected / 括号不匹配</strong>：检查真正出错位置附近以及上一行；<code>return code;</code> 的分号不能漏。</li>
+<li><strong>non-static variable ... cannot be referenced from a static context</strong>：静态方法中直接用了实例字段；判断是应去掉误加的 static，还是经合法对象访问。</li>
+<li><strong>incompatible types</strong>：比如要求 double 的 setter 却传入不兼容字符串、getter 的声明类型与返回值不符。</li>
+<li><strong>setter 写反</strong>：<code>this.code = code;</code> 才是参数赋给字段；<code>code = this.code;</code> 改的是局部参数，字段不变。</li>
+<li><strong>invalid method declaration; return type required</strong>：普通方法漏写返回类型；若想写构造器，还要确认名称与类名大小写完全相同。</li>
+</ol>
+<p>课件末页将“类末尾多写分号”笼统归为错误，需具体看上下文：类声明之后额外单独的分号在 Java 中可以作为空类型声明，并非必然报错；同样，带方法体的方法声明后是否需要分号要看语法，不能机械地所有方法一律加分号。</p>
+<h2>十四、逐页对应与复习顺序</h2>
+<table>
+<thead>
+<tr>
+<th>课件页</th>
+<th>本笔记对应内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>课 4：1—5</td>
+<td>一：类、对象、成员和整体路线</td>
+</tr>
+<tr>
+<td>课 4：6—7</td>
+<td>二：Rectangle2D、Box 类图与主观题</td>
+</tr>
+<tr>
+<td>课 4：8—12</td>
+<td>三：类声明、enum/record、修饰符和 UML 关系</td>
+</tr>
+<tr>
+<td>课 4：13—14</td>
+<td>四：对象创建、默认值与引用</td>
+</tr>
+<tr>
+<td>课 4：15—25</td>
+<td>五：构造器、this、默认构造器及课堂题</td>
+</tr>
+<tr>
+<td>课 4.2：1—2</td>
+<td>五：this 与构造器链；与课 4 第 23—24 页重复</td>
+</tr>
+<tr>
+<td>课 4.2：3—12</td>
+<td>六：静态字段、静态方法、课堂题和初始化块</td>
+</tr>
+<tr>
+<td>课 4.2：13—19</td>
+<td>七：枚举、基本类型、方法及重载</td>
+</tr>
+<tr>
+<td>课 4.2：20—21</td>
+<td>八：静态方法、传统 main 和命令行参数</td>
+</tr>
+<tr>
+<td>课 4.2：22；课 4.3：1</td>
+<td>五：this 的不同用法，内容重复</td>
+</tr>
+<tr>
+<td>课 4.3：2—6</td>
+<td>九：封装和课堂题</td>
+</tr>
+<tr>
+<td>课 4.3：7—8</td>
+<td>十：equals、hashCode 和 HashSet</td>
+</tr>
+<tr>
+<td>课 4.3：9—15</td>
+<td>十一：访问修饰符、package/import 和课堂题</td>
+</tr>
+<tr>
+<td>课 4.3：16—19</td>
+<td>十二：包装类、装箱/拆箱及章节小结</td>
+</tr>
+<tr>
+<td>课 4.3：20</td>
+<td>十三：上机常见编译错误和状态错误</td>
+</tr>
+</tbody>
+</table>
+<p>课 4 第 2 页和课 4.3 第 19 页还把嵌套类列入章节目标或小结，但这三份课件在该处没有展开其完整规则；应记住分类，不能据此声称本章材料已完整讲解嵌套类细节。</p>
+<p>参考：<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-8.html">Java 21 语言规范：类</a>、<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-4.html">类型与变量</a>、<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-12.html#jls-12.4">类初始化</a>、<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html#valueOf(int)">Integer API</a>。</p></main></body></html>

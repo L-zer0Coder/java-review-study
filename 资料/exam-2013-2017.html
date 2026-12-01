@@ -1,0 +1,1218 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Java 原题与解析</title><style>body{margin:0;background:#f0f5f2;color:#172e39;font:16px/1.85 'Microsoft YaHei',system-ui,sans-serif}main{max-width:900px;margin:30px auto;background:#fff;padding:36px;border:1px solid #d7e3df;border-radius:14px}h1,h2,h3{line-height:1.4;color:#163b40}h2{padding-top:25px;border-top:1px solid #d7e3df}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f9f7;padding:18px;border-radius:8px}code{font-family:Consolas,monospace}a{color:#147e75}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{padding:7px;border:1px solid #d7e3df}@media(max-width:600px){main{margin:0;padding:20px;border:0}}</style></head><body><main><p><a href="../index.html">← 返回练习页</a></p><h1>历年选择题详解：2013、2015、2016、2017</h1>
+<p>来源：《Java期末题库与详细解析.pdf》。每题保留整理 PDF 的题干、选项和原答案；结论以 Java 21 为主要语境，题面有歧义或旧版本差异时同时说明。多个 public 顶层类按分别保存在同名文件的常规意图阅读。</p>
+<h1>2013 年 12 月</h1>
+<h2 id="y2013-q1">第 1 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">1. 在 Java 中，定义局部变量时可以使用的修饰符是（ ）。
+
+    A. final
+    B. abstract
+   C. public
+   D. void
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>A</p>
+<h3>逐选项分析</h3>
+<p>A 正确：局部变量可声明 final，赋值后不得再次赋值；B abstract 不能修饰局部变量；C public 是访问控制修饰符，不能修饰局部变量；D void 表示方法无返回值，不是变量类型或变量修饰符。</p>
+<h3>同类对比和易错点</h3>
+<p>原解析“唯一允许的修饰符是 final”对四个候选关键字成立；严格的 VariableModifier 也允许注解，不能理解成所有形式只允许 final。</p>
+<hr />
+<h2 id="y2013-q2">第 2 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">2. 异常类必定是下面哪个类的子类（ ）。
+
+    A. System
+    B. Error
+   C. RuntimeException
+   D. Throwable
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>D</p>
+<h3>逐选项分析</h3>
+<p>A System 不是异常体系父类；B Error 与 Exception 是 Throwable 下不同分支；C 受检异常等并非 RuntimeException 子类；D 正确：异常类型都属于 Throwable 类型层次。</p>
+<h3>同类对比和易错点</h3>
+<p>Throwable 的直接或间接子类才能抛出；Error 通常代表严重错误，Exception 与其并列，非所有异常都需要强制捕获。</p>
+<hr />
+<h2 id="y2013-q3">第 3 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">3. 以下哪个类所创建的对象是线程（ ）。
+
+    A. Object
+    B. Runnable 接口实现类
+   C. Thread 子类
+   D. 任何类
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>C</p>
+<h3>逐选项分析</h3>
+<p>A 普通 Object 不一定是线程对象；B Runnable 实现类只保证可作为任务，并不保证实例本身是 Thread；C Thread 子类的实例是 Thread 对象；D 显然不能将任何对象都称为线程。</p>
+<h3>同类对比和易错点</h3>
+<p>Thread 本身也实现 Runnable，因此“Runnable 实现类一定不是 Thread”同样不对。创建 Thread 对象与 start 启动新线程是两步。</p>
+<hr />
+<h2 id="y2013-q4">第 4 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">4. 表达式 (null instanceof Class) 的取值为（ ）。
+
+    A. true
+    B. false
+   C. null
+   D. 不能肯定
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>B</p>
+<h3>逐选项分析</h3>
+<p>A 错：null 不会被视为某个引用类型的实例；B 对：null instanceof 任意可用于此处的引用类型为 false；C 错：instanceof 的结果为 boolean，不为 null；D 错：结果确定。</p>
+<h3>同类对比和易错点</h3>
+<p>编译期仍要满足 instanceof 两侧类型兼容等语法要求；<code>null instanceof Class</code> 中 Class 指 java.lang.Class。</p>
+<hr />
+<h2 id="y2013-q5">第 5 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">5. Object 类在哪个包中（ ）。
+
+    A. java.lang
+    B. java.util
+   C. java.awt
+   D. javax.swing
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>A</p>
+<h3>逐选项分析</h3>
+<p>A 对：Object 位于 java.lang；B java.util 是集合等工具类包；C java.awt 与图形界面有关；D javax.swing 是 Swing 组件包。</p>
+<h3>同类对比和易错点</h3>
+<p>java.lang 自动导入；Runnable 是接口，不能像原解析措辞那样一律称作类。</p>
+<hr />
+<h2 id="y2013-q6">第 6 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">6. 执行以下程序，第二行的输出结果是（ ）。
+
+  class Q1 {
+      {
+          System.out.println(&quot;init&quot;);
+      }
+      public static void main(String[] args) {
+          new Q1();
+      }
+      static {
+          System.out.println(&quot;static init&quot;);
+      }
+  }
+
+    A. Q1
+    B. static
+   C. init
+   D. static init
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>C</p>
+<h3>逐选项分析</h3>
+<p>A、B 与程序实际输出内容不符；C 对：类初始化先输出 static init，创建对象时实例初始化块再输出 init，因此第二行是 init；D 是第一行。</p>
+<h3>同类对比和易错点</h3>
+<p>静态初始化块在类初始化时执行；实例初始化块随每次创建对象执行，二者在源文件中谁先出现不会颠倒这种阶段关系。</p>
+<hr />
+<h2 id="y2013-q7">第 7 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">7. 对应于 boolean 的包装类是（ ）。
+
+    A. Integer
+
+    B. Boolean
+   C. Long
+   D. Float
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>B</p>
+<h3>逐选项分析</h3>
+<p>A Integer 对应 int；B Boolean 对应 boolean；C Long 对应 long；D Float 对应 float。</p>
+<h3>同类对比和易错点</h3>
+<p>基本类型名小写，包装类名首字母大写；int、char 的包装类名需特别记住为 Integer、Character。</p>
+<hr />
+<h2 id="y2013-q8">第 8 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">8. 若要在自定义的类中改写 Object 类中的 toString() 方法，则返回类型可以
+是（ ）。
+
+    A. String
+    B. Object
+   C. String[]
+   D. 任意合法类型
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>A</p>
+<h3>逐选项分析</h3>
+<p>A 对：Object.toString 的返回类型是 String；B Object 比 String 更宽，不满足协变返回要求；C String[] 不是 String 子类型；D 重写不能任选返回类型。</p>
+<h3>同类对比和易错点</h3>
+<p>String 是 final 类，无法再有子类；同名不同参数可能是重载，不是在重写此无参方法。</p>
+<hr />
+<h2 id="y2013-q9">第 9 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">9. Java 程序设计中“方法名复用”体现了面向对象的哪一特性（ ）。
+
+    A. 封装性
+    B. 继承性
+   C. 多态性
+   D. 抽象性
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>C</p>
+<h3>逐选项分析</h3>
+<p>A 封装侧重隐藏状态及受控访问；B 继承侧重类型扩展；C 按教材口径，重载用同一方法名处理不同形参列表，属于编译期多态；D 抽象侧重提取共同特征。</p>
+<h3>同类对比和易错点</h3>
+<p>将重载的编译期选择与重写实例方法的运行期动态分派分开。不同教材对多态术语范围可能不同。</p>
+<hr />
+<h2 id="y2013-q10">第 10 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">10. 以上 Java 代码运行的结果是（ ）。
+
+  class Test {
+      public static void main(String[] args) {
+          int w = 0;
+          for (int x = 0; x &lt; 5; x++) {
+              inner:
+              for (int y = 0; y &lt; 100; y++) {
+                  if (x == 3)
+                      continue inner;
+                  w++;
+              }
+          }
+          System.out.println(&quot;w=&quot; + w);
+      }
+  }
+
+    A. w=100
+    B. w=200
+   C. w=300
+   D. w=400
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>D</p>
+<h3>逐选项分析</h3>
+<p>A、B、C 错：都少算了部分外层迭代；D 对：x=0、1、2、4 时各执行 100 次加一，x=3 时每次跳过加一，共 400。</p>
+<h3>同类对比和易错点</h3>
+<p>标签 inner 绑定内层 for。continue inner 是继续内层下一次迭代，不是跳过外层，也不是 break；该特定结果虽与直接跳过该内层循环数值相同，执行过程不同。</p>
+<hr />
+<h2 id="y2013-q11">第 11 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">11. 目前，Java 语言为哪家公司所拥有（ ）。
+
+    A. Microsoft 公司
+    B. Sun 公司
+   C. Oracle 公司
+   D. Google 公司
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>C（原卷课程口径）</p>
+<h3>逐选项分析</h3>
+<p>A Microsoft、B Sun、D Google 都不是该题所指的收购后公司；C Oracle 于 2010 年收购 Sun，为原资料给定答案。</p>
+<h3>同类对比和易错点</h3>
+<p>Java 最初由 Sun 推出；语言规范、开源实现、商标与企业所有权是不同概念，“语言属于某公司”的说法是概括。</p>
+<hr />
+<h2 id="y2013-q12">第 12 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">12. Java 内部的符号编码是（ ）。
+
+    A. ASCII 码
+    B. 扩展 ASCII 码
+   C. 双字节码
+   D. Unicode 码
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>D（概括性教材口径）</p>
+<h3>逐选项分析</h3>
+<p>A ASCII 与 B 扩展 ASCII 都无法概括 Java 所用的 Unicode 字符体系；C 双字节只是宽度描述，不是完整编码体系；D Unicode 是题目意图。</p>
+<h3>同类对比和易错点</h3>
+<p>Unicode 是字符集/码点体系，UTF-8、UTF-16 是编码方式；Java char 是 16 位 UTF-16 码元，不保证一个 char 表示每一个 Unicode 字符。</p>
+<hr />
+<h2 id="y2013-q13">第 13 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">13. 类 Worker 是类 Person 的子类，Worker 的构造器中有一句 super(1); ，
+该语句（ ）。
+
+    A. 调用类 Worker 中定义的 super() 方法
+    B. 调用类 Person 中定义的 super() 方法
+   C. 调用类 Person 的构造器
+   D. 语法错误
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>C</p>
+<h3>逐选项分析</h3>
+<p>A、B 错：super(1) 不是名为 super 的普通方法；C 对：显式调用直接父类 Person 的匹配构造器；D 在 Person 存在可访问匹配构造器等条件下不是语法错误。</p>
+<h3>同类对比和易错点</h3>
+<p>Java 21 中显式 super(...) 须为构造器首条语句；如果 Person 没有可访问的兼容构造器，整段类仍无法编译。</p>
+<hr />
+<h2 id="y2013-q14">第 14 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">14. 对于以下 Java 代码，运行主类得到的输出结果是（ ）。
+
+  class SuperClass {
+      int x;
+      void method0() { method1(); }
+      void method1() { x = 11; }
+  }
+  class SubClass extends SuperClass {
+      int x;
+      void method1() { x = 2; }
+      public static void main(String[] args) {
+          SubClass rSub = new SubClass();
+          SuperClass rSuper = rSub;
+          rSub.method0();
+          System.out.println(rSuper.x + &quot;,&quot; + rSub.x);
+
+      }
+  }
+
+    A. 0,2
+    B. 11,2
+   C. 11,0
+   D. 2,11
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>A</p>
+<h3>逐选项分析</h3>
+<p>A 对：调用父类 method0 后，内部 method1 动态分派至子类，把子类字段 x 改为 2；父类字段 x 留在默认值 0。B、C、D 分别错误假定调用父方法或字段被共同修改。</p>
+<h3>同类对比和易错点</h3>
+<p>rSuper.x 依据声明类型读取父类字段，rSub.x 读取子类隐藏字段。方法动态分派，字段按声明类型选择。</p>
+<hr />
+<h2 id="y2013-q15">第 15 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">15. 运行该主类得到的结果是（ ）。
+
+  class Test {
+      double x;
+      public static void main(String[] args) {
+          System.out.println(x + 2);
+      }
+  }
+
+    A. 2
+    B. 该程序有错误，无法正确编译
+   C. 0
+   D. 2.0
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>B</p>
+<h3>逐选项分析</h3>
+<p>A、C、D 都假设程序正常执行，但静态 main 直接使用非静态 x 无法编译；B 正确。</p>
+<h3>同类对比和易错点</h3>
+<p>改为 <code>new Test().x + 2</code> 可通过，该实例字段默认值 0.0，结果为 2.0；改成 static double x 也可按类字段访问。</p>
+<hr />
+<h1>2015 年</h1>
+<h2 id="y2015-q1">第 1 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">1. 在 Java 中，定义常量需要使用的修饰符是（ ）。
+
+    A. static
+    B. abstract
+   C. final
+   D. void
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>C</p>
+<h3>逐选项分析</h3>
+<p>A static 表示属于类，不单独保证值不可重新赋；B abstract 不能用于普通常量字段；C final 禁止变量再次赋值，是入门题预期；D void 不可声明变量。</p>
+<h3>同类对比和易错点</h3>
+<p>final 引用不能改指但引用的对象可以可变。JLS 的编译期常量变量还有基本类型或 String、常量表达式初始化等额外条件。</p>
+<hr />
+<h2 id="y2015-q2">第 2 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">2. 为了使自定义异常类受检测，必须使其为下面哪个类的子类（ ）。
+
+    A. Exception
+    B. Object
+   C. RuntimeException
+   D. Error
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>A（常见课堂意图；字面有争议）</p>
+<h3>逐选项分析</h3>
+<p>A 是通常做法：继承 Exception 且不属于 RuntimeException 分支；但它不是所有受检异常类的必要且充分条件：直接继承 Throwable 可形成受检异常，而 RuntimeException 也继承 Exception 却不受检。B Object 是范围过宽的必要祖先条件，并非单独继承就能作为异常；按“必须是子类”字面，它也可能成立。C RuntimeException 分支非受检；D Error 分支非受检。</p>
+<h3>同类对比和易错点</h3>
+<p>原文件答案 A 必须保留并注明条件。应区分“怎样通常设计自定义受检异常”与“所有受检异常必须继承哪个特定类”。</p>
+<hr />
+<h2 id="y2015-q3">第 3 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">3. 以下哪个类所创建的对象是线程（ ）。
+
+    A. Class 类
+    B. Runnable 接口实现类
+   C. Object 类
+   D. Thread 类
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>D</p>
+<h3>逐选项分析</h3>
+<p>A Class 对象代表类型信息，不必是线程；B Runnable 实例是任务，不必是线程对象；C 普通 Object 非线程对象；D Thread 对象代表一个线程。</p>
+<h3>同类对比和易错点</h3>
+<p>执行任务可用 <code>new Thread(runnable).start()</code>；直接调用 runnable.run() 不启动新线程。</p>
+<hr />
+<h2 id="y2015-q4">第 4 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">4. 表达式 (&quot;hello&quot; instanceof Object) 的取值为（ ）。
+
+    A. null
+
+    B. false
+   C. 不能肯定
+   D. true
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>D</p>
+<h3>逐选项分析</h3>
+<p>A 不可能，因为 instanceof 结果类型为 boolean；B 错，非 null String 是 Object 的实例；C 错，结果确定；D 对，输出 true。</p>
+<h3>同类对比和易错点</h3>
+<p>空引用执行 instanceof 得 false；String 本身是 Object 的子类。</p>
+<hr />
+<h2 id="y2015-q5">第 5 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">5. Runnable 接口在哪个包中（ ）。
+
+    A. java.io
+    B. java.util
+   C. java.awt
+   D. java.lang
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>D</p>
+<h3>逐选项分析</h3>
+<p>A java.io 用于输入输出等；B java.util 包含集合工具等；C java.awt 图形界面；D java.lang.Runnable 是正确全名。</p>
+<h3>同类对比和易错点</h3>
+<p>java.lang 默认导入，Runnable 是接口而非类；实现其 run 方法描述任务。</p>
+<hr />
+<h2 id="y2015-q6">第 6 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">6. 执行以下程序，输出结果是（ ）。
+
+  class Q1 {
+      {
+          System.out.println(&quot;init&quot;);
+      }
+      static {
+          System.out.println(&quot;static init&quot;);
+      }
+      public static void main(String[] args) {
+          new Q1();
+      }
+  }
+
+    A. static init  / static init
+    B. static init  / init
+   C. init  / init
+   D. init  / static init
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>B</p>
+<h3>逐选项分析</h3>
+<p>A 错在把实例初始化输出当成第二次静态输出；B 对，先 static init 后 init；C、D 错在先执行实例初始化。</p>
+<h3>同类对比和易错点</h3>
+<p>静态块随类初始化执行，实例块在每次构造对象时执行；不同于静态初始化次数。</p>
+<hr />
+<h2 id="y2015-q7">第 7 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">7. 对应于 float 的包装类是（ ）。
+
+    A. Integer
+    B. Boolean
+   C. Long
+   D. Float
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>D</p>
+<h3>逐选项分析</h3>
+<p>A Integer 对应 int；B Boolean 对应 boolean；C Long 对应 long；D Float 对应 float。</p>
+<h3>同类对比和易错点</h3>
+<p>注意 <code>float</code> 与包装类型 <code>Float</code> 的大小写及自动装箱、拆箱行为。</p>
+<hr />
+<h2 id="y2015-q8">第 8 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">8. 若要在自定义的类中改写 Object 类中的 toString 方法，则访问控制可以是
+（ ）。
+
+    A. public
+    B. private
+   C. protected
+   D. package
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>A</p>
+<h3>逐选项分析</h3>
+<p>A 对：public 可保持父方法的公开权限；B private、C protected、D 包访问都比 public 窄，不能用于重写公开的 Object.toString()。</p>
+<h3>同类对比和易错点</h3>
+<p>返回类型也必须兼容，参数列表必须匹配。@Override 可帮助检查，但不是重写的语法强制要求。</p>
+<hr />
+<h2 id="y2015-q9">第 9 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">9. Java 程序设计中“隐藏信息”体现了面向对象的哪一特性（ ）。
+
+    A. 封装性
+    B. 继承性
+   C. 多态性
+   D. 抽象性
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>A</p>
+<h3>逐选项分析</h3>
+<p>A 对：封装通过访问控制和行为接口隐藏内部细节；B 继承不是信息隐藏的主要含义；C 多态侧重统一调用下的不同行为；D 抽象侧重保留共性、忽略细节。</p>
+<h3>同类对比和易错点</h3>
+<p>封装不等于给每个字段机械生成 setter；好的接口应维护数据约束。</p>
+<hr />
+<h2 id="y2015-q10">第 10 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">10. 以下 Java 代码运行的结果是（ ）。
+
+  public class Test {
+      public static void main(String[] args) {
+          int w = 0;
+          for (int x = 0; x &lt; 5; x++) {
+              inner:
+              for (int y = 0; y &lt; 100; y++) {
+                  if (y == 3)
+                      break inner;
+                  w++;
+              }
+          }
+          System.out.println(&quot;w=&quot; + w);
+      }
+  }
+
+    A. w=400
+    B. w=15
+   C. w=300
+   D. w=12
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>B</p>
+<h3>逐选项分析</h3>
+<p>A、C、D 均不是实际累计值；B 对：每次 y=0、1、2 加一共 3 次，y=3 时 break inner 跳出内层；外层 5 次，共 15。</p>
+<h3>同类对比和易错点</h3>
+<p>若使用 continue inner，则跳过内层当次剩余部分而不结束内层，结果会不同。</p>
+<hr />
+<h2 id="y2015-q11">第 11 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">11. （ ）表示 Java 标准版。
+
+    A. JavaME
+    B. JavaEE
+   C. JavaSE
+   D. Java Card
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>C</p>
+<h3>逐选项分析</h3>
+<p>A Java ME 为微型版；B Java EE 指企业版的历史名称；C Java SE 是 Standard Edition；D Java Card 是智能卡相关平台。</p>
+<h3>同类对比和易错点</h3>
+<p>平台的商业名称随时间可能变化；题目只要求辨认 SE。</p>
+<hr />
+<h2 id="y2015-q12">第 12 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">12. Unicode 码的长度是（ ）。
+
+    A. 7 比特
+    B. 32 比特
+   C. 8 比特
+   D. 16 比特
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>D（文件答案；按 Unicode 一般长度理解无准确选项）</p>
+<h3>逐选项分析</h3>
+<p>A、B、C、D 均不能概括“Unicode 码”的统一长度。若题目实际想问 Java char / UTF-16 码元，D 的 16 位才是课程意图。</p>
+<h3>同类对比和易错点</h3>
+<p>Unicode 码点与具体编码方式不同；UTF-16 用一个或两个 16 位码元表示 Unicode 标量值，UTF-8 可用不同字节数。原文件 D 必须保留但不可背成“Unicode 恒 16 位”。</p>
+<hr />
+<h2 id="y2015-q13">第 13 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">13. 为了使一个名为 MyClass 的自定义类在 mypack 命名包中，该源程序的第一
+行应该是（ ）。
+
+    A. package mypack;
+    B. import mypack;
+   C. package MyClass;
+   D. import MyClass;
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>A（包声明意图）</p>
+<h3>逐选项分析</h3>
+<p>A 是期望的 package 声明；B import 不决定本类所属包；C 把类名当作包名，不能使类属于 mypack；D import 不是包归属声明。</p>
+<h3>同类对比和易错点</h3>
+<p>题干说“第一行”过严：package 之前可以有空行、注释和适用的包注解；它必须处于 import 和类型声明之前。</p>
+<hr />
+<h2 id="y2015-q14">第 14 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">14. 对于以下 Java 代码，运行主类得到的输出结果是（ ）。
+
+  class A {
+      public void f(int... x) {
+          String sum = &quot;&quot;;
+          for (int i = 0; i &lt; x.length; i++)
+              sum = sum + x[i];
+          System.out.println(sum);
+
+      }
+      public static void main(String[] args) {
+          A a = new A();
+          a.f(1, 2, 3, 4, 5);
+      }
+  }
+
+    A. 15
+    B. 12345
+   C. 0
+   D. 12
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>B</p>
+<h3>逐选项分析</h3>
+<p>A 15 是整数累加结果，但这里 sum 是字符串；B 对，从空字符串依次拼接 1、2、3、4、5；C、D 遗漏了拼接结果。</p>
+<h3>同类对比和易错点</h3>
+<p>空串一旦参与加号运算，随后数字会转换为文本参与拼接。若要计算和应使用 int 累加器。</p>
+<hr />
+<h2 id="y2015-q15">第 15 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">15. 编译并运行该主类得到的结果是（ ）。
+
+  public class Test {
+      public static void main(String[] args) {
+          final double x = 0;
+          System.out.println(x + 2);
+      }
+  }
+
+    A. 2
+    B. 2.0
+   C. 0
+   D. 该程序有错误，无法正确编译
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>B</p>
+<h3>逐选项分析</h3>
+<p>A 错在输出形式：double 计算输出 2.0；B 对，x 是 double 0.0，和 int 2 相加为 double 2.0；C 未计算加法；D 错，局部 final double 合法。</p>
+<h3>同类对比和易错点</h3>
+<p>final 影响再次赋值，不改变数值提升。<code>println(2)</code> 与 <code>println(2.0)</code> 输出格式不同。</p>
+<hr />
+<h1>2016 年</h1>
+<h2 id="y2016-q1">第 1 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">1. 如果 Java 程序的安装路径是 c:\java ，下面环境变量的设置中正确的是（ ）。
+
+    A. PATH=C:\java\bin
+    B. PATH=C:\java\lib
+   C. classpath=.;C:\java
+   D. classpath=.;C:\java\bin
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>A（配置工具的通常意图；题干不足）</p>
+<h3>逐选项分析</h3>
+<p>A 把 JDK bin 放入 PATH，可让命令搜索找到 java、javac；B JDK lib 通常不是命令所在目录；C、D 是语法合法的 CLASSPATH 路径列表，其是否适合取决于待加载类的位置，不能仅由题干断定一定错误。</p>
+<h3>同类对比和易错点</h3>
+<p>原文件答案 A；题干未明确是配置命令搜索还是类路径，所以作为单选有歧义。另外实际修改 PATH 应保留其他必要目录，不宜盲目覆盖。</p>
+<hr />
+<h2 id="y2016-q2">第 2 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">2. 以下标识符属于合法标识符的是（ ）。
+
+    A. 2mail
+    B. room
+   C. true
+   D. class
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>B</p>
+<h3>逐选项分析</h3>
+<p>A 数字不能位于标识符开头；B room 合法；C true 是布尔字面量，不能作为普通标识符；D class 是关键字。</p>
+<h3>同类对比和易错点</h3>
+<p>Java 标识符还可使用符合 Unicode 规则的字符、下划线和美元符；单独 <code>_</code> 在 Java 9 起不可作为标识符。</p>
+<hr />
+<h2 id="y2016-q3">第 3 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">3. 采用 64 位存储的数据类型是（ ）。
+
+    A. boolean
+    B. int
+   C. long
+   D. float
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>C</p>
+<h3>逐选项分析</h3>
+<p>A boolean 的物理存储宽度并未由 Java 语言直接规定为 64 位；B int 是 32 位；C long 是 64 位；D float 是 32 位。</p>
+<h3>同类对比和易错点</h3>
+<p>double 也是 64 位，但不在选项中。不要将 Java long 与某个平台的 C/C++ long 等同。</p>
+<hr />
+<h2 id="y2016-q4">第 4 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">4. 下列表达式中正确的是（ ）。
+
+    A. byte b = -128;
+    B. boolean b = null;
+   C. int i = 0L;
+   D. float f = 0.9;
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>A</p>
+<h3>逐选项分析</h3>
+<p>A 对，-128 为范围内的 int 常量，可用于 byte 的常量缩窄赋值；B 基本 boolean 不接受 null；C 0L 是 long，不能无强转赋给 int；D 0.9 是 double，不能直接赋给 float，应写 0.9f。</p>
+<h3>同类对比和易错点</h3>
+<p>常量缩窄规则有类型与范围条件，不能推导为任意 double 常量都可隐式赋给 float。</p>
+<hr />
+<h2 id="y2016-q5">第 5 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">5. 在类 Test 的 main 函数中如果有唯一语句
+System.out.println(args[0]+args[1]); ，则执行 java Test 1 2 后输出的结
+
+果是（ ）。
+
+    A. 3
+    B. 12
+   C. 1+2
+   D. 出现异常，不能正常运行
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>B</p>
+<h3>逐选项分析</h3>
+<p>A 把字符串参数当整数相加；B 对，args[0]、args[1] 分别为字符串 1 和 2，拼接为 12；C 错，不会插入 + 号；D 错，给定两个参数时不会因缺参越界。</p>
+<h3>同类对比和易错点</h3>
+<p>若要数字相加，先分别调用 Integer.parseInt；参数不足时访问 args[1] 才会发生数组越界。</p>
+<hr />
+<h2 id="y2016-q6">第 6 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">6. 下列程序段正确执行后，输出的结果是（ ）。
+
+  int i = 0;
+  for (i = 0; i &lt;= 5; i++);
+  {
+      if (i != 6) System.out.print(i);
+  }
+
+    A. 01234
+    B. 0123456
+   C. 012345
+   D. 以上都不对
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>D</p>
+<h3>逐选项分析</h3>
+<p>A、B、C 都展示了输出，但 for 后的分号使循环体为空。循环结束 i=6，后续独立代码块里 if(i!=6) 为 false，因此不输出；D 正确。</p>
+<h3>同类对比和易错点</h3>
+<p>花括号虽然缩进看似循环体，分号已经终止循环体。去掉分号后需要重新按每次 i 的值分析。</p>
+<hr />
+<h2 id="y2016-q7">第 7 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">7. 关于 Java 数组的表述中，错误的是（ ）。
+
+    A. 数组下标不能为表达式
+    B. 数组成分的数目是由使用 new 创建时确定的，而不是在说明时确定的
+   C. Java 数组是同类型元素的有序集合
+   D. 对数组的越界访问会引发 IndexOutOfBoundsException 异常
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>A（明显错误项）</p>
+<h3>逐选项分析</h3>
+<p>A 错：下标可为适合数组访问的整型表达式，例如 a[i+1]；B 在 new 创建数组的语境下正确，创建时长度确定；C 正确，数组按相应组件类型组织元素；D 正确，实际 ArrayIndexOutOfBoundsException 属于 IndexOutOfBoundsException 子类。</p>
+<h3>同类对比和易错点</h3>
+<p>long 表达式不能直接作为普通数组下标；数组初始化器也可在声明时直接创建数组，不能将 B 扩成唯一创建语法。</p>
+<hr />
+<h2 id="y2016-q8">第 8 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">8. 关于静态域的描述中，错误的是（ ）。
+
+    A. Java 中用 static 来说明的域
+    B. 不论是否创建对象，静态域都存在
+   C. 抽象类中不能有静态域
+   D. 静态域的调用方式是：类名.域名
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>C（明显错误项）</p>
+<h3>逐选项分析</h3>
+<p>A 是静态字段常见声明特征；B 课堂意图是静态字段不依赖创建实例，但若严格讨论类加载与卸载，“无论何时都存在”过于绝对；C 错：抽象类可以有静态字段；D 类名.字段名是可访问时的推荐访问方式。</p>
+<h3>同类对比和易错点</h3>
+<p>抽象类也可以有构造器、实例字段和具体方法；不能直接实例化不等于其内容只能是抽象方法。</p>
+<hr />
+<h2 id="y2016-q9">第 9 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">9. 接口中的所有方法默认为（ ）。
+
+    A. public final
+    B. final abstract
+   C. public static
+
+   D. public abstract
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>D（旧教材普通抽象方法口径；Java 21 字面有争议）</p>
+<h3>逐选项分析</h3>
+<p>A final 和 B final abstract 都不是普通接口抽象方法的隐式修饰；C static 不是无修饰符方法的默认形式；D 对没有显式修饰、没有方法体的普通接口方法成立，但“所有方法”在 Java 21 不成立。</p>
+<h3>同类对比和易错点</h3>
+<p>Java 8 起接口可有 default、static 方法，Java 9 起可有 private 方法。保留原答案 D，不把它推广为所有接口方法都是 public abstract。</p>
+<hr />
+<h2 id="y2016-q10">第 10 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">10. 有关在 Java 中定义实例方法和类方法的叙述正确的是（ ）。
+
+    A. 前者有 static 修饰，后者没有 static 修饰
+    B. 前者没有 static 修饰，后者有 static 修饰
+   C. 前者有 public 修饰，后者没有 public 修饰
+   D. 前者没有 public 修饰，后者有 public 修饰
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>B</p>
+<h3>逐选项分析</h3>
+<p>A 将实例与类方法的 static 关系说反；B 正确，实例方法没有 static、类方法有 static；C、D 错，public 与是否为静态方法是不同维度。</p>
+<h3>同类对比和易错点</h3>
+<p>静态方法不能无对象地直接访问实例字段，但可通过显式对象引用访问可见实例成员。</p>
+<hr />
+<h2 id="y2016-q11">第 11 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">11. 启动线程执行的方法是（ ）。
+
+    A. start()
+    B. run()
+   C. sleep()
+   D. init()
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>A</p>
+<h3>逐选项分析</h3>
+<p>A 正确，直接启动一个 Thread 对象要调用 start；B 直接调用 run 是普通方法调用；C sleep 暂停当前线程；D init 不是启动线程的标准方法。</p>
+<h3>同类对比和易错点</h3>
+<p>新线程启动后执行 run。线程池等高级执行器也能执行任务，但不改变这个基础选择题的比较。</p>
+<hr />
+<h2 id="y2016-q12">第 12 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">12. 假设 boolean b = true; ，那么表达式 b + &quot;hello&quot; 的数据类型是（ ）。
+
+    A. String
+    B. int
+   C. double
+
+   D. boolean
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>A</p>
+<h3>逐选项分析</h3>
+<p>A 对：String 参与 + 时形成字符串拼接，结果类型 String，值为 truehello；B、C 错，不是数值运算；D 错，拼接结果不是 boolean。</p>
+<h3>同类对比和易错点</h3>
+<p><code>true + "hello"</code> 合法，<code>true + 1</code> 不合法；仅靠 + 符号不能断定一定是数值加法。</p>
+<hr />
+<h2 id="y2016-q13">第 13 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">13. 下列关于接口和抽象类的说法中，错误的是（ ）。
+
+    A. 含有抽象方法的类必须是抽象类
+    B. 抽象类可以用 final 修饰，接口不可以
+   C. 接口与抽象类一样，不能用 new 实例化一个对象
+   D. 接口可以被继承，在派生类中实现接口的方法
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>B</p>
+<h3>逐选项分析</h3>
+<p>A 正确：含抽象方法的类须声明 abstract；B 错，abstract 类不能同时 final；C 按不能直接实例化接口或抽象类本身理解正确；D 接口可以由子接口继承，类实现接口方法，措辞较简化。</p>
+<h3>同类对比和易错点</h3>
+<p>可以通过匿名类创建抽象类的具体子类实例或接口的实现类实例；这不是直接实例化抽象类或接口本身。</p>
+<hr />
+<h2 id="y2016-q14">第 14 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">14. 以下关于继承的叙述正确的是（ ）。
+
+    A. 抽象方法不能继承
+    B. 静态方法可以被继承
+   C. final 修饰的类可以有子类
+   D. 继承的方法的权限只能缩小不能扩大
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>B</p>
+<h3>逐选项分析</h3>
+<p>A 错：抽象方法可以被子类继承；B 对：满足可访问等条件的静态方法可以继承，但同名声明是隐藏而非实例重写；C 错：final 类不能派生子类；D 错：重写权限不能缩小，可保持或扩大。</p>
+<h3>同类对比和易错点</h3>
+<p>静态方法按声明类型选择；被重写实例方法按实际对象动态分派。</p>
+<hr />
+<h2 id="y2016-q15">第 15 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">15. 处理异常使用的关键字是（ ）。
+
+    A. catch
+    B. switch
+   C. throws
+
+   D. throw
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>A</p>
+<h3>逐选项分析</h3>
+<p>A catch 用于捕获并处理异常；B switch 用于选择分支；C throws 在方法声明中声明异常；D throw 显式抛出对象。</p>
+<h3>同类对比和易错点</h3>
+<p>try、catch、finally 共同参与处理流程；不要把 throw 和 throws 的位置及功能混淆。</p>
+<hr />
+<h1>2017 年</h1>
+<h2 id="y2017-q1">第 1 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">1. 下面哪个是 Java 中非法的标识符（ ）。
+
+    A. _xpoints
+    B. r2d2
+   C. bBb$
+   D. set-flow
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>D</p>
+<h3>逐选项分析</h3>
+<p>A、B、C 均符合此处普通标识符规则，且 bBb$ 中 $ 合法；D 的 - 会被解析为减号，不能构成一个标识符。</p>
+<h3>同类对比和易错点</h3>
+<p>原文件解析说“只能是字母、数字、下划线、美元符”过窄，Java 还允许符合规则的其他 Unicode 标识符字符。</p>
+<hr />
+<h2 id="y2017-q2">第 2 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">2. 以下哪些修饰符不能用于顶层类的定义？（ ）
+
+    A. public
+    B. private
+   C. abstract
+   D. final
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>B</p>
+<h3>逐选项分析</h3>
+<p>A public 可修饰顶层类；B private 不允许修饰顶层类；C abstract、D final 都可以分别修饰顶层类，但 abstract 和 final 不能同时用于同一类。</p>
+<h3>同类对比和易错点</h3>
+<p>顶层类型的访问控制只有 public 或包访问；成员嵌套类还可有 private/protected。</p>
+<hr />
+<h2 id="y2017-q3">第 3 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">3. 给定以下代码，若 Class B 的 main 方法中有下述调用，其执行结果为（ ）。
+
+  public class A {
+      private int counter = 0;
+      public static int getInstanceCount() { return counter; }
+
+      public A() { counter++; }
+  }
+  // Class B 的 main 方法中：
+  A a1 = new A();
+  A a2 = new A();
+  A a3 = new A();
+  System.out.println(A.getInstanceCount());
+
+    A. 编译报错
+    B. 3
+   C. 1
+   D. 抛出 runtime 异常
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>A</p>
+<h3>逐选项分析</h3>
+<p>A 对：静态 getInstanceCount 中无对象地直接读取非静态字段 counter，编译失败；B、C、D 都建立在程序能编译运行的错误前提上。</p>
+<h3>同类对比和易错点</h3>
+<p>若要统计所有对象，可声明 static counter；若保留实例字段，则需通过适当对象访问，语义也不再是共享计数。</p>
+<hr />
+<h2 id="y2017-q4">第 4 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">4. 下述代码的执行结果是（ ）。
+
+  public class Static {
+      static { int x = 5; }
+      static int x, y;
+      public static void main(String args[]) {
+          myMethod();
+          System.out.println(x++ + y + ++x);
+      }
+      public static void myMethod() { y = x-- + ++x; }
+  }
+
+    A. 2
+    B. 3
+   C. 7
+   D. 8
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>A</p>
+<h3>逐选项分析</h3>
+<p>A 对：静态块的 <code>int x=5</code> 是局部变量，字段 x、y 初值都是 0；myMethod 中 x-- 取 0 后为 -1，++x 变回 0，y=0；输出式依次取 0、0、2，合计 2。B、C、D 数值均与求值序列不符。</p>
+<h3>同类对比和易错点</h3>
+<p>不要把局部变量 x 当作同名静态字段。Java 的表达式按规定次序求值，分别记录旧值和副作用。</p>
+<hr />
+<h2 id="y2017-q5">第 5 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">5. 下述代码的执行结果是（ ）。
+
+  public class Demo {
+      public static void main(String args[]) {
+          char[] c = {'南', '大'};
+          String[] s = {&quot;南邮&quot;, &quot;南航&quot;, &quot;东南&quot;};
+          Demo ex = new Demo();
+          ex.modify(c, s);
+          for (char c1 : c) { System.out.print(c1); }
+         System.out.print(&quot;不比&quot; + s[2] + &quot;差！&quot;);
+      }
+      public void modify(char[] c, String[] s) {
+          c = new char[]{'南', '理', '工'};
+          s[s.length - 1] = &quot;南大&quot;;
+      }
+  }
+
+    A. 南大不比东南差！
+    B. 南大不比南大差!
+   C. 南理工不比南大差!
+   D. 南理工不比东南差！
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>B（按忽略叹号全角/半角的课堂意图；严格无精确匹配）</p>
+<h3>逐选项分析</h3>
+<p>A 错：s[2] 已被改为南大；B 文字内容与实际对应，但原题代码输出全角 <code>！</code>，选项是半角 <code>!</code>；C、D 错：给形参 c 重新赋新数组不改变调用者 c。</p>
+<h3>同类对比和易错点</h3>
+<p>原文件给 B，保留该答案并明确标点差异：精确输出为“南大不比南大差！”。s 的引用副本指向共享数组，因此 s[2] 的修改有效。</p>
+<hr />
+<h2 id="y2017-q6">第 6 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">6. 下述代码的执行结果是（ ）。
+
+  public class foo {
+      static String s;
+      public static void main(String[] args) {
+          System.out.println(&quot;s=&quot; + s);
+
+      }
+  }
+
+    A. 代码能够编译，打印出“s=”
+    B. 代码能够编译，打印出“s=null”
+   C. 代码不能够编译，因为 String s 没有初始化
+   D. 代码能够编译，但是当调用 toString() 时抛出 NullPointerException
+  异常
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>B</p>
+<h3>逐选项分析</h3>
+<p>A 错：拼接 null 会显示文本 null；B 正确，字段默认值为 null，输出 s=null；C 错：静态字段有默认值；D 错：字符串拼接对 null 的处理不会因此调用空引用的 toString。</p>
+<h3>同类对比和易错点</h3>
+<p>局部变量没有相同的默认赋值规则；直接调用 <code>s.toString()</code> 才会因 null 抛 NullPointerException。</p>
+<hr />
+<h2 id="y2017-q7">第 7 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">7. 下述代码的执行结果是（ ）。
+
+  public class Parent {
+      public String show() { return &quot;Hello&quot;; }
+  }
+  public class Child extends Parent {
+      public boolean show() {
+          return super.show().length() &lt; 10;
+      }
+      public static void main(String[] args) {
+          Parent p = new Parent();
+          Parent c = new Child();
+          System.out.println(p.show() + &quot; &quot; + c.show());
+      }
+  }
+
+    A. Hello true
+    B. 编译报错
+   C. true Hello
+   D. Hello Hello
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>B</p>
+<h3>逐选项分析</h3>
+<p>A、C、D 都假设代码能够正常运行；B 正确：子类 show 与父类同名同参，boolean 与 String 返回类型不兼容，不能合法重写。</p>
+<h3>同类对比和易错点</h3>
+<p>分成同名文件处理多个 public 顶层类；若强行放一个文件，还会有文件名/公开类错误，但不影响此处独立的返回类型错误。</p>
+<hr />
+<h2 id="y2017-q8">第 8 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">8. 下列代码哪行会出错？（ ）
+
+  1) public void modify() {
+  2)     int I, j, k;
+  3)     I = 100;
+  4)     while (I &gt; 0) {
+  5)         j = I * 2;
+  6)         System.out.println(&quot;The value of j is &quot; + j);
+  7)         k = k + 1;
+  8)         I--;
+  9)     }
+  10) }
+
+    A. line 4
+    B. line 6
+   C. line 7
+   D. line 8
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>C</p>
+<h3>逐选项分析</h3>
+<p>A 第 4 行 I 在第 3 行赋值，循环条件合法；B 第 6 行 j 在前一行赋值；C 第 7 行读出尚未赋值的局部变量 k，编译错误；D I-- 本身合法。</p>
+<h3>同类对比和易错点</h3>
+<p>局部变量必须在读取之前确定赋值；<code>k=0</code> 才能让后续 k=k+1 合法。不要将实例字段默认值规则套在局部变量。</p>
+<hr />
+<h2 id="y2017-q9">第 9 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">9. 下述代码的执行结果为（ ）。
+
+  public static void main(String[] args) {
+      short a = 100, b = 200, c;
+      if ((c = a + b) &gt;= 300)
+          if (b &lt; a)
+              if (c &gt;= b + 200) System.out.println(&quot;Hello_01&quot;);
+              else System.out.println(&quot;Hell0_02&quot;);
+          else if (c == 300) System.out.println(&quot;Hell0_03&quot;);
+          else System.out.println(&quot;Hell0_04&quot;);
+  }
+
+    A. Hello_02
+    B. Hello_03
+   C. Hello_04
+   D. 编译报错
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>D</p>
+<h3>逐选项分析</h3>
+<p>A、B、C 都假定可以进入运行阶段；D 对，short a+b 经二元数值提升为 int，不能无强制转换直接赋给 short c。</p>
+<h3>同类对比和易错点</h3>
+<p>先检查编译，再考虑悬空 else。若写显式 <code>(short)(a+b)</code> 并单独分析，else 结合最近尚未匹配的 if；但不能据修正后的运行结果代替原题。</p>
+<hr />
+<h2 id="y2017-q10">第 10 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">10. int[][] myArray = new int[][]{new int[]{5,6,2}, new int[]
+{6,9,7,8,3}, new int[]{3,2}}; 则 myArray[2][2] 的值是（ ）。
+
+    A. 9
+    B. 2
+   C. 6
+   D. 越界
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>D</p>
+<h3>逐选项分析</h3>
+<p>A、B、C 均将索引理解错误；D 对，第三个数组为 {3,2}，长度为 2，仅有下标 0、1，访问 [2][2] 越界。</p>
+<h3>同类对比和易错点</h3>
+<p>二维数组是数组的数组，各行长度可不同。此处编译能通过，访问时才抛 ArrayIndexOutOfBoundsException。</p>
+<hr />
+<h2 id="y2017-q11">第 11 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">11. 下述代码的执行结果为（ ）。
+
+  public static void main(String[] args) {
+      String s1 = new String(&quot;南理工&quot;);
+      String s2 = &quot;南理工&quot;;
+      System.out.print((s1 == s2) + &quot;,&quot;);
+      StringBuffer b1 = new StringBuffer(&quot;东南&quot;);
+      StringBuffer b2 = b1;
+     b1.append(&quot;大学&quot;);
+      System.out.print(b1 == b2);
+  }
+
+    A. false,true
+    B. true,true
+   C. false,false
+
+   D. true,false
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>A</p>
+<h3>逐选项分析</h3>
+<p>A 对：new String 创建不同于驻留字面量的对象，第一项 false；b2=b1，append 修改共同对象，第二项 true。B、C、D 至少有一项把引用身份判断错。</p>
+<h3>同类对比和易错点</h3>
+<p>字符串内容比较使用 equals；StringBuffer 的 append 修改同一对象，== 仍比较引用是否指向同一对象。</p>
+<hr />
+<h2 id="y2017-q12">第 12 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">12. 给定下面定义的类 Animal 、Lion 和接口 Jumpable ，以下哪个代码是正确
+的？（ ）
+
+  interface Jumpable {}
+  class Animal {}
+  class Lion extends Animal implements Jumpable {}
+
+    A. Jumpable var1 = new Jumpable();
+    B. Lion var3 = new Animal();
+   C. Jumpable var4 = new Animal();
+   D. Jumpable var5 = new Lion();
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>D</p>
+<h3>逐选项分析</h3>
+<p>A 错：接口不能直接 new；B 错：Animal 对象不能直接作为 Lion；C 错：Animal 未声明实现 Jumpable，不能直接赋给接口引用；D 对：Lion 实现 Jumpable，向上转换合法。</p>
+<h3>同类对比和易错点</h3>
+<p>显式强制转换和隐式赋值是两件事；非 final 类到接口的强制转换有时可编译，但实际对象不兼容仍在运行时抛异常。</p>
+<hr />
+<h2 id="y2017-q13">第 13 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">13. 考虑下面的代码，哪个可以用来创建和初始化类 ColorPencil 对象？（ ）
+
+  class Pencil {}
+  class ColorPencil extends Pencil {
+      String color;
+      ColorPencil(String color) { this.color = color; }
+  }
+
+    A. Pencil var3 = new Pencil();
+    B. Pencil var4 = new ColorPencil(&quot;blue&quot;); （原卷引号内为颜色字符串）
+   C. ColorPencil var1 = new ColorPencil();
+
+   D. ColorPencil var2 = new ColorPencil(RED);
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>B</p>
+<h3>逐选项分析</h3>
+<p>A 创建的是 Pencil，不是 ColorPencil；B 调用带 String 参数构造器，再将子类对象向上赋给 Pencil 引用，正确；C 错，已定义带参构造器，没有自动无参构造器；D 中 RED 若没有另外声明则是未解析标识符。</p>
+<h3>同类对比和易错点</h3>
+<p>原文件 B 的颜色字符串已补引号。若上下文另声明可访问的 String 变量 RED，D 可能有效；题面未给出该变量。</p>
+<hr />
+<h2 id="y2017-q14">第 14 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">14. 下述代码的执行结果是（ ）。
+
+  package njust ;
+  public class Book {
+      int pages = 2;
+      protected int interviews = 5;
+  }
+
+  package njust ;
+  public class Magazine extends Book {
+      private int totalPages() {
+          interviews = 8;
+          return this.interviews * super.interviews * pages;
+      }
+      public static void main(String[] args) {
+          System.out.println(new Magazine().totalPages());
+      }
+  }
+
+    A. 80
+    B. 128
+   C. 编译报错
+   D. 50
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>B</p>
+<h3>逐选项分析</h3>
+<p>A、C、D 都不符给定代码结果；B 对：子类没有隐藏 interviews，赋值后 this.interviews 和 super.interviews 都访问继承的同一个字段，8×8×2=128。</p>
+<h3>同类对比和易错点</h3>
+<p>Book 和 Magazine 的 package 行表明它们分别属于相应源文件；同包可以访问包权限的 pages。字段隐藏时 this/super 的选择可能不同。</p>
+<hr />
+<h2 id="y2017-q15">第 15 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">15. 下述代码的执行结果为（ ）。
+
+  public class A {
+      public A() { System.out.print(&quot;x&quot;); }
+  }
+  public class B extends A {
+      public B(String y) { System.out.print(y); }
+  }
+  public class C extends B {
+      public C(String c) { super(c); A b = new B(&quot;y&quot;); }
+  }
+  public class Demo {
+      public static void main(String args[]) { new C(&quot;z&quot;); }
+  }
+
+    A. xyxz
+    B. xzxy
+   C. 编译报错
+   D. xzy
+</code></pre>
+<h3>原文件答案与复核</h3>
+<p>B</p>
+<h3>逐选项分析</h3>
+<p>A 顺序不对；B 正确：new C("z") 先经 B 构造调用 A 输出 x，再输出 z，随后 new B("y") 再输出 x、y，合并 xzxy；C 在这些 public 类分别保存为同名文件时不成立；D 漏掉第二次父构造输出。</p>
+<h3>同类对比和易错点</h3>
+<p>构造子类对象时父类构造先执行；构造器中再次 new 会触发另一条独立构造链。</p>
+<hr /></main></body></html>

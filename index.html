@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Java 复习练习室</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap hero-inner"><div><div class="eyebrow">OBJECT-ORIENTED PROGRAMMING · JAVA 21</div><h1>Java 复习练习室</h1><p>看原题、自己思考，再对照解析。按来源和题型筛选，逐题攻克。</p><a class="hero-link" href="资料/notes.html" target="_blank" rel="noopener">阅读复习笔记 ↗</a></div><div class="hero-symbol" aria-hidden="true">{ }</div></div>
+</header>
+<main class="wrap layout">
+  <aside id="practice-settings" class="sidebar" aria-label="题目筛选">
+    <a class="mobile-settings" href="#card">返回题目</a>
+    <div class="side-title">练习设置 <span>01</span></div>
+    <label for="source">资料来源</label><select id="source"><option value="">全部资料</option></select>
+    <label for="kind">题目类型</label><select id="kind"><option value="">全部题型</option></select>
+    <label for="search">关键词</label><input id="search" type="search" placeholder="例如：继承、finally">
+    <label class="check"><input id="mistakes" type="checkbox"> 只看待复习的题</label>
+    <div class="divider"></div>
+    <div class="side-title">题目导航 <span id="nav-count"></span></div>
+    <p class="nav-legend"><span class="legend-dot done-dot"></span>已答 <span class="legend-dot wrong-dot"></span>待复习 <span class="legend-dot current-dot"></span>当前</p>
+    <div id="palette" class="palette" aria-label="题目导航"></div>
+    <div class="divider"></div>
+    <div class="side-title">我的进度 <span>02</span></div>
+    <p class="stat"><strong id="attempts">0</strong><span>已记录作答</span></p>
+    <p class="stat"><strong id="wrong-count">0</strong><span>待复习错题</span></p>
+    <button id="reset" class="quiet">清除练习记录</button>
+    <p class="privacy">练习记录仅保存在当前浏览器。资料中的原有答案以来源标注，尚未全部独立复核。</p>
+  </aside>
+  <section class="content" aria-live="polite">
+    <div class="toolbar"><span id="count"></span><a class="mobile-settings" href="#practice-settings">筛选与题目导航</a><div class="navigation"><button id="prev" class="quiet">上一题</button><button id="next" class="quiet">下一题</button><label for="jump" class="jump-label">跳至</label><input id="jump" type="number" min="1" inputmode="numeric" aria-label="跳至当前筛选结果的序号"><button id="go" class="quiet">前往</button></div></div>
+    <article id="card" class="card">
+      <div class="tags"><span id="source-tag"></span><span id="type-tag"></span><span id="position-tag"></span></div>
+      <h2>先读题，再动笔</h2>
+      <pre id="question" class="question"></pre>
+      <button id="show-source-image" class="quiet" hidden>查看资料原页（可能包含答案）</button>
+      <img id="slide" class="slide" alt="课件题目原始页面" hidden>
+      <fieldset id="buttons" class="buttons" aria-label="选择答案"></fieldset>
+      <div id="status" class="status" role="status"></div>
+      <div class="actions"><button id="submit" class="primary" hidden>提交多选答案</button><button id="reveal" class="quiet">查看答案</button><button id="favorite" class="quiet">标记待复习</button><button id="next-bottom" class="primary">下一题</button></div>
+      <p class="shortcuts">快捷键：<kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> / <kbd>1</kbd>–<kbd>4</kbd> 依次选择 A–D · <kbd>Enter</kbd> / <kbd>N</kbd> 下一题 · <kbd>P</kbd> 上一题 · <kbd>M</kbd> 标记</p>
+      <section id="solution" class="solution" hidden><div class="solution-heading">答案与解析位置 <span>REFERENCE</span></div><p id="origin" class="origin"></p><p id="answer-text"></p><p id="dispute" class="origin" hidden></p><a id="reference" target="_blank" rel="noopener" hidden>打开原题与解析</a></section>
+    </article>
+    <div id="empty" class="card" hidden>没有符合条件的题目，请更换筛选条件。</div>
+    <footer>练习资料据本地原文件整理 · 代码与判断以课程 Java 21 为准 · <a href="https://docs.oracle.com/javase/specs/jls/se21/html/index.html">Java 21 语言规范</a></footer>
+  </section>
+</main>
+</body>
+</html>

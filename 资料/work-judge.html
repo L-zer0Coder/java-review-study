@@ -1,0 +1,292 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Java 原题与解析</title><style>body{margin:0;background:#f0f5f2;color:#172e39;font:16px/1.85 'Microsoft YaHei',system-ui,sans-serif}main{max-width:900px;margin:30px auto;background:#fff;padding:36px;border:1px solid #d7e3df;border-radius:14px}h1,h2,h3{line-height:1.4;color:#163b40}h2{padding-top:25px;border-top:1px solid #d7e3df}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f9f7;padding:18px;border-radius:8px}code{font-family:Consolas,monospace}a{color:#147e75}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{padding:7px;border:1px solid #d7e3df}@media(max-width:600px){main{margin:0;padding:20px;border:0}}</style></head><body><main><p><a href="../index.html">← 返回练习页</a></p><h1>综合作业：判断题原题与解析</h1>
+<p>来源：面向对象编程技术_综合作业.pdf。按 Java 21 解答。</p>
+<h2 id="q1">第 1 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">1. Java 中 boolean 类型可以与 int 类型相互转换，例如可以用 0 表示 false。（　　）
+</code></pre>
+<h3>答案与讲解</h3>
+<ol>
+<li><strong>×</strong>。<code>boolean</code> 与数值类型之间没有 Java 内置的直接数值转换。C/C++ 常用 0 表示假，Java 的条件表达式必须是 boolean，例如 <code>n != 0</code>。</li>
+</ol>
+<hr />
+<h2 id="q2">第 2 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">2. 源文件 Shapes.java 中只定义了 public class Circle { } 和 class Square { } 两个类，这个源
+
+文件能够通过编译。（　　）
+</code></pre>
+<h3>答案与讲解</h3>
+<ol>
+<li><strong>×</strong>。公开顶层类 Circle 通常要求源文件名为 <code>Circle.java</code>；原题为 <code>Shapes.java</code>，按普通文件系统编译会因不匹配而报错。非 public 的 Square 不要求单独同名文件。</li>
+</ol>
+<hr />
+<h2 id="q3">第 3 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">3. 在 x86 架构的 Windows 电脑上用 javac 编译得到的 Hello.class 中保存的是 x86 机器码，因此不能拿到
+
+ARM 架构的 Mac 上运行。（　　）
+</code></pre>
+<h3>答案与讲解</h3>
+<ol>
+<li><strong>×</strong>。<code>javac</code> 生成的是 JVM 字节码，并非 x86 本地机器码；目标平台需要有兼容版本的 JVM，应用中的平台相关依赖也须兼容。</li>
+</ol>
+<hr />
+<h2 id="q4">第 4 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">4. 语句 float f = 2.5; 能够通过编译。（　　）
+</code></pre>
+<h3>答案与讲解</h3>
+<ol>
+<li><strong>×</strong>。<code>2.5</code> 默认是 double，不能直接将一般 double 表达式赋给 float；可写 <code>2.5f</code> 或显式强转。整数常量在范围内可缩窄赋值，不代表 double 常量可以同样隐式缩窄。</li>
+</ol>
+<hr />
+<h2 id="q5">第 5 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">5. 方法中的局部变量在使用前必须先被赋值；而类的非 final 成员变量即使不显式赋值，也有默认初始值。
+
+（　　）
+</code></pre>
+<h3>答案与讲解</h3>
+<ol>
+<li><strong>√</strong>。局部变量必须在读取前确定已赋值；类中的非 final 字段有默认值，如 int 为 0、引用为 null。空白 final 字段虽先有默认状态，但还有必须在构造结束前确定赋值等额外规则。</li>
+</ol>
+<hr />
+<h2 id="q6">第 6 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">6. 语句 char c = 'A' + 2; 能够通过编译，执行后 c 的值为 'C'。（　　）
+</code></pre>
+<h3>答案与讲解</h3>
+<ol>
+<li><strong>√</strong>。<code>'A'+2</code> 是值为 67 的 int 编译期常量表达式，值在 char 范围内，因此可以常量缩窄赋值，结果为 C。若使用非 final 的 int 变量参与加法，就不能仅因为运行时值在范围内而直接赋给 char。</li>
+</ol>
+<hr />
+<h2 id="q7">第 7 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">7. 执行 int[] a = new int[5]; a = new int[10]; 后，原来那个长度为 5 的数组对象被扩展成了长度
+
+10。（　　）
+</code></pre>
+<h3>答案与讲解</h3>
+<ol>
+<li><strong>×</strong>。原数组长度始终为 5；第二个 <code>new</code> 创建新的长度为 10 的数组，变量 a 改为指向它。原数组无其他引用时可能被垃圾回收。</li>
+</ol>
+<hr />
+<h2 id="q8">第 8 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">8. 表达式 0.1 + 0.2 == 0.3 的值为 true。（　　）
+</code></pre>
+<h3>答案与讲解</h3>
+<ol>
+<li><strong>×</strong>。这些十进制小数以二进制浮点数近似表示，Java 中该表达式为 false。比较实际测量值时可根据业务选合适的误差容限；金额等十进制精确计算通常考虑 BigDecimal。</li>
+</ol>
+<hr />
+<h2 id="q9">第 9 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">9. switch 语句中，case 后面可以写一个普通的（没有 final 修饰的）局部变量。（　　）
+</code></pre>
+<h3>答案与讲解</h3>
+<ol>
+<li><strong>×</strong>。传统 switch 的 case 标签需要符合相应规则的常量表达式等，普通局部变量即便当前值不变也不是编译期常量。Java 21 还支持模式匹配 case，但它不是把普通局部变量直接当作常量标签。</li>
+</ol>
+<hr />
+<h2 id="q10">第 10 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">10. 类 Point 中只定义了构造器 Point(int x, int y)，那么语句 new Point() 会导致编译错误。
+
+（　　）
+</code></pre>
+<h3>答案与讲解</h3>
+<ol>
+<li><strong>√</strong>。一旦声明了构造器，编译器不再为该类自动补无参默认构造器；因此 <code>new Point()</code> 找不到匹配构造器。若自己另外定义了无参构造器，结论不同。</li>
+</ol>
+<hr />
+<h2 id="q11">第 11 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">11. 在构造器中用 this(...) 调用本类的其他构造器时，这条调用必须是构造器中的第一条语句。（　　）
+</code></pre>
+<h3>答案与讲解</h3>
+<ol>
+<li><strong>√（Java 21）</strong>。显式调用 <code>this(...)</code> 必须处于该构造器的第一条语句，且不能与另一个 <code>super(...)</code> 同时作为构造器调用。新版本语法可能变化，考试以课程指定版本为准。</li>
+</ol>
+<hr />
+<h2 id="q12">第 12 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">12. 静态方法中可以直接用 this 访问当前对象的实例变量。（　　）
+</code></pre>
+<h3>答案与讲解</h3>
+<ol>
+<li><strong>×</strong>。静态方法属于类，没有隐含的当前实例，因此不能直接使用 this；可以接收某个对象引用，再通过该引用访问可访问的实例成员。</li>
+</ol>
+<hr />
+<h2 id="q13">第 13 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">13. 类的静态初始化块在每次创建该类的对象时都会执行一次。（　　）
+</code></pre>
+<h3>答案与讲解</h3>
+<ol>
+<li><strong>×</strong>。静态初始化块属于类初始化的一部分，同一类加载器下通常执行一次，不是每次 new 都执行；实例初始化块才随每次对象创建运行。</li>
+</ol>
+<hr />
+<h2 id="q14">第 14 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">14. 类 A 中有一个没有写访问修饰符的成员变量 x；与 A 位于不同包中的子类 B，可以在自己的方法中直接
+
+访问 x。（　　）
+</code></pre>
+<h3>答案与讲解</h3>
+<ol>
+<li><strong>×</strong>。无修饰符表示包访问权限，不同包的子类也不能直接访问该成员。protected 与包访问权限不同，但跨包子类访问 protected 也有使用方式限制。</li>
+</ol>
+<hr />
+<h2 id="q15">第 15 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">15. 通过对象 t1 修改了某个静态变量后，再通过同一个类的另一个对象 t2 读取该静态变量，读到的是修改
+
+后的值。（　　）
+</code></pre>
+<h3>答案与讲解</h3>
+<ol>
+<li><strong>√（通常单线程语境）</strong>。同一个已加载类的静态字段由该类对象共享，t1 和 t2 通过对象名访问的实际是同一字段。并发场景另需考虑同步与可见性；不同类加载器加载的同名类也各有自己的静态字段。</li>
+</ol>
+<hr />
+<h2 id="q16">第 16 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">16. 接口之间可以多重扩展，例如 interface C extends A, B { } 是合法的写法。（　　）
+</code></pre>
+<h3>答案与讲解</h3>
+<ol>
+<li><strong>√</strong>。接口可 <code>extends</code> 多个接口，逗号分隔；类用 <code>implements</code> 实现接口。类只能有一个直接父类。</li>
+</ol>
+<hr />
+<h2 id="q17">第 17 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">17. 子类重写父类的 public 方法时，可以把它的访问权限改为 protected。（　　）
+</code></pre>
+<h3>答案与讲解</h3>
+<ol>
+<li><strong>×</strong>。重写不能降低访问权限；父类 public 方法的重写方法也必须是 public，protected 范围更小。</li>
+</ol>
+<hr />
+<h2 id="q18">第 18 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">18. 子类中定义了与父类 private 方法同名、同参数的方法，这不构成方法重写。（　　）
+</code></pre>
+<h3>答案与讲解</h3>
+<ol>
+<li><strong>√</strong>。父类 private 方法不被子类继承，子类定义同名同参数方法不是对它的重写。即使名称相同，也不能仅凭名称判定动态分派关系。</li>
+</ol>
+<hr />
+<h2 id="q19">第 19 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">19. final 修饰的方法不能被子类重写，final 修饰的类不能被继承。（　　）
+</code></pre>
+<h3>答案与讲解</h3>
+<ol>
+<li><strong>√</strong>。final 方法不能被重写，final 类不能被继承。final 方法仍可按不同参数列表重载；final 引用的对象内部状态也未必不可变。</li>
+</ol>
+<hr />
+<h2 id="q20">第 20 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">20. 抽象类不能用 new 直接创建对象，因此抽象类中不能定义构造器。（　　）
+</code></pre>
+<h3>答案与讲解</h3>
+<ol>
+<li><strong>×</strong>。抽象类不能直接用 <code>new 抽象类()</code> 创建该类实例，但可以定义构造器，由具体子类构造过程调用。匿名子类实例化是另一种情形。</li>
+</ol>
+<hr />
+<h2 id="q21">第 21 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">21. 子类构造器中若没有显式调用 super(...) 或 this(...)，编译器会在其第一行自动插入 super()。（　　）
+</code></pre>
+<h3>答案与讲解</h3>
+<ol>
+<li><strong>√（普通子类构造器、Java 21）</strong>。没有显式 this 或 super 委托时编译器插入无参 <code>super()</code>；如果父类没有可访问的无参构造器，编译失败。根类 Object 等不应机械套用这一入门规则。</li>
+</ol>
+<hr />
+<h2 id="q22">第 22 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">22. 同一个类中的 void f(int x) 和 int f(int y) 不能同时存在，因为仅返回类型不同不构成方法重
+
+载。（　　）
+</code></pre>
+<h3>答案与讲解</h3>
+<ol>
+<li><strong>√</strong>。方法签名不靠返回类型或参数名区分；这两个声明的名称和参数类型相同，不能在同一类同时存在。</li>
+</ol>
+<hr />
+<h2 id="q23">第 23 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">23. 接口中定义的变量默认是 public static final 的，实现类不能修改它的值。（　　）
+</code></pre>
+<h3>答案与讲解</h3>
+<ol>
+<li><strong>√，需区分引用与对象</strong>。接口字段隐式为 public static final，不能给字段再次赋值；若字段是可变对象的引用，其内部状态仍可能改变。题目中“不能修改它的值”指字段值本身。</li>
+</ol>
+<hr />
+<h2 id="q24">第 24 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">24. 接口中用 default 修饰的方法带有方法体，非抽象的实现类可以不重写它。（　　）
+</code></pre>
+<h3>答案与讲解</h3>
+<ol>
+<li><strong>√，在没有其他冲突时</strong>。default 方法有方法体，普通实现类可以继承它；若从多个无关接口继承了冲突的默认方法，必须解决冲突。</li>
+</ol>
+<hr />
+<h2 id="q25">第 25 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">25. NullPointerException 属于受检异常，编译器强制要求程序对它进行捕获或声明。（　　）
+</code></pre>
+<h3>答案与讲解</h3>
+<ol>
+<li><strong>×</strong>。NullPointerException 是 RuntimeException 的子类，属于非受检异常；不强制捕获或在 throws 中声明，但仍应通过正确的空值处理避免错误。</li>
+</ol>
+<hr />
+<h2 id="q26">第 26 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">26. main 方法头声明了 throws Exception 后，在 main 中调用一个声明 throws IOException 的方法
+
+时，可以不写 try-catch。（　　）
+</code></pre>
+<h3>答案与讲解</h3>
+<ol>
+<li><strong>√</strong>。IOException 是 Exception 的子类，main 声明 <code>throws Exception</code> 可将该受检异常继续向调用方传播。声明不会消灭异常，运行时仍可能因未处理异常而终止。</li>
+</ol>
+<hr />
+<h2 id="q27">第 27 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">27. 多异常捕获 catch (FileNotFoundException | IOException e) 能够通过编译。（　　）
+</code></pre>
+<h3>答案与讲解</h3>
+<ol>
+<li><strong>×</strong>。多重捕获的备选异常类型不能有子类与父类关系；FileNotFoundException 继承 IOException，捕获 IOException 已覆盖前者。可只捕获 IOException，或分别 catch 且先写子类。</li>
+</ol>
+<hr />
+<h2 id="q28">第 28 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">28. 父类方法声明 throws FileNotFoundException，子类重写该方法时改为声明 throws IOException，能
+
+够通过编译。（　　）
+</code></pre>
+<h3>答案与讲解</h3>
+<ol>
+<li><strong>×</strong>。重写方法不能扩大受检异常范围；IOException 比 FileNotFoundException 更宽。可以不声明该异常、声明相同类型或其更窄子类型，也可抛出符合规则的非受检异常。</li>
+</ol>
+<hr />
+<h2 id="q29">第 29 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">29. String 对象创建后内容不可改变；执行 s.concat(&quot;x&quot;) 之后，s 所指向的原对象内容保持不变。（　　）
+</code></pre>
+<h3>答案与讲解</h3>
+<ol>
+<li><strong>√</strong>。String 不可变，concat 返回结果而不修改原对象；未接收返回值时，s 仍指向原字符串。与会修改自身的 StringBuilder.append 对照。</li>
+</ol>
+<hr />
+<h2 id="q30">第 30 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">30. 直接调用线程对象的 run() 方法，也会启动一个新的线程来执行 run() 中的代码。（　　）
+</code></pre>
+<h3>答案与讲解</h3>
+<ol>
+<li><strong>×</strong>。直接调用 run 是当前线程中的普通调用；调用 start 才会启动新线程并由其执行 run。线程结束后不能再次对同一 Thread 对象调用 start。</li>
+</ol>
+<hr /></main></body></html>

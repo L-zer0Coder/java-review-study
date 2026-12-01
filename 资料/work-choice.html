@@ -1,0 +1,746 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Java 原题与解析</title><style>body{margin:0;background:#f0f5f2;color:#172e39;font:16px/1.85 'Microsoft YaHei',system-ui,sans-serif}main{max-width:900px;margin:30px auto;background:#fff;padding:36px;border:1px solid #d7e3df;border-radius:14px}h1,h2,h3{line-height:1.4;color:#163b40}h2{padding-top:25px;border-top:1px solid #d7e3df}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f9f7;padding:18px;border-radius:8px}code{font-family:Consolas,monospace}a{color:#147e75}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{padding:7px;border:1px solid #d7e3df}@media(max-width:600px){main{margin:0;padding:20px;border:0}}</style></head><body><main><p><a href="../index.html">← 返回练习页</a></p><h1>综合作业：选择题原题与解析</h1>
+<p>来源：面向对象编程技术_综合作业.pdf。按 Java 21 解答。</p>
+<h2 id="q1">第 1 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">1. Java 能够做到“一次编译，到处运行”，其关键在于（ ）。
+
+   A. Java 源代码被直接编译成各个平台的机器码
+
+   B. JRE 中内置了所有操作系统的本地库，程序运行时自动选择
+
+   C. Java 源代码被编译成与平台无关的字节码，由各平台上的 JVM 负责执行
+
+   D. Java 程序只能运行在 Windows 平台上，因此不存在跨平台问题
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>1. 跨平台：C</h2>
+<p>先区分源程序、字节码和机器码：<code>Hello.java → javac → Hello.class → JVM → 当前平台执行</code>。C 正确：同一份符合目标 JVM 版本要求的字节码可交给不同平台各自的 JVM 执行。A 把一次编译的产物误认为针对各平台的机器码；B 把跨平台归结为 JRE 内置所有系统库，忽略 JVM 本身是按平台实现的；D 错在 Java 并非只能在 Windows 运行。注意 Java 代码若调用特定操作系统的本地库、依赖路径格式等，实际应用仍可能有平台限制。</p>
+<hr />
+<h2 id="q2">第 2 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">2. 源文件 Tool.java 以包声明 package cn.edu.njust.lab; 开头。按照包名与目录结构的对应关系，编
+
+译后的 Tool.class 应位于（ ）。
+
+   A. cn.edu.njust.lab/Tool.class（一个名字带点的目录）
+
+   B. 与源文件同一目录，与包名无关
+
+   C. lab/Tool.class
+
+   D. cn/edu/njust/lab/Tool.class
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>2. 包和目录：D（按题目约定）</h2>
+<p>包名中的点对应目录层级：<code>cn/edu/njust/lab/Tool.class</code>，D 符合常规类路径结构。A 把整个包名当作一个带点的目录；C 少了前两级；B 忽略包结构。深一层：<code>javac</code> 没有 <code>-d</code> 时，生成文件也可能放在源文件所在目录；题目问的是按包名组织、便于类加载的目录约定，不应理解成编译器在所有命令下都自动生成该目录。</p>
+<hr />
+<h2 id="q3">第 3 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">3. 下列标识符中，合法的是（ ）。
+
+   A. $total_count        B. my-score            C. 2ndPlace            D. static
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>3. 标识符：A</h2>
+<p><code>$total_count</code> 由允许的 <code>$</code>、字母和下划线组成；<code>my-score</code> 的 <code>-</code> 是减号；<code>2ndPlace</code> 不能以数字开头；<code>static</code> 是关键字。合法不等于推荐：实际代码通常用驼峰命名，少用 <code>$</code> 开头。</p>
+<hr />
+<h2 id="q4">第 4 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">4. 执行以下主类 Main，输出结果是（ ）。
+
+    public class Main {
+        public static void main(String[] args) {
+            int a = 17, b = 5;
+            System.out.println(a / b + a % b * 0.5);
+        }
+    }
+
+   A. 4                     B. 4.4                  C. 4.0                  D. 3.9
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>4. 整数除法：C</h2>
+<p><code>17 / 5</code> 的两个操作数都是 <code>int</code>，结果为整数 <code>3</code>；<code>17 % 5</code> 为 <code>2</code>；<code>2 * 0.5</code> 为 <code>1.0</code>；最终 <code>3 + 1.0</code> 为 <code>double</code> 值 <code>4.0</code>。A 的数值相等但输出格式不符；B、D 的运算结果不对。与 <code>17 / 5.0</code> 对比：只要除法发生前其中一个操作数是浮点型，结果才是 <code>3.4</code>。</p>
+<hr />
+<h2 id="q5">第 5 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">5. 执行以下主类 Main，输出结果是（ ）。
+
+    public class Main {
+        public static void main(String[] args) {
+            int x = 3, y = 3;
+            boolean r1 = (x &gt; 5) &amp;&amp; (++x &gt; 0);
+            boolean r2 = (y &gt; 5) &amp; (++y &gt; 0);
+            System.out.println(x + &quot; &quot; + y + &quot; &quot; + r1 + &quot; &quot; + r2);
+        }
+    }
+
+   A. 3 3 false false                                 B. 4 4 true false
+
+   C. 4 4 false false                                D. 3 4 false false
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>5. 短路与非短路：D</h2>
+<p><code>x &gt; 5</code> 为假，<code>&amp;&amp;</code> 不再求右边，因此 <code>x</code> 保持 3；<code>y &gt; 5</code> 也是假，但布尔运算符 <code>&amp;</code> 仍计算右边，<code>++y</code> 使 <code>y</code> 变为 4。两次结果都为 false，所以是 <code>3 4 false false</code>。A 漏掉 <code>&amp;</code> 的右侧求值；B、C 错误地执行了 <code>&amp;&amp;</code> 的右侧，B 的 true 也不对。对比：<code>||</code> 左边为真时跳过右边，而布尔 <code>|</code> 两边都算。</p>
+<hr />
+<h2 id="q6">第 6 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">6. 执行以下主类 Main，输出结果是（ ）。
+
+    public class Main {
+        public static void main(String[] args) {
+            int i = -16;
+            System.out.println((i &gt;&gt; 2) + &quot; &quot; + (i &gt;&gt;&gt; 28));
+        }
+    }
+
+   A. -4 -1                 B. -4 15                C. 4 15                 D. -4 268435455
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>6. 有符号和无符号右移：B</h2>
+<p><code>-16 &gt;&gt; 2</code> 做算术右移，高位补符号位 1，得到 -4；<code>-16 &gt;&gt;&gt; 28</code> 逻辑右移，高位补 0，只留下原 32 位补码最高的 4 位 <code>1111</code>，即 15。A 把逻辑右移当作符号扩展；C 把算术右移的符号处理错了；D 的 <code>268435455</code> 是 <code>-16 &gt;&gt;&gt; 4</code> 的结果，而非右移 28 位。<code>int</code> 右移位数实际只取低 5 位。</p>
+<hr />
+<h2 id="q7">第 7 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">7. 执行以下主类 Main，输出结果是（ ）。
+
+    public class Main {
+        public static void main(String[] args) {
+            int[] a = {1, 2, 3};
+            int[] b = a;
+            b[0] = 10;
+            b = new int[]{7, 8};
+            System.out.println(a[0] + &quot; &quot; + a.length + &quot; &quot; + b.length);
+        }
+    }
+
+   A. 10 3 2                B. 1 3 2                 C. 7 2 2                 D. 10 2 2
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>7. 引用与数组：A</h2>
+<p>开始时 <code>a</code>、<code>b</code> 指向同一长度为 3 的数组，<code>b[0]=10</code> 同时改变 <code>a</code> 能看到的那个数组；随后 <code>b = new int[]{7,8}</code> 只让 b 改指新数组，不会改变 a。故 <code>10 3 2</code>。B 忘记第一次共享修改；C 混淆了重新赋值与修改原数组；D 误以为新数组改变了 a 的长度。数组长度创建后固定。</p>
+<hr />
+<h2 id="q8">第 8 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">8. 执行以下主类 Main，输出结果是（ ）。
+
+    public class Main {
+        public static void main(String[] args) {
+            int count = 0;
+            outer:
+            for (int i = 1; i &lt;= 4; i++) {
+                for (int j = 1; j &lt;= 4; j++) {
+                    if (j == i) continue outer;
+                    count++;
+                }
+            }
+            System.out.println(&quot;count=&quot; + count);
+        }
+    }
+
+   A. count=16             B. count=10             C. count=12             D. count=6
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>8. 带标签的 continue：D</h2>
+<p><code>continue outer</code> 结束当前外层循环的一次迭代，直接进行外层更新。<code>i=1,2,3,4</code> 时，内层在遇到 <code>j==i</code> 前分别累加 <code>0,1,2,3</code> 次，共 6。A 没有排除跳过的部分；B 的 10、C 的 12 都不是实际累计。与无标签 <code>continue</code> 对比：无标签只跳过内层当前一次迭代。</p>
+<hr />
+<h2 id="q9">第 9 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">9. 执行以下主类 Main，输出结果是（ ）。
+
+    public class Main {
+        public static void main(String[] args) {
+            int s = 0;
+            for (int k = 1; k &lt;= 3; k++) {
+                switch (k) {
+                    case 1:
+                        s += 1;
+                    case 2:
+                        s += 10;
+                        break;
+                    default:
+                        s += 100;
+                }
+            }
+            System.out.println(s);
+        }
+    }
+
+   A. 111                    B. 21                   C. 121                   D. 1111
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>9. switch 穿透：C</h2>
+<p><code>k=1</code> 从 case 1 进入，先加 1，再因缺少 break 穿透 case 2 加 10，共 11；<code>k=2</code> 加 10；<code>k=3</code> 走 default 加 100。合计 121。A 漏掉一次 case 2 的 10；B 漏掉 default；D 数值不符。观察 break 的位置，而不是只看 case 标签。</p>
+<hr />
+<h2 id="q10">第 10 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">10. 执行以下主类 Main，输出结果是（ ）。
+
+    class Ticket {
+        static int sold = 0;
+        int id;
+
+        Ticket() {
+            sold++;
+            id = sold;
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Ticket t1 = new Ticket();
+            Ticket t2 = new Ticket();
+            t1.sold = 10;
+            Ticket t3 = new Ticket();
+            System.out.println(t1.id + &quot; &quot; + t3.id + &quot; &quot; + t2.sold);
+        }
+    }
+
+   A. 1 11 11                 B. 1 3 3                 C. 1 3 10                D. 1 11 2
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>10. 静态字段共享：A</h2>
+<p>依次创建后 <code>t1.id=1</code>、<code>t2.id=2</code>。<code>t1.sold=10</code> 改的是 <code>Ticket</code> 类共享字段；创建 t3 后 sold 和 t3.id 为 11，因此 <code>1 11 11</code>。B 忽略了对共享字段的修改；C 没有正确执行第三次构造；D 把通过 t2 访问的静态字段误当作 t2 独有值。实际代码建议写 <code>Ticket.sold</code>，避免误导。</p>
+<hr />
+<h2 id="q11">第 11 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">11. 执行以下主类 Main，输出结果是（ ）。
+
+    class Box {
+        int w, h;
+
+        Box() {
+            this(5);
+            System.out.print(&quot;A&quot;);
+        }
+
+        Box(int side) {
+            this(side, side);
+            System.out.print(&quot;B&quot;);
+        }
+
+        Box(int w, int h) {
+            this.w = w;
+            this.h = h;
+            System.out.print(&quot;C&quot;);
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Box b = new Box();
+            System.out.println(b.w * b.h);
+        }
+    }
+
+   A. ABC25               B. CBA25               C. C25                  D. 编译错误
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>11. 构造器链：B</h2>
+<p>无参构造器调用单参，单参再调用双参；双参先打印 C，返回后打印 B，再返回打印 A；边长为 5，面积输出 25，所以 <code>CBA25</code>。A 将进入顺序误当作返回后执行顺序；C 漏掉后续输出；D 不成立：每个 <code>this(...)</code> 都在各自构造器第一条语句。可以把它想成压栈、逐层返回。</p>
+<hr />
+<h2 id="q12">第 12 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">12. 执行以下主类 Main，输出结果是（ ）。
+
+    public class Main {
+        static void change(int x, int[] arr, StringBuilder sb) {
+            x = 100;
+            arr[0] = 100;
+            sb.append(&quot;!&quot;);
+            sb = new StringBuilder(&quot;new&quot;);
+        }
+
+        public static void main(String[] args) {
+            int x = 1;
+            int[] arr = {1};
+            StringBuilder sb = new StringBuilder(&quot;hi&quot;);
+            change(x, arr, sb);
+            System.out.println(x + &quot; &quot; + arr[0] + &quot; &quot; + sb);
+        }
+    }
+
+   A. 100 100 new          B. 1 100 new            C. 1 1 hi                 D. 1 100 hi!
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>12. 参数传递：D</h2>
+<p>Java 始终按值传参。<code>x</code> 的副本被改为 100，不影响外面的 x；数组引用副本仍指向同一数组，<code>arr[0]</code> 改成 100；<code>sb.append</code> 修改共享对象，随后形参 <code>sb</code> 改指新对象不影响外面的引用。结果 <code>1 100 hi!</code>。A 错把形参重新赋值传回；B 对 <code>sb</code> 犯同样的错误；C 忽略共享对象内部状态的修改。</p>
+<hr />
+<h2 id="q13">第 13 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">13. 关于下面的代码，说法正确的是（ ）。
+
+    public class Main {
+        public static void main(String[] args) {
+            final int[] arr = {1, 2, 3};
+            final int n = 5;
+            arr[0] = 10;          // 语句 1
+            arr = new int[3];     // 语句 2
+            int m = n + arr[0];   // 语句 3
+        }
+    }
+
+   A. 语句 1 和语句 2 都无法通过编译                 B. 只有语句 1 无法通过编译
+
+   C. 只有语句 2 无法通过编译                      D. 三条语句都能通过编译
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>13. final 引用：C</h2>
+<p><code>final int[] arr</code> 限制的是变量 arr 不能再次指向另一个数组，不是让数组元素不可变。因此语句 1 合法，语句 2 非法；语句 3 本身也合法。A、B 错把 final 引用当成深度不可变；D 漏掉重新赋值错误。整段原程序因为语句 2 不能编译；题目是分别判断哪些语句违规。</p>
+<hr />
+<h2 id="q14">第 14 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">14. 类 Account 和 Client 位于不同的包中，Client 不是 Account 的子类。下面四条语句中，能够通过编译
+
+的是（ ）。
+
+    // 文件 bank/Account.java
+    package bank;
+
+    public class Account {
+        private double balance;
+        protected String owner;
+        int level;
+
+        public void show() { }
+    }
+
+    // 文件 app/Client.java
+    package app;
+
+    import bank.Account;
+
+    public class Client {
+        void test() {
+            Account a = new Account();
+            a.balance = 100;   // 语句 1
+            a.owner = &quot;Tom&quot;;   // 语句 2
+            a.level = 1;       // 语句 3
+            a.show();          // 语句 4
+        }
+    }
+
+   A. 只有语句 4            B. 语句 2 和语句 4       C. 语句 2、3、4         D. 四条语句都可以
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>14. 访问权限：A（逐条分析）</h2>
+<p>非同包、非子类的 Client：不能访问 <code>private balance</code>，不能访问 <code>protected owner</code>，也不能访问包访问权限的 <code>level</code>；<code>public show()</code> 可以访问。B、C、D 都包含无权访问的成员。注意原片段同时写入前三条非法访问，因此完整代码实际上不能编译；这里的 A 是把四条语句分别考察的出题意图。跨包子类访问 protected 还有引用类型限制。</p>
+<hr />
+<h2 id="q15">第 15 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">15. 执行以下主类 Main，输出结果是（ ）。
+
+    class Base {
+        static { System.out.print(&quot;A&quot;); }
+        { System.out.print(&quot;B&quot;); }
+        Base() { System.out.print(&quot;C&quot;); }
+    }
+
+    class Sub extends Base {
+        static { System.out.print(&quot;D&quot;); }
+        { System.out.print(&quot;E&quot;); }
+        Sub() { System.out.print(&quot;F&quot;); }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            new Sub();
+            new Sub();
+        }
+    }
+
+   A. DABCEFBCEF        B. ABCDEFABCDEF     C. ADBCEFADBCEF     D. ADBCEFBCEF
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>15. 初始化顺序：D</h2>
+<p>首次使用 Sub 时先初始化父类静态块 A，再初始化子类静态块 D；每次创建对象依次执行父类实例块 B、父类构造器 C、子类实例块 E、子类构造器 F。两次创建得到 <code>AD</code> + <code>BCEF</code> + <code>BCEF</code>。A 把子类静态初始化排到父类前；B、C 把静态初始化错误地重复执行。类初始化针对同一类加载器通常只执行一次。</p>
+<hr />
+<h2 id="q16">第 16 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">16. 执行以下主类 Main，输出结果是（ ）。
+
+    class Father {
+        String name = &quot;F&quot;;
+        String getName() { return name; }
+        static String kind() { return &quot;SF&quot;; }
+    }
+
+    class Son extends Father {
+        String name = &quot;S&quot;;
+        @Override
+        String getName() { return name; }
+        static String kind() { return &quot;SS&quot;; }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Father f = new Son();
+            System.out.println(f.name + f.getName() + f.kind());
+        }
+    }
+
+   A. SSSS                 B. FSSF                C. FSSS                D. SSSF
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>16. 字段、静态方法与实例方法：B</h2>
+<p>引用声明类型为 Father，实际对象为 Son。字段 <code>f.name</code> 按声明类型得到 F；被重写的实例方法 <code>f.getName()</code> 动态分派到 Son，得到 S；静态方法 <code>f.kind()</code> 按声明类型选择 Father，得到 SF。合并是 <code>FSSF</code>。A、C、D 混淆了字段隐藏、静态方法隐藏和实例方法重写。</p>
+<hr />
+<h2 id="q17">第 17 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">17. 执行以下主类 Main，输出结果是（ ）。
+
+    class A {
+        A() { show(); }
+        void show() { System.out.print(&quot;A&quot;); }
+    }
+
+    class B extends A {
+        int v = 5;
+
+        B() {
+            super();
+            show();
+        }
+
+        @Override
+        void show() { System.out.print(v); }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            new B();
+        }
+    }
+
+   A. A5                    B. 55                   C. 05                   D. AA
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>17. 父构造器调用可重写方法：C</h2>
+<p>父构造器执行时，子对象的 <code>v</code> 已有默认值 0，但子类字段初始化 <code>v=5</code> 还未执行。动态分派调用 B.show，先打印 0；之后完成子类字段初始化，再调用 show 打印 5。A、D 错把调用视为静态绑定；B 错以为首次调用时 v 已初始化为 5。实际设计中应尽量避免在构造器内调用可重写方法。</p>
+<hr />
+<h2 id="q18">第 18 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">18. 执行以下主类 Main，结果是（ ）。
+
+    class Animal { }
+    class Cat extends Animal { }
+    class Dog extends Animal { }
+
+    public class Main {
+        public static void main(String[] args) {
+            Animal a = new Cat();
+            Dog d = (Dog) a;
+            System.out.println(&quot;done&quot;);
+        }
+    }
+
+   A. 输出 done
+
+   B. 编译错误：Animal 类型不能强制转换为 Dog
+
+   C. 编译通过，转换失败后 d 的值为 null，输出 done
+
+   D. 编译通过，运行时抛出 ClassCastException
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>18. 向下转型：D</h2>
+<p>静态上 Animal 与 Dog 有继承关系，显式转换可以通过编译；运行时 a 指向 Cat，不是 Dog，转换抛出 <code>ClassCastException</code>，不会执行输出。A、C 把失败转换当作正常完成；B 忽视允许的向下强制转换。类型检查可以先用 <code>instanceof</code>，但并不能改变对象的真实类型。</p>
+<hr />
+<h2 id="q19">第 19 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">19. 执行以下主类 Main，输出结果是（ ）。
+
+    interface Swimmer { }
+    class Bird { }
+    class Duck extends Bird implements Swimmer { }
+
+    public class Main {
+        public static void main(String[] args) {
+            Bird b = new Duck();
+            System.out.println((b instanceof Swimmer) + &quot; &quot;
+                    + (b instanceof Duck) + &quot; &quot;
+                    + (new Bird() instanceof Swimmer));
+        }
+    }
+
+   A. true true false                                 B. false true false
+
+   C. true true true                                 D. 编译错误
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>19. instanceof：A</h2>
+<p>变量 b 实际指向 Duck，Duck 既是 Swimmer 也是 Duck，前两项 true；<code>new Bird()</code> 本身未实现 Swimmer，第三项 false。B 只看声明类型，忽略实际对象；C 错认为普通 Bird 对象自动实现接口；D 不对：Bird 不是 final，其子类可能实现 Swimmer，因此这种测试在编译期允许。</p>
+<hr />
+<h2 id="q20">第 20 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">20. 执行以下主类 Main，输出结果是（ ）。
+
+    class Printer {
+        void print(Object o) { System.out.print(&quot;PO &quot;); }
+        void print(String s) { System.out.print(&quot;PS &quot;); }
+    }
+
+    class ColorPrinter extends Printer {
+        @Override
+        void print(Object o) { System.out.print(&quot;CO &quot;); }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            Printer p = new ColorPrinter();
+            Object o = &quot;hi&quot;;
+            p.print(o);
+            p.print(&quot;hi&quot;);
+        }
+    }
+
+   A. PS PS                B. CO CO              C. CO PS               D. PO PS
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>20. 先重载、后重写：C</h2>
+<p>第一句参数变量的声明类型是 Object，编译期选 <code>print(Object)</code>，运行时分派到 ColorPrinter，输出 CO；第二句字面量是 String，编译期选更具体的 <code>print(String)</code>，子类没有重写它，输出 PS。A、B、D 混淆了编译期重载选择和运行期实例方法分派。运行时不会因为 o 实际装着 String 而重新选择重载。</p>
+<hr />
+<h2 id="q21">第 21 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">21. 已知父类 Parent 的定义如下，在子类 Child 中添加下列哪个方法能通过编译（ ）。
+
+    import java.io.*;
+
+    class Parent {
+        protected Number calc(int x) throws IOException {
+            return x;
+        }
+    }
+
+    class Child extends Parent {
+        // 在此处添加一个方法
+    }
+
+   A. private Number calc(int x) { return x; }
+
+   B. public Integer calc(int x) throws FileNotFoundException { return x; }
+
+   C. protected Number calc(int x) throws Exception { return x; }
+
+   D. protected Object calc(int x) { return x; }
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>21. 重写约束：B</h2>
+<p>B 将访问权限 protected 扩大为 public，返回类型 Integer 是 Number 的子类型，受检异常 FileNotFoundException 是 IOException 的子类型。A 将权限收窄；C 扩大了受检异常范围；D 将返回值从 Number 扩大到 Object，不能协变。可用 <code>@Override</code> 帮编译器检查。</p>
+<hr />
+<h2 id="q22">第 22 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">22. 下列关于 abstract 与 final 的说法，正确的是（ ）。
+
+   A. 抽象类不能创建对象，所以不能定义构造器
+
+   B. 抽象类中至少要包含一个抽象方法
+
+   C. 抽象方法可以有方法体，只是子类必须重写它
+
+   D. 一个类不能同时被 abstract 和 final 修饰
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>22. abstract 与 final：D</h2>
+<p>抽象类要允许子类补充实现，final 类禁止继承，所以同一类不能同时具有这两个修饰符。A 错：抽象类可以有构造器供子类构造时调用；B 错：抽象类可以没有抽象方法；C 错：抽象方法没有方法体。注意“抽象类不能直接实例化”不等于“不能有构造器”。</p>
+<hr />
+<h2 id="q23">第 23 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">23. 给定以下定义，下列语句中既能通过编译、运行时也不抛出异常的是（ ）。
+
+    interface Chargeable { }
+    class Device { }
+    class Phone extends Device implements Chargeable { }
+    class Lamp extends Device { }
+
+   A. Device d = new Lamp(); Chargeable c = d;
+
+   B. Chargeable c = (Chargeable) new Lamp();
+
+   C. Device d = new Phone(); Chargeable c = (Chargeable) d;
+
+   D. Phone p = (Phone) new Lamp();
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>23. 接口与强制转换：C</h2>
+<p>C 中 d 实际指向 Phone，该对象实现 Chargeable，显式强制转换成功。A 从 Device 到接口不能不经转换直接赋值；B 可以通过编译，但实际 Lamp 未实现接口，运行时抛异常；D 中 Lamp 和 Phone 是互不继承的两个类，编译期就不能进行这种转换。区分“能否编译”和“实际对象是否兼容”。</p>
+<hr />
+<h2 id="q24">第 24 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">24. 执行以下主类 Main，输出结果是（ ）。
+
+    interface Left {
+        default String hi() { return &quot;L&quot;; }
+    }
+
+    interface Right {
+        default String hi() { return &quot;R&quot;; }
+    }
+
+    class Both implements Left, Right {
+        @Override
+        public String hi() {
+            return Left.super.hi() + Right.super.hi();
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) {
+            System.out.println(new Both().hi());
+        }
+    }
+
+   A. L
+
+   B. LR
+
+   C. R
+
+   D. 编译错误，一个类不能实现两个有同名默认方法的接口
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>24. 默认方法冲突：B</h2>
+<p>Both 显式重写 hi，并通过 <code>Left.super.hi()</code>、<code>Right.super.hi()</code> 分别取得 L 和 R，拼接 LR。A、C 都漏掉另一部分；D 错在把“冲突必须解决”理解成“不能实现两个接口”。若省略重写，两个无关接口的同签名默认方法会冲突。</p>
+<hr />
+<h2 id="q25">第 25 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">25. 执行以下主类 Main，输出结果是（ ）。
+
+    public class Main {
+        static int f() {
+            int x = 1;
+            try {
+                x = 2;
+                return x;
+            } finally {
+                x = 3;
+                System.out.print(&quot;F&quot;);
+            }
+        }
+
+        public static void main(String[] args) {
+            System.out.println(f());
+        }
+    }
+
+   A. F3                    B. F2                   C. 2F                   D. 3F
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>25. finally 与返回值：B</h2>
+<p><code>return x</code> 先计算返回值 2 并暂存，然后执行 finally：把局部 x 改成 3 并打印 F；finally 正常结束后返回先前保存的 2，因此输出 <code>F2</code>。A 误以为之后修改局部变量会修改暂存的基本类型返回值；C、D 的输出顺序不对。若 finally 自己执行 return，会覆盖原先的返回，这是另一题型，也通常应避免。</p>
+<hr />
+<h2 id="q26">第 26 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">26. 执行以下主类 Main，输出结果是（ ）。
+
+    public class Main {
+        public static void main(String[] args) {
+            try {
+                System.out.print(&quot;1&quot;);
+                int[] a = new int[2];
+                a[2] = 5;
+                System.out.print(&quot;2&quot;);
+            } catch (ArithmeticException e) {
+                System.out.print(&quot;3&quot;);
+            } catch (RuntimeException e) {
+                System.out.print(&quot;4&quot;);
+            } finally {
+                System.out.print(&quot;5&quot;);
+            }
+            System.out.print(&quot;6&quot;);
+        }
+    }
+
+   A. 1356                  B. 12456               C. 1456                 D. 145
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>26. 异常匹配和 finally：C</h2>
+<p>先打印 1；长度为 2 的数组合法下标只有 0、1，访问 a[2] 抛 <code>ArrayIndexOutOfBoundsException</code>。它不是 ArithmeticException，但属于 RuntimeException，因此打印 4；finally 打印 5，异常已捕获，继续打印 6。结果 1456。A 误匹配异常类型；B 在抛异常后仍执行了 2；D 漏掉 catch 完成后的 6。</p>
+<hr />
+<h2 id="q27">第 27 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">27. 执行以下主类 Main，输出结果是（ ）。
+
+    public class Main {
+        public static void main(String[] args) {
+            String a = &quot;Java&quot;;
+            String b = &quot;Ja&quot; + &quot;va&quot;;
+            String c = &quot;Ja&quot;;
+            String d = c + &quot;va&quot;;
+            System.out.println((a == b) + &quot; &quot; + (a == d) + &quot; &quot; + (a == d.intern()));
+        }
+    }
+
+   A. true false true                                 B. true true true
+
+   C. false false true                               D. true false false
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>27. 字符串常量池：A</h2>
+<p><code>"Ja" + "va"</code> 是编译期常量表达式，与 <code>"Java"</code> 使用同一驻留字符串，所以 a==b 为 true；c 不是 final 常量变量，<code>c + "va"</code> 在运行期形成新字符串，a==d 为 false；<code>d.intern()</code> 返回相应驻留字符串，a 与其引用相同。B 忽略运行期拼接；C 错误处理常量折叠；D 对 intern 的结果判断错误。比较内容优先用 <code>equals</code>。</p>
+<hr />
+<h2 id="q28">第 28 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">28. 执行以下主类 Main，输出结果是（ ）。
+
+    public class Main {
+        public static void main(String[] args) {
+            String s = &quot;abc&quot;;
+            s.toUpperCase();
+            s.concat(&quot;d&quot;);
+            StringBuilder sb = new StringBuilder(&quot;abc&quot;);
+            sb.append(&quot;d&quot;).reverse();
+            System.out.println(s + &quot; &quot; + sb);
+        }
+    }
+
+   A. ABCD dcba           B. ABCd dcba           C. abc abcd             D. abc dcba
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>28. 不可变 String 和可变 StringBuilder：D</h2>
+<p><code>s.toUpperCase()</code> 和 <code>s.concat("d")</code> 返回新字符串，结果未赋回，因此 s 仍为 abc；builder 的 append 和 reverse 原地修改同一个对象，结果 dcba。A、B 把 String 当成可变对象；C 漏掉 reverse。需要改变变量所引用的字符串时写 <code>s = s.toUpperCase()</code>。</p>
+<hr />
+<h2 id="q29">第 29 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">29. 执行以下主类 Main，输出结果是（ ）。
+
+    class Worker extends Thread {
+        @Override
+        public void run() {
+            System.out.print(Thread.currentThread().getName() + &quot; &quot;);
+        }
+    }
+
+    public class Main {
+        public static void main(String[] args) throws InterruptedException {
+            Worker w = new Worker();
+            w.setName(&quot;worker&quot;);
+            w.run();
+            w.start();
+            w.join();
+        }
+    }
+
+   A. worker worker        B. main worker          C. main main            D. worker main
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>29. run、start 与 join：B</h2>
+<p>直接调用 <code>w.run()</code> 是普通方法调用，仍在 main 线程中，输出 main；<code>w.start()</code> 才启动 worker 线程执行 run，输出 worker；join 等待 worker 结束。A 以为直接调用也切换线程；C 以为 start 仍在 main 中执行；D 把两次顺序或线程搞反。join 在第二次输出之后等待，因此这里顺序确定。</p>
+<hr />
+<h2 id="q30">第 30 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">30. 关于 synchronized 与线程间通信，下列说法正确的是（ ）。
+
+   A. 一个线程正在执行某对象的 synchronized 实例方法时，其他线程不能同时执行该对象的另一个
+
+   synchronized 实例方法
+
+   B. notify() 执行后，被唤醒的线程立即获得对象锁并继续运行
+
+   C. wait() 可以在程序的任何位置调用，不需要先获得对象锁
+
+   D. synchronized 修饰静态方法时，锁住的是当前对象 this
+</code></pre>
+<h3>答案与讲解</h3>
+<h2>30. 同步与等待：A</h2>
+<p>同一个对象的 synchronized 实例方法使用该对象的同一把监视器锁，<strong>一个线程持有锁期间</strong>，其他线程不能进入同一对象需要这把锁的 synchronized 实例方法，这是 A 的通常出题意图。但 A 如果严格理解为“只要方法尚未返回就始终不能进入”，就不严谨：方法执行期间调用该对象的 wait() 会暂时释放监视器，其他线程可以进入。因此这里不将 A 当成无条件正确的唯一结论。B 错：notify 只是使等待线程有机会重新竞争锁，不会立即把锁交给它；C 错：调用 wait 必须持有该对象监视器；D 错：静态 synchronized 方法使用类对应的 Class 对象的锁。不同实例的实例锁通常不同。</p>
+<hr /></main></body></html>

@@ -1,0 +1,591 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Java 原题与解析</title><style>body{margin:0;background:#f0f5f2;color:#172e39;font:16px/1.85 'Microsoft YaHei',system-ui,sans-serif}main{max-width:900px;margin:30px auto;background:#fff;padding:36px;border:1px solid #d7e3df;border-radius:14px}h1,h2,h3{line-height:1.4;color:#163b40}h2{padding-top:25px;border-top:1px solid #d7e3df}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f9f7;padding:18px;border-radius:8px}code{font-family:Consolas,monospace}a{color:#147e75}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{padding:7px;border:1px solid #d7e3df}@media(max-width:600px){main{margin:0;padding:20px;border:0}}</style></head><body><main><p><a href="../index.html">← 返回练习页</a></p><h1>Java 100 道复习题详解：第 51—100 题</h1>
+<p>来源：原文件《Java复习题100道_双栏版_含答案简析(by lxb).pdf》。每题保留原题与文件答案；基于 Java 21 解释，指出题意或原答案需限定的地方。原 PDF 版式导致的单词断行已尽量修复。</p>
+<h2 id="q51">第 51 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">51. [单选] 关于方法重写，下列说法错误的是（ ）。
+ A. 方法签名必须相同
+ B. 访问权限不能变得更严格
+ C. 返回类型必须完全相同，不能是子类型
+ D. 抛出的受检异常不能更宽
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：C。<strong>审题：“错误的是”</strong>，不是找正确规则。重写要先有父类可重写的实例方法和子类匹配的声明。A：在题目普通非泛型方法语境中，方法签名需符合重写规则，不能随意更换参数；精确规则还包括泛型中的子签名。B：正确，public 不能改为 protected/private。C：错误，引用类型返回值可协变，例如父方法返回 Animal，子方法返回 Dog；基本类型返回值不能随意改变。D：正确，子方法声明的受检异常不得超出父方法允许范围；非受检异常另论。对比重载：同名而参数列表不同，不要求继承关系。</p>
+<h2 id="q52">第 52 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">52. [填空] Java 语言中，用于判断某个对象是否是某个类
+的实例的运算符是 ______。
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：<code>instanceof</code>。它检查引用所指对象是否为指定类型或其子类型的实例，如 <code>new Dog() instanceof Animal</code> 为 true。<code>null instanceof Animal</code> 为 false，而不是抛空指针；变量的静态类型与目标类型完全不可能兼容时，表达式可能在编译期被拒绝。Java 21 还可写 <code>if (a instanceof Dog d) { d.bark(); }</code>，在满足作用域规则时同时完成类型检查和模式变量绑定。对比强制转型：<code>(Dog)a</code> 在实际对象不兼容时可能抛 ClassCastException。</p>
+<h2 id="q53">第 53 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">53. [单选] 执行向下转型时若类型不匹配，运行时会抛
+出（）异常。
+ A. NullPointerException
+ B. ClassCastException
+ C. ClassNotFoundException
+ D. IllegalArgumentException
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：B。向下转型的两个关口：先看声明类型之间是否允许显式转换，再看运行时实际对象是否属于目标类型。A 错：空引用拆箱或解引用等可能抛 NullPointerException；<code>(Dog)null</code> 本身合法，结果仍为 null。B 对：将实际 Cat 对象转换为 Dog，若静态转换允许而运行时不匹配，抛 ClassCastException。C 错：ClassNotFoundException 与按名称加载类失败有关。D 错：IllegalArgumentException 用于方法接收了不合适参数，并非此处规定的类型转换异常。</p>
+<h2 id="q54">第 54 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">54. [单选] 关于向上转型，下列说法正确的是（ ）。
+ A. 必须使用强制类型转换
+ B. 是自动、安全的类型转换
+ C. 运行时一定抛出异常
+ D. 只能发生在接口之间
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：B。向上转型是将子类型引用赋给父类型或已实现的接口，例如 <code>Animal a = new Dog();</code>。A 错：通常是隐式转换，无须强制转换。B 对：对象本身未改变，所以转换本身不会因实际类型不兼容而失败。C 错：不能把向下转型失败误套在向上转型。D 错：类到父类、实现类到接口等也可发生。注意调用方通过 a 不能直接调用 Dog 独有方法；要先验证实际对象并转换。</p>
+<h2 id="q55">第 55 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">55. [单选] Animal a = new Dog(); a.eat(); 中，实际执
+行哪个 eat 方法取决于（ ）。
+ A. 变量 a 的静态类型
+ B. 变量 a 的动态类型
+ C. 编译器的随机选择
+ D. Dog 类是否 final
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：B，前提是 <code>eat()</code> 为可重写的实例方法。A 错：a 的静态类型决定编译期可访问哪些成员与重载选择，不单独决定重写方法最终实现。B 对：真正接收调用的是 Dog 对象，动态分派选择 Dog 重写版本；若 Dog 没有重写，则可能继承父类版本。C 错：分派遵循规则而非随机。D 错：类是否 final 与此调用的版本选择无直接决定关系。对比字段和静态方法：它们不是这种实例方法动态分派。</p>
+<h2 id="q56">第 56 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">56. [单选] 关于 final 修饰符，以下说法正确的是（ ）。
+ A. final 类不能有子类，但其方法可以被重写
+ B. final 方法不能被重写，也不能被重载
+ C. final 引用变量指向的对象状态不能改变
+ D. final 方法不能被子类重写，但可以被重载
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：D。A 错：final 类不能有子类，因此它自身声明的方法不能被子类重写；它在成为 final 类之前仍可能已经重写父类方法，这是不同关系。B 错：final 禁止重写，不禁止同名不同参数的重载。C 错：final 引用不能重新赋值，但所指可变对象可能修改内容。D 对：如父类 final <code>f(int)</code> 不可重写，仍可另写 <code>f(String)</code>。易错点：判断 final 修饰的是类、方法还是变量。</p>
+<h2 id="q57">第 57 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">57. [单选] final 修饰的引用变量（ ）。
+ A. 不能再指向其他对象
+ B. 指向的对象内容也不能修改
+ C. 只能修饰基本类型
+ D. 等价于 static
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：A。A 对：引用变量完成赋值后不能再次赋值，包括改为 null、另一对象或同一引用值。B 错：<code>final int[] a={1,2}; a[0]=9;</code> 合法；<code>a=new int[]{3};</code> 非法。C 错：final 既能修饰基本类型变量，也能修饰引用变量。D 错：static 管理成员归属与共享，final 管理赋值限制，两者可以同时使用，但不等价。对比 String：它不可变源于 String 自身设计，并非引用加 final。</p>
+<h2 id="q58">第 58 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">58. [多选] 下面描述正确的有（ ）。
+ A. 包含一个抽象方法的类是 abstract 类
+ B. 一个 abstract 类中可以有 final 方法
+ C. 一个 static 方法可以是抽象的
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：A、B。A 对：类若声明抽象方法，必须是抽象类；还要注意一个类可能由于继承未实现方法而必须声明 abstract。B 对：抽象类可以混有具体方法，具体方法可以是 final，从而禁止子类重写。C 错：abstract 要求通过子类实例方法实现，static 方法不参与实例方法重写，同一方法不能同时为 static 和 abstract。示例：<code>abstract class A { abstract void f(); final void g() {} }</code> 合法。抽象类本身不必一定包含抽象方法。</p>
+<h2 id="q59">第 59 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">59. [单选] 下列关于抽象类的说法，错误的是（ ）。
+ A. 抽象类可以包含非抽象方法
+ B. 抽象类可以包含构造器（供子类通过 super 调用）
+ C. 抽象类不能用 new 直接实例化
+ D. 只要含有任何方法的类都必须声明为 abstract
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：D，本题找错误项。A 对：抽象类可把已知共同行为写成普通方法。B 对：抽象类可定义构造器，由子类构造过程调用以初始化父类状态。C 对：不能直接 <code>new AbstractClass()</code>；<code>new AbstractClass(){...}</code> 是创建匿名子类实例，概念不同。D 错：普通具体类当然可以有普通方法；是否必须 abstract 取决于声明及是否仍有未实现的抽象方法。</p>
+<h2 id="q60">第 60 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">60. [单选] 抽象类中的抽象方法（ ）。
+ A. 必须写方法体
+ B. 只能被 static 修饰
+ C. 没有方法体，由非抽象子类实现
+ D. 不能被重写
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：C。A 错：抽象方法声明以分号结束，没有方法体。B 错：abstract 与 static 不能组合。C 对但要读准确：抽象方法必须最终有实现，具体子类可以自行实现，也可以继承已有的满足条件的实现；仍为抽象类的子类可以暂不实现。D 错：普通可继承抽象方法正是由具体实现来满足的；private、final 与 abstract 不可如此组合。对比接口 default 方法：它有方法体，不是抽象方法。</p>
+<h2 id="q61">第 61 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">61. [单选] 关于 Object 类，下列说法正确的是（ ）。
+ A. 只有显式写 extends Object 的类才继承 Object
+ B. Object 是 Java 中所有类的直接或间接父类
+ C. Object 类中的 equals 默认比较对象内容
+ D. Object 类中的 toString 默认返回对象内容
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：B。A 错：普通类不显式写 extends 时通常隐式继承 Object。B 对，按题目“类层次根”的通常语境，除 Object 自身外，各类直接或间接以 Object 为父类；Object 自身没有父类，因此若逐字把“所有类”含 Object 自己，措辞不严谨。C 错：Object 默认 equals 采用对象身份比较，String 等类可重写成内容比较。D 错：默认 toString 是类名、@ 和散列码十六进制等形式，并非自动打印全部字段。</p>
+<h2 id="q62">第 62 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">62. [单选] 只重写 equals 而不重写 hashCode，可能导致
+（ ）。
+ A. 编译错误
+ B. 对象无法放入 HashSet 或 HashMap 并正确查找
+ C. 对象不能调用 toString
+ D. 对象不能向上转型
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：B，B 的文字需限定。A 错：不重写 hashCode 不一定编译失败。B 的出题意图正确：equals 判断相等的两个对象必须有相同 hashCode；违约可能导致 HashSet 去重、contains 或 HashMap 键查找不符合预期，但对象通常仍能放入，不能说必然放不进去。C 错：toString 仍可调用。D 错：继承关系与这两个方法是否配套无关。反过来散列相同不保证 equals 相等，因为可能发生哈希碰撞。</p>
+<h2 id="q63">第 63 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">63. [单选] 下列关于方法重写的说法，正确的是（ ）。
+ A. 重写方法的参数列表可以与被重写方法不同
+ B. 重写方法的返回类型可以是被重写方法返回类型的子类型
+ C. 重写方法的访问权限可以比被重写方法更严格
+ D. 重写方法必须用 @Override 注解标注
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：B。A 错：参数列表不同一般是重载，不是该方法的重写；泛型签名有子签名规则，不能只凭文本作机械判断。B 对：引用类型可协变，例如 Parent 返回 Animal、Child 返回 Dog。C 错：public 不能收窄为 protected 等。D 错：@Override 是强烈推荐的编译期检查，不是重写语义的必要条件。与第 51 题同源：一题问错误项，一题问正确项。</p>
+<h2 id="q64">第 64 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">64. [单选] 关于抽象类与抽象方法，下列说法错误的
+是（ ）。
+ A. 含有抽象方法的类必须声明为 abstract
+ B. 抽象类不能使用 new 直接实例化
+ C. 抽象类中不能包含普通方法
+ D. 非抽象子类必须实现全部抽象方法
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：C，题目找错误项。A 对：类中出现抽象方法，类须声明 abstract。B 对：抽象类不能直接创建自己的实例；匿名子类对象是另一回事。C 错：抽象类可以有普通实例方法、静态方法以及字段和构造器。D 按课堂语境对：非抽象子类必须拥有所有必需方法的具体实现；实现可以来自继承，不必全部由该子类亲自声明。</p>
+<h2 id="q65">第 65 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">65. [单选] 下列关于多态的说法，正确的是（ ）。
+ A. 编译时看右边，运行时看左边
+ B. 能调用哪些方法由引用变量的静态类型决定
+ C. 实际执行哪个方法由引用变量的静态类型决定
+ D. 字段访问与方法调用都采用动态绑定
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：B，默认讨论可访问的实例方法。A 错：口诀写反。B 对：编译器根据引用变量声明类型和上下文检查可调用成员并选择重载。C 错：对于可重写实例方法，运行期根据实际对象选择实现。D 错：字段隐藏按表达式的编译期类型解析，而非按实际对象动态分派；静态方法也不按同样机制重写。口诀只是入门模型，private、static、重载等仍要分别判断。</p>
+<h2 id="q66">第 66 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">66. [单选] 以下程序的输出是什么？
+
+ class Parent {
+     int value = 1;
+     String name() {
+         return &quot;Parent&quot;;
+     }
+ }
+ class Child extends Parent {
+     int value = 2;
+     @Override
+     String name() {
+         return &quot;Child&quot;;
+     }
+ }
+ public class Test {
+     public static void main(String[] args) {
+         Parent p = new Child();
+         System.out.println(p.value);
+         System.out.println(p.name());
+     }
+ }
+ A. 依次为 2、Child
+ B. 依次为 1、Child
+ C. 依次为 1、Parent
+ D. 依次为 2、Parent
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：B。先画图：<code>p</code> 的声明类型 Parent，实际指向 Child 对象。<code>p.value</code> 是字段访问，按 Parent 选择父类字段，得到 1；<code>p.name()</code> 是重写的实例方法，按 Child 的实际对象选择，得到 Child。A 错把字段也动态分派为 2；C 错把实例方法静态绑定成 Parent；D 两处都错。可另试 <code>((Child)p).value</code>：转换后表达式声明类型改变，字段访问得到 2，但对象没换。</p>
+<h2 id="q67">第 67 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">67. [单选] 实现接口中的方法时，访问权限必须（ ）。
+ A. 可以写成 private
+ B. 可以写成 protected
+ C. 至少为 public
+ D. 必须写成 default
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：C，指实现 public 接口抽象方法。A 错：private 比 public 严格，不能用于这一实现。B 错：protected 同样收窄访问。C 对：Java 访问修饰符最大为 public，故这里必须 public。D 错：类中的方法不能用接口专属的 default 方法修饰形式。注意接口里的 private 辅助方法并不是需要实现类实现的 public 抽象方法，题干笼统表述需要这种限定。</p>
+<h2 id="q68">第 68 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">68. [单选] 关于接口中的 default 方法，下列说法正确的是
+（ ）。
+ A. 实现类必须重写 default 方法
+ B. 实现类可以直接继承 default 方法，也可以重写
+ C. default 方法不能有方法体
+ D. default 方法只能是静态方法
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：B。A 错：接口已有可继承 default 实现时，类一般无需再次实现；发生默认方法冲突则须按规则解决。B 对：非抽象实现类可继承或重写该实例方法。C 错：default 方法必须有方法体。D 错：default 是实例方法，static 接口方法是不同种类，不能把两者混成同一声明。典型写法：<code>interface I { default void f(){...} }</code>。</p>
+<h2 id="q69">第 69 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">69. [单选] 下列接口定义正确的是（ ）。
+ A. interface Flyable { void fly(); }
+ B. class Flyable { void fly(); }
+ C. interface Flyable { void fly() {} }，且没有 default/static
+ D. interface Flyable { private void fly(); }
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：A。A 对：接口中的无方法体普通方法隐式 public abstract。B 错：普通具体类中无方法体的方法需要 abstract，而有抽象方法的类也要 abstract；原 B 缺少这些条件。C 错：接口有方法体的普通实例方法应使用 default 等允许形式，题目明确没有 default/static。D 错：Java 9 起接口可有 private 辅助方法，但它必须有方法体，private abstract 不合法。</p>
+<h2 id="q70">第 70 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">70. [单选] 定义 interface Shape { double area();
+double perimeter(); }，下列类声明正确的是（ ）。
+ A. class Circle implements Shape {}
+ B. class Circle implements Shape { public double area(){...} public double perimeter(){...} }
+ C. class Circle extends Shape {}
+ D. interface Circle implements Shape {}
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：B。题中 <code>...</code> 表示占位，不是可直接编译的字面 Java 代码；此处比较声明意图。A 错：具体类未提供 area 和 perimeter 的实现，也没有继承实现。B 对：使用 implements，并以 public 方法提供两项实现，如 <code>public double area(){ return 0; }</code>。C 错：类实现接口应使用 implements，而不是把接口放在类的 extends 后。D 错：接口扩展接口应使用 extends，不是 implements。原提取把 <code>area</code> 拆行，这里已按原图拼回。</p>
+<h2 id="q71">第 71 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">71. [单选] 接口中定义的成员变量默认修饰符是（ ）。
+ A. private static final
+ B. public static final
+ C. protected final
+ D. public abstract
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：B。A 错：接口字段不是 private 字段。B 对：接口字段隐式 <code>public static final</code>，并须提供初始化表达式。C 错：接口字段不能是 protected。D 错：abstract 修饰方法或类，不是这种字段的修饰符。对象引用字段虽然 final，引用指向的可变对象仍可修改内部状态；final 不是深度不可变。</p>
+<h2 id="q72">第 72 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">72. [单选] 接口中定义的方法默认修饰符是（ ）。
+ A. public static final
+ B. public abstract
+ C. private abstract
+ D. protected abstract
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：B，但只指接口里普通无方法体的抽象方法。A 错：接口方法不因此默认为 static final。B 对：例如 <code>void run();</code> 隐式 public abstract。C 错：private 不与 abstract 构成该默认声明。D 错：接口方法不能声明 protected。Java 21 的接口还允许带方法体的 default、static 和 private 方法，所以不能说“接口所有方法一律 public abstract”。</p>
+<h2 id="q73">第 73 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">73. [单选] 关于接口扩展，下列说法正确的是（ ）。
+ A. 接口只能 extends 一个接口
+ B. 接口可以 extends 多个接口
+ C. 接口可以 implements 多个接口
+ D. 接口可以 extends 一个类
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：B。A 错：接口可以扩展多个接口。B 对：<code>interface C extends A, B {}</code> 合法。C 错：接口扩展接口使用 extends；implements 用于类实现接口。D 错：接口不能 extends 类。对比类：一个类只有一个直接父类，却可以实现多个接口。</p>
+<h2 id="q74">第 74 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">74. [单选] 接口类型的表达式可以赋给 Object 类型的变
+量，原因是（ ）。
+ A. 接口默认继承 Object
+ B. 接口实现类的对象一定属于某个类，而所有类都继承
+ Object
+ C. 接口就是 Object 的子接口
+ D. 编译器自动装箱
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：B。A 错：不能简单说接口 <code>extends Object</code>；接口与类继承机制并不相同。B 对：非 null 的接口引用指向实现该接口的对象，其对象所属类处在 Object 类层次中；null 也可赋给 Object。C 错：Object 是类，不是接口，因此接口不是 Object 的子接口。D 错：这是引用的拓宽转换，不是基本类型包装对象的自动装箱。</p>
+<h2 id="q75">第 75 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">75. [单选] 若接口 X 和接口 Y 都定义了常量 int val，类 Z
+同时实现 X、Y，则访问 val 时（ ）。
+ A. 直接写 val 即可
+ B. 必须用 X.val 或 Y.val 限定
+ C. 编译器自动选择 X.val
+ D. 编译器自动选择 Y.val
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：B，指继承来的同名常量发生歧义的语境。A 错：<code>val</code> 作为简单名称无法区分 X 与 Y 中的两个声明。B 对：分别写 <code>X.val</code>、<code>Y.val</code> 可明确访问。C、D 错：Java 不按接口书写顺序自动选一个。若 Z 自己声明同名字段等，名称解析会出现不同情形；考试应先确认它访问的是哪一声明。</p>
+<h2 id="q76">第 76 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">76. [单选] 两个接口中若存在方法名相同但参数列表不同的
+方法，类实现这两个接口时（ ）。
+ A. 只能实现其中一个
+ B. 需要分别实现这两个不同签名的方法
+ C. 编译一定报错
+ D. 只实现无参方法即可
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：B。A 错：不同参数列表是不同方法，具体实现类必须满足全部尚未实现的抽象方法，而不能只满足一个。B 对：两个不同签名均需有实现，但实现可由父类继承，不一定都亲手写在当前类。C 错：同名不同参数通常可以形成重载，不必报错。D 错：题目没有保证一个方法无参，更不能以实现无参方法代替其他签名。对比同名同参数：还须检查返回类型、默认方法冲突和受检异常等。</p>
+<h2 id="q77">第 77 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">77. [单选] 接口 X 中方法声明为 void setup() throws
+SomeException;，接口 Y 中声明为 void setup();，类 Z
+同时实现 X、Y，则 Z 中实现 setup() 时（ ）。
+ A. 必须声明抛出 SomeException
+ B. 可以不声明抛出 SomeException
+ C. 必须声明抛出 Exception
+ D. 不能实现该方法
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：B。A 错：X 允许抛某异常，不意味着实现必须声明它。B 对：实现方法可以一个受检异常都不声明，从而同时满足 X 和 Y。C 错：Y 未声明受检异常，声明宽泛的 Exception 不满足覆盖约束。D 错：不声明异常即可实现。若 SomeException 是受检异常，实现不能只因 X 允许就声明它；若它是非受检异常，另受非受检异常的规则。题目未定义 SomeException，具体示例需先提供合法类声明。</p>
+<h2 id="q78">第 78 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">78. [单选] 关于接口的多重继承，下列说法正确的是（ ）。
+ A. 接口只能继承一个接口
+ B. 接口可以继承多个接口
+ C. 类可以继承多个类
+ D. 接口可以继承类
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：B。A 错：接口可以继承多个接口。B 对：如 <code>interface C extends A, B {}</code>。C 错：Java 类最多有一个直接父类，多种能力可由多个接口表达。D 错：接口不能继承类。与第 73 题同类：识别声明主体是类还是接口，再区分 extends 和 implements。</p>
+<h2 id="q79">第 79 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">79. [填空] 填入“是”或者“否”。
+（1）实现接口的类是否可有非静态域，是否可有静态方
+法。（______）
+（2）一个类实现了某个接口，那么该类是否实现了它的所
+有超接口。（______）
+（3）一个类实现了某个接口，那么是否该类的所有子类也
+实现了此接口。（______）
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：（1）是、是；（2）是；（3）是。（1）接口对实现类的实例字段和静态方法没有禁止：<code>class C implements I { int n; static void f(){} }</code> 可以成立，前提是补齐 I 的抽象方法。（2）若子接口继承多个超接口，实现子接口的类也属于这些超接口的子类型；抽象实现类可以暂留抽象方法。（3）子类继承父类的接口类型关系，能以该接口类型引用子类对象，即使子类没有重复写 implements。区分“属于接口类型”与“亲自声明实现代码”。</p>
+<h2 id="q80">第 80 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">80. [单选] 关于接口与抽象类，下列说法正确的是（ ）。
+ A. 接口可以有构造器，抽象类不能有构造器
+ B. 一个类可以继承多个抽象类
+ C. 接口强调能力，抽象类强调“是什么”
+ D. 抽象类中不能有普通方法
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：C，属于常见设计启发而非语法上绝对的本质界限。A 错：接口没有构造器，抽象类可以定义构造器。B 错：类只能继承一个直接父类，父类是不是 abstract 不改变此规则。C 对：接口常表达能力和契约；抽象类适合共享状态、构造与部分实现。D 错：抽象类可以包含普通具体方法。接口也能有 default 方法，故不要把接口简单记成“完全没有实现”。</p>
+<h2 id="q81">第 81 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">81. [单选] 下列场景中，更适合使用接口的是（ ）。
+ A. 需要共享实例字段和构造器
+ B. 需要让多个不相关的类具备同一种能力
+ C. 需要严格单继承的类层次
+ D. 需要定义 protected 成员
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：B。A 错：共享实例字段和构造器通常是抽象类或组合更擅长的需求，接口没有实例构造器。B 对：不同继承树中的类均可实现同一接口，如鸟和飞机都实现 Flyable。C 错：建立类的单继承关系本身不需要以接口作为唯一工具。D 错：接口没有 protected 成员访问级别；相关共享行为可考虑类层次或组合。接口强调共同能力，具体设计仍以场景为准。</p>
+<h2 id="q82">第 82 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">82. [单选] 下列关于接口和抽象类相同点的说法，正确的是
+（ ）。
+ A. 都可以直接实例化
+ B. 都只能包含抽象方法
+ C. 都是一种类型，且都不能直接实例化
+ D. 都只能被一个类继承或实现
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：C。A 错：接口和抽象类不能直接实例化；匿名子类或匿名实现类创建的是具体子类型对象。B 错：抽象类可有具体方法，接口也可有 default、static 等方法。C 对：二者都可作为引用类型声明变量，都不能直接 new 自身。D 错：同一接口可被多个类实现，一个抽象类也可拥有多个直接或间接子类。</p>
+<h2 id="q83">第 83 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">83. [单选] 若类 C 实现接口 I，则下列写法正确的是（ ）。
+ A. I i = new C();
+ B. C c = new I();
+ C. I i = new I();
+ D. C c = (C) new I();
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：A；假定 C 是可访问的具体类，存在可调用的无参构造器。A 对：实现类 C 的对象可以向上赋给接口 I 的引用。B 错：接口不能用不带类体的 <code>new I()</code> 直接实例化，也不能把接口实例凭空赋给 C。C 同样错：不能直接创建接口自身。D 错：强制转换也不能使无效的 <code>new I()</code> 表达式变合法。区别 <code>new I(){...}</code>：它创建匿名实现类对象，且需实现接口方法。</p>
+<h2 id="q84">第 84 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">84. [单选] 关于接口与类的关系，下列说法正确的是（ ）。
+ A. 一个类只能实现一个接口
+ B. 一个接口只能被一个类实现
+ C. 一个类可以实现多个接口，一个接口也可被多个类实现
+ D. 接口可以继承类
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：C。A 错：类可用逗号分隔实现多个接口。B 错：接口可由多个不同类实现。C 对：如 <code>class Z implements X, Y { ... }</code>，同时 X 还可由其他类实现。D 错：接口只能扩展接口，不能继承类。要同时处理同签名默认方法冲突，否则类声明可能编译失败。</p>
+<h2 id="q85">第 85 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">85. [单选] 通过接口类型的引用变量调用方法时，下列说法
+正确的是（ ）。
+ A. 可以调用实现类中所有新增方法
+ B. 只能调用接口中声明的方法以及 Object 类的方法
+ C. 只能调用接口中的常量
+ D. 不能调用任何方法
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：B（入门意图）。A 错：引用静态类型为接口时，不能直接调用未在该类型可访问成员中的实现类独有方法。B 在题目入门语境下正确：可调用接口中可访问的实例方法，以及 Object 的 public 实例方法；不是 Object 所有方法都能随便调用，例如 protected 的 clone 不属于普遍可访问范围；接口静态方法也不能通过接口实例引用调用。C 错：不仅有常量还可调用实例方法。D 错：接口引用正是为了统一调用接口行为。</p>
+<h2 id="q86">第 86 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">86. [单选] 下列代码中，若 Z 实现接口 I，且 Z 是 C 的子
+类，则合法的是（ ）。
+ A. Z z = new I();
+ B. C c = new Z();
+ C. I i = new C();
+ D. C c = new I();
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：B，假定 Z 为可实例化的具体类且有可调用的无参构造器。A 错：I 是接口，不能直接 <code>new I()</code>。B 对：Z extends C，Z 对象能向上赋给 C 变量。C 不能由题设保证：Z 实现 I 并不推出其父类 C 也实现 I；如果题外另知 C 是具体实现类且有适当构造器，则 C 也可能合法，因此题干单选的严谨意思应为“仅凭所给信息可确定合法”。D 错：同 A 不能直接 new 接口。</p>
+<h2 id="q87">第 87 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">87. [单选] 整数除法中，如果除数为 0，则将导致的异常是
+（ ）。
+ A. IOException
+ B. ArrayIndexOutOfBoundsException
+ C. ArithmeticException
+ D. NullPointerException
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：C，假设执行的是整数 <code>/</code> 或 <code>%</code> 且除数为零。A 错：IOException 属于输入输出相关受检异常。B 错：它是数组下标越界异常。C 对：整数除以零抛 ArithmeticException。D 错：NullPointerException 与 null 的非法使用有关。对比 <code>1.0/0.0</code> 的浮点运算会得到 Infinity，而不是同样的整数除零异常；<code>0.0/0.0</code> 得 NaN。</p>
+<h2 id="q88">第 88 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">88. [单选] 在编写异常处理的 Java 程序中，每个 catch 语
+句块都应该与（ ）语句块对应，使得用该语句块来启动
+Java 的异常处理机制。
+ A. if-else
+ B. switch
+ C. try
+ D. throw
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：C。A if-else 用于条件分支，B switch 用于多路分支，都不能作为 catch 所属结构。C 对：catch 附属于 try 语句，处理 try 块传播出且与 catch 参数类型匹配的异常。D 错：throw 是主动抛出一个 Throwable 的语句，不能替代 try 块。多个 catch 应从较具体类型到较宽泛类型，否则后面的分支可能不可达。</p>
+<h2 id="q89">第 89 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">89. [判断] Java 中一个方法只能抛出一种异常。
+ A. 对
+ B. 错
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：B，原命题错误。A“对”错误：同一方法可以在不同路径抛出不同类型的异常。B“错”正确：例如 <code>void f() throws IOException, SQLException</code> 可声明两种受检异常，也可能抛出非受检异常。<code>throws</code> 说明可能向调用方传播的受检异常类型，不表示每次运行都会把列出的异常全部抛出。</p>
+<h2 id="q90">第 90 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">90. [判断] 要建立自己的异常类，只能从 Exception 中继
+承出来。
+ A. 对
+ B. 错
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：B，原命题错误。A 错：自定义异常不是只能直接继承 Exception；可扩展其子类，如 RuntimeException。B 对：常见业务受检异常可 <code>extends Exception</code>，非受检异常可 <code>extends RuntimeException</code>；Throwable 的合法子类体系中也存在其他选择。区分“直接继承 Exception”和“间接属于 Exception”：RuntimeException 本身也是 Exception 的子类。</p>
+<h2 id="q91">第 91 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">91. [单选] 以下代码的运行结果是什么？
+
+ Integer n = null;
+ if (n == 0) {
+     System.out.println(&quot;zero&quot;);
+ } else {
+     System.out.println(&quot;other&quot;);
+ }
+ A. 输出 zero
+ B. 输出 other
+ C. 抛出 NullPointerException
+ D. 编译失败
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：C。<code>n</code> 是值为 null 的 Integer，和 int 值 0 比较时会先自动拆箱，相当于调用 null 上的 <code>intValue()</code>，因此在进入 if 或 else 之前抛 NullPointerException。A 错：没有安全地比较出相等；B 错：不会继续进入 else；C 对；D 错：该表达式类型规则允许编译。安全写法之一是 <code>n != null &amp;&amp; n == 0</code>，短路防止 null 拆箱。</p>
+<h2 id="q92">第 92 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">92. [单选] 以下程序的输出是什么？
+
+ public class Test {
+     static int test() {
+         try {
+             return 1;
+         } finally {
+             return 2;
+         }
+     }
+     public static void main(String[] args) {
+         System.out.println(test());
+     }
+ }
+ A. 1
+ B. 先输出 1，再输出 2
+ C. 编译失败
+ D. 2
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：D。先执行 try 的 <code>return 1</code> 并暂存返回值；离开之前执行 finally；finally 的 <code>return 2</code> 又导致新的返回，覆盖先前尚未完成的返回，因此只输出 2。A 错：忽略 finally 自己的 return；B 错：test 内部并未打印 1 或 2，只有外层 println 打印最终值；C 错：代码在 Java 中可以编译；D 对。对比：若 finally 只修改一个局部基本类型变量但没有 return，已计算的返回值通常仍是原值；finally 中 return 容易掩盖异常，应避免。</p>
+<h2 id="q93">第 93 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">93. [单选] 以下代码的输出是什么？
+
+ String s = &quot;java&quot;;
+ s.toUpperCase();
+ String t = s.toUpperCase();
+ System.out.println(s);
+ System.out.println(t);
+ A. 依次为 JAVA、JAVA
+ B. 依次为 java、JAVA
+ C. 依次为 java、java
+ D. 编译失败
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：B，按通常区域设置理解。String 不可变，第一次 <code>s.toUpperCase()</code> 产生结果但没有保存；第二次保存到 t，因此 s 为 java、t 为 JAVA。A 错：原 s 没有改变；B 对；C 错：t 保存了大写结果；D 错：代码可编译。实际国际化代码需要留意无参 toUpperCase 使用默认 Locale；对与自然语言无关的标识符可明确 <code>Locale.ROOT</code>。</p>
+<h2 id="q94">第 94 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">94. [单选] 以下代码的输出是什么？
+
+ String s = &quot;Java21&quot;;
+ System.out.println(s.substring(1, 4));
+ A. Java
+ B. av
+ C. ava
+ D. 抛出下标越界异常
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：C。下标图：<code>J a v a 2 1</code> 对应 <code>0 1 2 3 4 5</code>。<code>substring(1,4)</code> 包含起点 1，不包含终点 4，取下标 1、2、3，即 ava。A 错：包含了下标 0；B 错：漏掉下标 3；C 对；D 错：1 和 4 构成合法范围，末端可以等于字符串长度。对比 <code>substring(1)</code>：从 1 直至末尾。</p>
+<h2 id="q95">第 95 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">95. [单选] 以下代码的输出是什么？
+
+ StringBuilder sb = new StringBuilder(&quot;A&quot;);
+ sb.append(&quot;B&quot;).append(2);
+ System.out.println(sb.toString());
+ A. AB2
+ B. A2
+ C. AB
+ D. 编译失败：append 不能链式调用
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：A。初始 builder 内容 A；第一个 append 后 AB；返回同一个 builder，继续 append 数字 2 得 AB2；toString 返回相应 String。A 对；B 错在漏掉 B；C 错在漏掉 2；D 错：append 返回 StringBuilder，所以可以链式调用。对比 String 的 concat 返回字符串而不改原对象；两者不要混淆。</p>
+<h2 id="q96">第 96 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">96. [单选] 关于 java.time 的核心日期时间类型，下列说法
+正确的是（ ）。
+ A. LocalDate 只保存时分秒，不保存日期
+ B. LocalTime 保存日期和时间
+ C. LocalDateTime 必须显式包含时区才能创建
+ D. LocalDate 表示日期，LocalTime 表示时间，
+ LocalDateTime 表示日期与时间，三者均不可变
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：D。A 错：LocalDate 保存年月日，不保存时间。B 错：LocalTime 表示无日期的本地时间。C 错：LocalDateTime 本身不含时区；处理具体时区可考虑 ZonedDateTime 等。D 对：三者分别表示日期、时间、日期时间，且不可变。比如 <code>date.plusDays(1)</code> 返回新值，若不赋回，原 date 不变；不可变不意味着引用变量一定被 final 修饰。</p>
+<h2 id="q97">第 97 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">97. [单选] 以下程序的输出是什么？
+
+ public class Test {
+     public static void main(String[] args)
+             throws InterruptedException {
+         Runnable task = () -&gt; System.out.println(
+             Thread.currentThread().getName());
+         Thread t = new Thread(task, &quot;worker&quot;);
+         t.run();
+         t.start();
+         t.join();
+     }
+ }
+ A. 依次为 main、main
+ B. 依次为 worker、worker
+ C. 依次为 main、worker
+ D. 输出顺序无法确定
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：C。先在 main 线程直接执行 <code>t.run()</code>，它是普通方法调用，打印当前线程名 main；再 <code>t.start()</code> 启动 worker 线程，打印 worker；join 等待 worker 结束。A 错：第二次是新线程；B 错：第一次仍在 main；C 对；D 错：第一次 println 在 start 调用前已经结束，因此这里顺序确定。原 PDF 图上箭头是 Java 的 <code>-&gt;</code>；自动提取时连字符可能被错误替换，以下题目展示已还原，复制代码需使用 ASCII <code>-&gt;</code>。</p>
+<h2 id="q98">第 98 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">98. [单选] 一个类已经继承 Base，还想定义可供线程执行
+的任务，较合适的声明是（ ）。
+ A. class Task extends Base, Thread {}
+ B. class Task extends Base implements Runnable { public
+ void run() {} }
+ C. class Task implements Thread { public void run() {} }
+ D. class Task extends Runnable { public void run() {} }
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：B。A 错：类不能用 extends 同时继承 Base 和 Thread。B 对：继承 Base 的同时实现 Runnable，并提供 public run；启动可写 <code>new Thread(new Task()).start()</code>，前提是 Base 和构造器可访问。C 错：Thread 是类，不是供 implements 的接口。D 错：Runnable 是接口，类实现它应写 implements。注意只创建 Task 不会自动启动线程；直接 run 也不会创建新线程。</p>
+<h2 id="q99">第 99 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">99. [单选] 关于 Thread.sleep(...) 和 t.join()，下列说法正
+确的是（ ）。
+ A. sleep 会暂停当前线程且不会释放已持有的监视器锁；无超
+时的 join 在正常返回时表示目标线程已结束
+ B. sleep 会释放所有锁，join 只暂停目标线程
+ C. sleep 会永久终止当前线程，join 会重新启动目标线程
+ D. 两者都不会抛出 InterruptedException
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：A。A 对：sleep 暂停调用它的当前线程，并不释放其持有的监视器；对已启动目标线程，无超时 join 正常返回后目标已终止；对尚未启动的线程也可能立即返回，不能据此推断它曾运行。B 错：sleep 不负责释放全部锁，join 让调用线程等待目标而非暂停目标。C 错：sleep 是暂时暂停，不永久终止；join 不重启线程。D 错：两者都可能因中断抛 InterruptedException。与 wait 对比：正确调用对象 wait 会释放该对象监视器。</p>
+<h2 id="q100">第 100 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">100. [单选] 两个线程并发更新同一个共享计数器。其他线
+程也可能访问该计数器时，关于 synchronized 的说法正确
+的是（ ）。
+ A. 只要各自使用任意不同的锁，就能保证同一个 count++ 互
+斥
+ B. count++ 是一条 Java 语句，因此天然是原子操作
+ C. synchronized 只保证可见性，不提供互斥
+ D. 相关访问应使用同一把锁保护整个读改写过程；同一时刻仅
+一个线程能持有这把锁
+</code></pre>
+<h3>答案和逐项讲解</h3>
+<p>文件答案：D。A 错：不同锁之间没有互斥关系，必须让访问者协调同一把锁。B 错：单个 Java 语句 count++ 通常包含读、加一、写回，不保证整个复合操作原子。C 错：synchronized 对同一监视器既提供互斥，也在相关加锁解锁之间建立可见性和先行发生关系。D 对：所有相关访问遵守同一锁协议，并覆盖完整读改写，才能避免丢失更新。例：两线程都读到 0，再各写 1，最终为 1 而非 2。可对比 AtomicInteger 的原子递增，但仍需结合其他共享状态的整体不变量设计。</p></main></body></html>

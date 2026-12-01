@@ -1,0 +1,283 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Java 原题与解析</title><style>body{margin:0;background:#f0f5f2;color:#172e39;font:16px/1.85 'Microsoft YaHei',system-ui,sans-serif}main{max-width:900px;margin:30px auto;background:#fff;padding:36px;border:1px solid #d7e3df;border-radius:14px}h1,h2,h3{line-height:1.4;color:#163b40}h2{padding-top:25px;border-top:1px solid #d7e3df}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f9f7;padding:18px;border-radius:8px}code{font-family:Consolas,monospace}a{color:#147e75}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{padding:7px;border:1px solid #d7e3df}@media(max-width:600px){main{margin:0;padding:20px;border:0}}</style></head><body><main><p><a href="../index.html">← 返回练习页</a></p><h1>课件详解：开发环境、Java 概述、方法与数组</h1>
+<p>本笔记对应 <code>课0.pdf</code> 全 16 页、<code>课1.pdf</code> 全 24 页和 <code>课3.pdf</code> 全 40 页。页码使用 PDF 内显示的页码；课件按图片保存，已结合逐页 OCR 整理，并对易错代码和关键图示直接查看原页。下面的解释以课程所用 Java 21 为准。示例是为讲解重写的可读代码，不声称逐字抄录了课件中的每一处排版。</p>
+<h2>一、先建立全局：程序从文本到执行</h2>
+<h3>1. Java 在哪里用、为什么能跨平台</h3>
+<p><strong>对应：课0 第 2—8 页；课1 第 3—7、13—19 页。</strong>课件以 Java 的历史、应用和跨平台作为开场，举了 Android、Web 服务、中间件和大数据生态等方向。截图中的语言热度是特定时间、特定统计方法得到的参考，不代表所有公司、所有年份的实际使用比例。</p>
+<p>Java 既可以指一种编程语言，也常指包含语言、虚拟机、类库、工具与实现的整个生态。在课程中，我们编写 <code>.java</code> 源文件，编译为字节码，再交给兼容的 Java 虚拟机执行：</p>
+<pre><code class="language-text">源代码 Hello.java
+       │ javac 编译
+       ▼
+字节码 Hello.class ───► Windows 上的兼容 JVM ───► 执行
+                  ├───► Linux 上的兼容 JVM   ───► 执行
+                  └───► macOS 上的兼容 JVM   ───► 执行
+</code></pre>
+<p>这里<strong>同一份字节码可以跨平台</strong>，但各个平台通常安装的是对应平台的 JVM 实现。实际程序如果依赖只适用于某个平台的本地库、硬编码路径或特定字符集，仍需处理平台差异；较旧的 JVM 也未必能够执行较新版本编译出的字节码。“一次编写，到处运行”是设计目标，不是免除所有兼容性判断。</p>
+<p>课1 的历史主线：早期 Oak 面向嵌入式设备，后来发展为 Java；Java 5 带来泛型与注解，Java 8 引入 Lambda 等重要特性，课程采用 Java 21。LTS 指长期支持，支持期限和条款由对应发行商确定；不能仅根据“LTS”断言永久免费或永久维护。</p>
+<h3>2. JDK、JRE、JVM 如何区分</h3>
+<p><strong>对应：课0 第 8—10 页；课1 第 9—12 页。</strong></p>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>主要用途</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JVM</td>
+<td>按虚拟机规范执行 Java 字节码</td>
+<td>不同操作系统安装对应 JVM 实现</td>
+</tr>
+<tr>
+<td>JRE（运行环境）</td>
+<td>运行程序所需的 JVM 与运行时类库等</td>
+<td>面向运行已有程序</td>
+</tr>
+<tr>
+<td>JDK（开发工具包）</td>
+<td>开发、编译、运行与调试 Java 程序</td>
+<td><code>javac</code>、<code>java</code>、<code>javadoc</code> 等</td>
+</tr>
+<tr>
+<td>IDE</td>
+<td>提供编辑、运行、调试等界面</td>
+<td>IntelliJ IDEA、Eclipse</td>
+</tr>
+</tbody>
+</table>
+<p>入门时可以记住“JDK 提供开发和运行能力；JVM 负责执行字节码”。现代 JDK 的目录形式和是否单独提供 JRE 包可能不同，不必要求磁盘上一定看到三套独立安装目录。课件把 OpenJDK 和 Oracle JDK 作概览；许可证、商业支持与使用条件要按具体发行版及版本核实，不能简单归结为“所有商用一律需要付费”。</p>
+<p>本机已安装的 Java 21 位于 <code>D:\Java21</code>。如果命令行仍选择旧版本，除了重新打开终端，还可以执行：</p>
+<pre><code class="language-powershell">java -version
+javac -version
+where.exe java
+where.exe javac
+&amp; 'D:\Java21\bin\java.exe' -version
+&amp; 'D:\Java21\bin\javac.exe' -version
+</code></pre>
+<p><code>PATH</code> 帮助系统查找可执行命令；<code>JAVA_HOME</code> 常被开发工具用来定位 JDK 根目录，但设置它本身不保证 <code>java</code> 命令会优先调用该目录。<code>CLASSPATH</code> 解决类查找问题，与寻找 <code>javac.exe</code> 的 <code>PATH</code> 不是同一回事。系统中有多个 JDK 时，先看 <code>where.exe</code> 输出顺序，再判断哪个版本被当前终端实际使用。</p>
+<p>“能运行 <code>java</code> 但找不到 <code>javac</code>”可能是只安装运行环境，也可能是 PATH、IDE 终端环境或安装目录配置不一致；不能仅凭这一现象就断言唯一原因。</p>
+<h3>3. 编译器、JIT、自动内存管理</h3>
+<p><strong>对应：课1 第 14—21 页。</strong><code>javac</code> 通常先把源码编译成 class 文件；JVM 可以解释执行字节码，也可以将热点代码即时编译为机器码。是否发生 JIT 编译及其细节取决于 JVM 实现和运行情况。编译期类型检查、类加载时验证和运行期检查共同发现不同阶段的错误；例如数组访问可能在运行期触发越界异常。</p>
+<p>Java 有垃圾回收机制，通常不需要像 C++ 一样手动 <code>delete</code> 普通对象；这不意味着程序不可能内存泄漏，也不意味着文件、数据库连接等资源会及时自动关闭。仍被集合或静态字段意外引用的无用对象无法及时回收；文件等资源应按接口契约关闭，常使用 try-with-resources。</p>
+<p>并发强调多个任务在同一时间段内推进；并行强调多个任务在同一时刻实际执行。一个核心可交替运行多个任务实现并发，多个核心可支持并行。<code>new Thread(...)</code> 和线程真正启动是两步，通常应调用 <code>start()</code> 才会启动新的线程。</p>
+<h2>二、第一个程序：源文件、入口、输出和输入</h2>
+<h3>4. 正确运行 HelloWorld</h3>
+<p><strong>对应：课0 第 11—16 页；课1 第 22—24 页。</strong>先创建 <code>HelloWorldApp.java</code>：</p>
+<pre><code class="language-java">public class HelloWorldApp {
+    public static void main(String[] args) {
+        System.out.println(&quot;Hello World!&quot;);
+    }
+}
+</code></pre>
+<p>在该文件所在目录执行：</p>
+<pre><code class="language-powershell">&amp; 'D:\Java21\bin\javac.exe' -encoding UTF-8 HelloWorldApp.java
+&amp; 'D:\Java21\bin\java.exe' HelloWorldApp
+</code></pre>
+<p>第一步生成 <code>HelloWorldApp.class</code>，第二步用类名启动；传统两步启动时类名后不写 <code>.class</code>。现代 Java 另支持源文件启动方式，但不要把两种命令的参数混在一起。</p>
+<p>逐项读入口：<code>public</code> 是访问权限；<code>static</code> 使传统入口不依赖先创建实例；<code>void</code> 表示不返回值；<code>main</code> 是入口名；<code>String[] args</code> 保存命令行参数。Java 区分大小写，<code>System</code> 不能写成 <code>system</code>，<code>println</code> 不等于 <code>printIn</code>。通常公开顶层类 <code>HelloWorldApp</code> 应保存在同名文件 <code>HelloWorldApp.java</code> 中。</p>
+<p>课0 第 14 页说“类名第一个字母要大写、方法名第一个字母要小写”，应理解成<strong>惯例</strong>，不是语言语法强制规则；例如 <code>class demo</code> 虽不符合常规命名风格，但名称本身并不会因此非法。</p>
+<h3>5. 理解课件 Welcome 数组示例</h3>
+<p><strong>对应：课0 第 13—14 页。</strong>原页先创建长度为 3 的字符串数组，再分别设置三个元素并循环打印。下面保留同样的学习思路：</p>
+<pre><code class="language-java">public class Welcome {
+    public static void main(String[] args) {
+        String[] greeting = new String[3];
+        greeting[0] = &quot;Welcome to Java&quot;;
+        greeting[1] = &quot;NJUST&quot;;
+        greeting[2] = &quot;Computer Science&quot;;
+        for (int i = 0; i &lt; greeting.length; i++) {
+            System.out.println(greeting[i]);
+        }
+    }
+}
+</code></pre>
+<p>循环中 <code>i</code> 依次为 0、1、2；达到 3 后 <code>i &lt; greeting.length</code> 为 false，因此不会访问下标 3。<code>String[]</code> 是字符串引用数组；创建后尚未赋值的元素默认是 null。<code>println</code> 每次输出后换行，<code>print</code> 不自动换行。课件画面中的示例输出排版与代码中的首字母大小写可能并不完全一致，做程序输出题时应以实际执行的字符串字面量为准。</p>
+<h3>6. 用 Scanner 从控制台读取</h3>
+<p><strong>对应：课0 第 16 页。</strong></p>
+<pre><code class="language-java">import java.util.Scanner;
+
+public class ReadNumber {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        System.out.print(&quot;请输入一个小数：&quot;);
+        double x = input.nextDouble();
+        System.out.println(&quot;你输入的是：&quot; + x);
+    }
+}
+</code></pre>
+<p><code>import</code> 使这里可直接写 Scanner；<code>System.in</code> 代表标准输入；<code>nextInt()</code>、<code>nextDouble()</code> 分别读取对应数值。输入不符合所需类型会发生输入异常；<code>nextInt()</code> 后立即读 <code>nextLine()</code> 时，前者可能留下行尾，后者可能先读到该行剩余内容。初学时先明确自己要读取的是“下一个数”还是“整行文字”。</p>
+<p>课0 第 15 页要求安装 JDK，并完成 HelloWorld 和输出 <code>This is a Java program!</code> 的练习。它们的核心是区分文件名、类名、编译命令、启动命令和精确输出，不需要为一句输出引入数组或复杂结构。</p>
+<h2>三、方法：先理解输入输出，再看调用过程</h2>
+<h3>7. 方法声明、返回和签名</h3>
+<p><strong>对应：课3 第 1—6 页。</strong>方法把一段可复用行为组织起来。例如：</p>
+<pre><code class="language-java">static int max(int a, int b) {
+    if (a &gt; b) return a;
+    return b;
+}
+</code></pre>
+<p>调用 <code>max(3, 7)</code> 时，3、7 是<strong>实参</strong>；声明中的 a、b 是<strong>形参</strong>。该方法返回 int，执行到 return 后当前方法结束并把值交给调用者。<code>void</code> 方法不返回一个值，但可以使用单独的 <code>return;</code> 提前结束。</p>
+<p>课堂中将方法签名概括为“方法名 + 形参类型列表”，适合解答普通重载题：参数类型、数量和顺序会影响区分；只改变形参名称或返回类型不构成重载。泛型方法签名还有类型参数和适配等规范细节，遇到复杂声明不能只靠一句口号。<code>max(int,int)</code> 和 <code>max(double,double)</code> 可共存；<code>int f(int)</code> 和 <code>double f(int)</code> 不能仅凭返回类型共存。</p>
+<p><strong>课3 第 5 页原题：方法签名由什么组成？</strong>选项依次为 A 方法名 + 返回类型、B 方法名 + 参数列表、C 访问修饰符 + 返回类型、D 返回类型 + 参数列表。答案 B，入门语境下参数列表指用于区分的形参类型列表；A、C、D 均把返回类型或访问控制当成重载的主要区分条件。</p>
+<h3>8. 为什么“修改数组生效”仍然是按值传参</h3>
+<p><strong>对应：课3 第 7—8 页。</strong>Java 的实参传递都是按值传递。基本类型复制数值；引用类型复制<strong>引用值</strong>。课件把它形象说成复制“地址”，有助理解共享对象，但 Java 语言不把引用规定为程序可以直接操作的裸内存地址。</p>
+<pre><code class="language-java">static void fill(int[] a)  { a[0] = 99; }
+static void reset(int[] a) { a = new int[3]; }
+
+int[] original = {1, 2};
+fill(original);            // 原数组变成 [99, 2]
+reset(original);           // original 仍指向 [99, 2]
+</code></pre>
+<pre><code class="language-text">调用 fill 时： original ───► [1, 2] ◄─── 形参 a 的引用副本
+                               │
+                         a[0]=99 修改同一数组
+
+调用 reset 时：original ───► [99, 2]    形参 a ───► 新数组 [0, 0, 0]
+</code></pre>
+<p><code>fill</code> 通过引用修改了共享对象内部；<code>reset</code> 改的是方法自己的形参变量，不会把调用者的 original 一起改指。类似地，交换两个基本类型形参，只会交换副本，无法直接改变调用者的两个变量；可以返回交换结果，或让两个值存于数组/对象中并修改其内容。</p>
+<h3>9. 重载与可变参数</h3>
+<p><strong>对应：课3 第 9—14 页。</strong>重载的关键是同名方法的形参列表不同：</p>
+<pre><code class="language-java">static int max(int a, int b) { return a &gt; b ? a : b; }
+static double max(double a, double b) { return a &gt; b ? a : b; }
+static int sum(int... nums) {
+    int result = 0;
+    for (int n : nums) result += n;
+    return result;
+}
+</code></pre>
+<p><code>sum()</code>、<code>sum(1)</code>、<code>sum(1,2,3)</code> 都可以；方法内部的 nums 是 <code>int[]</code>。可变参数必须位于参数列表末尾，因此每个方法至多声明一个。<code>sum(int... nums)</code> 和 <code>sum(int[] nums)</code> 的参数类型相同，不能因为写法不同就在同一类中定义为两个重载。</p>
+<p><strong>第 13 页题：哪组是合法重载？</strong><code>f(int)</code> 返回 int 与返回 double 只改返回类型，不行；<code>f(int)</code> 与 <code>f(double)</code> 参数类型不同，正确；只改形参名 a/b 不行；将返回 int 改 void 也不行。对应答案是第二项。</p>
+<p><strong>第 14 页题：可变参数哪项错误？</strong>“方法内是数组”“可传多个 int”“一个方法只能有一个”在本题语境均正确；“可放参数列表任意位置”错误，必须放最后。</p>
+<h2>四、递归：调用、暂停、返回</h2>
+<h3>10. 阶乘例子和终止条件</h3>
+<p><strong>对应：课3 第 15—19 页。</strong>递归方法调用自身。对非负整数，阶乘定义为 <code>0! = 1</code>、<code>n! = n × (n-1)!</code>。课件示例的核心是：</p>
+<pre><code class="language-java">static long fact(int n) {
+    if (n &lt;= 1) return 1;
+    return n * fact(n - 1);
+}
+</code></pre>
+<p>以 <code>fact(4)</code> 为例：</p>
+<pre><code class="language-text">调用展开：fact(4) → fact(3) → fact(2) → fact(1)
+逐层返回：    24  ←     6   ←     2   ←     1
+</code></pre>
+<p>有基础情形且递归向它推进，是初学者判断递归终止的关键。即便最终会终止，深度太大也可能栈溢出；long 还会在阶乘增长时发生整数溢出。课件代码 <code>n &lt;= 1</code> 会对负数也返回 1，但数学上的普通阶乘不接受负整数；实际应用应先验证 <code>n &gt;= 0</code>，并按需要控制范围或使用 BigInteger。</p>
+<p>第 19 页单选问“否则会栈溢出的必要条件”：返回值、使用循环、传数组都不是递归必须具备的条件；“有出口且调用向出口推进”是课程想考的正确项。更严格地说，还需要考虑实际输入与栈深度；“每次接近”是常见教学模型，不必将其理解为所有递归算法唯一的形式化证明方式。</p>
+<h2>五、数组：长度、下标和对象引用</h2>
+<h3>11. 一维数组的创建和默认值</h3>
+<p><strong>对应：课3 第 20—27 页。</strong>数组是固定长度的对象，保存同一组件类型的一组元素。三种常见写法：</p>
+<pre><code class="language-java">int[] a = new int[5];          // 5 个元素，int 默认均为 0
+int[] b = {3, 1, 4, 1, 5};    // 声明处使用初始化器
+int[] c = new int[]{3, 1, 4}; // 明确写 new，长度由初值个数决定
+</code></pre>
+<p>长度是 <code>a.length</code>，合法下标为 <code>0</code> 到 <code>a.length-1</code>。长度 0 的数组可创建，但没有合法下标。访问越界会在运行时抛 <code>ArrayIndexOutOfBoundsException</code>。创建后不能调整<strong>同一数组对象</strong>的长度；若变量指向了一个更长的新数组，旧数组没有原地变长。</p>
+<p>第 23 页原题中 <code>new int[3]{3, 1, 4}</code> 错：有数组初始化器时这里不能再写显式长度；正确写法 <code>new int[]{3,1,4}</code>。其他 <code>new int[5]</code>、声明时 <code>{...}</code>、<code>new int[]{...}</code> 均合法。声明之外单独赋值不能写 <code>b = {1,2};</code>，应写 <code>b = new int[]{1,2};</code>。</p>
+<p>比较三个经常写混的长度：</p>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>写法</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数组</td>
+<td><code>a.length</code></td>
+<td>length 是数组的字段，不加括号</td>
+</tr>
+<tr>
+<td>字符串</td>
+<td><code>s.length()</code></td>
+<td>length 是方法</td>
+</tr>
+<tr>
+<td>List 集合</td>
+<td><code>list.size()</code></td>
+<td>size 是方法</td>
+</tr>
+</tbody>
+</table>
+<p>第 27 页选择题的正确表述是“数组下标从 0 到 length−1”；其余“创建后动态变长”“length 是方法”“数组不是对象”均错误。</p>
+<h3>12. 两种遍历与一个隐蔽陷阱</h3>
+<p><strong>对应：课3 第 25—26 页。</strong></p>
+<pre><code class="language-java">int[] a = {3, 1, 4};
+for (int i = 0; i &lt; a.length; i++) {
+    System.out.println(i + &quot;: &quot; + a[i]);
+}
+for (int value : a) {
+    System.out.println(value);
+}
+</code></pre>
+<p>普通 for 可方便地获得下标、访问相邻项并重新给数组元素赋值；增强 for 适合依次读取。对于 <code>int</code> 数组，<code>for (int value : a) value = 0;</code> 只改变循环变量副本，不能把数组全部清零。若数组元素是引用类型，增强 for 得到的是引用值的副本：可以通过它修改可变对象，但给循环变量重新赋引用仍不会改变对应数组元素。</p>
+<h2>六、二维数组：先画外层，再数每一行</h2>
+<h3>13. <code>a[i][j]</code> 的含义</h3>
+<p><strong>对应：课3 第 28—31 页。</strong>Java 的二维数组是“数组的数组”：外层每个元素保存一行数组的引用，各行长度可以不同。</p>
+<pre><code class="language-java">int[][] a = {{10, 11, 12}, {20, 21}, {30}};
+</code></pre>
+<pre><code class="language-text">a[0] ──► [10, 11, 12]    length 3
+a[1] ──► [20, 21]        length 2
+a[2] ──► [30]            length 1
+外层 a.length = 3
+</code></pre>
+<p>因此 <code>a[1][1]</code> 是 21，<code>a[1][2]</code> 越界；遍历应以当前行长度 <code>a[i].length</code> 为内层边界。<code>new int[3][4]</code> 创建一个长度为 3 的外层数组及 3 个长度为 4 的内层数组，所以第 31 页题答案为 <code>a.length=3</code>、<code>a[0].length=4</code>；4 和 3、3 和 3、4 和 4 都与创建维度不符。</p>
+<p><strong>课件第 28 页措辞订正：</strong>原图写“<code>a[1][2]</code> = 第 1 行那个数组的第 2 个元素”。若“第 1 行、第 2 个元素”指自然语言中的序数，这会少数 1：它应是<strong>第二行的第三个元素</strong>；更精确的说法是“外层下标为 1 的行中，下标为 2 的元素”。要先确认对应行确实存在且长度大于 2。</p>
+<p><code>new int[3][]</code> 只创建三格外层引用，初始行均为 null；在给 <code>a[0]</code> 赋实际数组之前读取 <code>a[0].length</code> 会抛 NullPointerException。二维数组不是必须整齐的数学矩阵，但可以用规则行长表示矩阵。</p>
+<h2>七、常见数组工具和算法</h2>
+<h3>14. 看懂数组输出和 Arrays 工具</h3>
+<p><strong>对应：课3 第 32—34 页。</strong></p>
+<pre><code class="language-java">import java.util.Arrays;
+int[] a = {3, 1, 4};
+System.out.println(a);                  // 类似 [I@...；具体内容不固定
+System.out.println(Arrays.toString(a)); // [3, 1, 4]
+Arrays.sort(a);                         // 原数组升序
+int[] b = Arrays.copyOf(a, 5);          // 创建长度为 5 的新数组
+</code></pre>
+<p>直接打印 int 数组通常显示类型及身份相关表示，不是数组内容，也不应称为程序输出“乱码”。多维数组可使用 <code>Arrays.deepToString</code>。<code>Arrays.binarySearch</code> 要求按对应规则预先排序；没找到时返回负值，不能把所有负值直接当下标使用。</p>
+<h3>15. 线性查找：为什么找不到应返回 −1</h3>
+<p><strong>对应：课3 第 35 页。</strong></p>
+<pre><code class="language-java">static int find(int[] a, int key) {
+    for (int i = 0; i &lt; a.length; i++) {
+        if (a[i] == key) return i;
+    }
+    return -1;
+}
+</code></pre>
+<p>如果匹配，返回第一个匹配位置；全部比较后仍没找到才返回 −1。不能约定找不到就返回 0：0 是有效下标，会与“找到第一个元素”混淆。长度为 n 的数组最坏需比较 n 次，时间复杂度 O(n)。</p>
+<h3>16. 冒泡排序：逐轮固定末尾</h3>
+<p><strong>对应：课3 第 36—37 页。</strong>原页代码的内层边界经查看为 <code>j &lt; a.length - 1 - i</code>：</p>
+<pre><code class="language-java">for (int i = 0; i &lt; a.length - 1; i++) {
+    for (int j = 0; j &lt; a.length - 1 - i; j++) {
+        if (a[j] &gt; a[j + 1]) {
+            int t = a[j];
+            a[j] = a[j + 1];
+            a[j + 1] = t;
+        }
+    }
+}
+</code></pre>
+<p>以 <code>[5,3,8,1]</code> 为例，第一轮相邻比较结束后得到 <code>[3,5,1,8]</code>，最大数 8 已在末尾；第二轮不必再比较已固定的 8，得到 <code>[3,1,5,8]</code>；第三轮得到 <code>[1,3,5,8]</code>。<code>-1</code> 是避免访问 <code>a[j+1]</code> 时越界，<code>-i</code> 是排除已固定的尾部。上述未提前停止版本，即使输入已排序仍进行平方级比较；平均与最坏时间复杂度均为 O(n²)，额外空间 O(1)。</p>
+<h3>17. 双指针反转与课件说法辨析</h3>
+<p><strong>对应：课3 第 38 页。</strong></p>
+<pre><code class="language-java">for (int i = 0, j = a.length - 1; i &lt; j; i++, j--) {
+    int t = a[i];
+    a[i] = a[j];
+    a[j] = t;
+}
+</code></pre>
+<p>左右位置交换后同时向中间推进；当 i 与 j 相遇或交错时已经完成。比如 <code>[1,2,3,4,5]</code> 交换 <code>(0,4)</code>、<code>(1,3)</code> 后为 <code>[5,4,3,2,1]</code>，中间元素不必操作。</p>
+<p><strong>课件原页说法需要订正：</strong>第 38 页写“<code>i &lt;= j</code> 会多交换一次，等于没反转”。对于图中这种 <code>i++、j--</code> 的完整循环，这个说法不成立：奇数长度时 <code>i==j</code> 只会把正中元素和自身多交换一次；偶数长度时两指针直接交错，不会出现 <code>i==j</code>。两种条件最终都得到正确反转，<code>i &lt; j</code> 更简洁，避免奇数长度的无意义自交换。真正会“再反转回去”的是继续交换已经交换过的对应位置，而不是单纯中间元素与自身交换。</p>
+<h2>八、按页回查与自测</h2>
+<h3>18. 页码导航</h3>
+<ul>
+<li><strong>课0 1—6：</strong>课程、Java 用途、课程安排；7—12：平台、JDK、工具与 IDE；13—16：Welcome 示例、练习和 Scanner。</li>
+<li><strong>课1 1—8：</strong>路线图、Java 历史和 LTS；9—12：平台与 JDK/JRE/JVM；13—21：语言特点、跨平台、GC、编译和线程；22—24：环境安装与验证。</li>
+<li><strong>课3 1—8：</strong>方法、return 和值传递；9—14：重载、可变参数及单选；15—19：递归及单选；20—27：一维数组、长度与遍历；28—31：二维与不规则数组；32—34：Arrays 工具；35—38：查找、冒泡和反转；39—40：总结与课堂思考。</li>
+</ul>
+<h3>19. 课堂思考题：先自己回答</h3>
+<p><strong>课3 第 40 页：</strong></p>
+<ol>
+<li><code>swap(a,b)</code> 为什么不能交换调用者的两个 int？因为形参获得各自数值副本；方法内交换不改变调用者变量。数组中两个元素可在方法内交换，是因为通过复制的引用仍可访问共享数组。</li>
+<li><code>a.length</code> 和 <code>a[0].length</code> 有什么不同？前者是外层数组长度，后者是第 0 行数组的长度；若外层为空会越界，若第 0 行为 null 会空指针。</li>
+<li><code>System.out.println(a)</code> 为什么不是可读数组内容？它显示数组对象默认文本表示；一维数组使用 <code>Arrays.toString(a)</code>，多维数组使用 <code>Arrays.deepToString(a)</code>。</li>
+</ol>
+<p>做代码输出题时，先判断是否能编译；然后写出每次赋值与输出的顺序，尤其注意 <code>;</code> 是否提前结束循环体、引用是否指向同一对象、整数除法是否在赋给浮点数之前发生。若课件讲法与规范边界有差别，记住题目的课堂意图，同时保留适用条件。</p></main></body></html>

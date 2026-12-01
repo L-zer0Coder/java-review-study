@@ -1,0 +1,545 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Java 原题与解析</title><style>body{margin:0;background:#f0f5f2;color:#172e39;font:16px/1.85 'Microsoft YaHei',system-ui,sans-serif}main{max-width:900px;margin:30px auto;background:#fff;padding:36px;border:1px solid #d7e3df;border-radius:14px}h1,h2,h3{line-height:1.4;color:#163b40}h2{padding-top:25px;border-top:1px solid #d7e3df}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f9f7;padding:18px;border-radius:8px}code{font-family:Consolas,monospace}a{color:#147e75}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{padding:7px;border:1px solid #d7e3df}@media(max-width:600px){main{margin:0;padding:20px;border:0}}</style></head><body><main><p><a href="../index.html">← 返回练习页</a></p><h1>历年编程题详解：2013—2016（3.1—3.3）</h1>
+<p>题目摘自《Java期末题库与详细解析.pdf》；每段代码是独立程序，请分别放进不同文件夹，按标注文件名保存。所有九份代码已使用本机 Temurin Java 21 编译并运行；实际输入和输出列于各题。斐波那契深度 1000 题的展示只截取前几行。</p>
+<h1>2013 年 12 月</h1>
+<h2 id="c1-q1">第 1 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">题目： 设计并实现一个 Book 类，代表一本书，包括如下属性：书的代码（字符串
+类型）、书的名称（字符串类型）、书的类别（字符串类型）、书的总页数（整型）和
+
+书的价格（单精度浮点型）。仅提供一个构造器，且带参数，利用它可以给新创建对
+
+象的实例变量赋值；对这些属性进行封装，并提供必要的访问方法；为该类提供一
+个可以输出书的所有信息的方法；使该类成为主类，在主方法中创建一个 Book 对
+象，其信息可以任意指定，调用其方法输出该书的所有信息。
+</code></pre>
+<h3>如何拆解</h3>
+<p>五个属性应属于每本书的对象。使用 private 封装，唯一的五参数构造器把传入值保存到字段，再提供读写方法和 printInfo。</p>
+<h3>完整参考代码（保存为 Book.java）</h3>
+<pre><code class="language-java">public class Book {
+    private String code, name, category;
+    private int pages;
+    private float price;
+    public Book(String code, String name, String category, int pages, float price) {
+        this.code = code; this.name = name; this.category = category;
+        this.pages = pages; this.price = price;
+    }
+    public String getCode() { return code; }
+    public void setCode(String code) { this.code = code; }
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    public String getCategory() { return category; }
+    public void setCategory(String category) { this.category = category; }
+    public int getPages() { return pages; }
+    public void setPages(int pages) { this.pages = pages; }
+    public float getPrice() { return price; }
+    public void setPrice(float price) { this.price = price; }
+    public void printInfo() {
+        System.out.println(&quot;代码=&quot; + code + &quot;，名称=&quot; + name + &quot;，类别=&quot; + category);
+        System.out.println(&quot;页数=&quot; + pages + &quot;，价格=&quot; + price);
+    }
+    public static void main(String[] args) {
+        Book b = new Book(&quot;ISBN-001&quot;, &quot;Java程序设计&quot;, &quot;计算机&quot;, 380, 59.5f);
+        b.printInfo();
+    }
+}
+</code></pre>
+<h3>本机 Java 21 实测</h3>
+<p>编译：<code>javac -encoding UTF-8 Book.java</code>。运行：<code>java Book</code>。</p>
+<pre><code class="language-text">代码=ISBN-001，名称=Java程序设计，类别=计算机
+页数=380，价格=59.5
+</code></pre>
+<h3>深入理解与易错点</h3>
+<p><code>59.5f</code> 是 float 字面量；若遗漏 f，59.5 默认 double，不能直接传给 float 形参。已经声明带参构造器后不会自动获得无参构造器；题目只允许一个构造器。</p>
+<hr />
+<h2 id="c1-q2">第 2 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">题目： 设计并实现一个 My3DGraphic 类，这是一个基类，包括两个基本属性，分
+别是图形的表面颜色 surfaceColor 和图形的填充颜色 fillColor （都为字符串
+类型），为其提供一个 print() 方法，用于输出表面的颜色和填充颜色。
+My3DGraphic 类有两个子类，分别是立方体类 MyCube 和球类 MySphere ，其中
+立方体类包括基本属性长 rLong （单精度浮点型），使用方法 float
+calVolume() 计算立方体的体积，使用方法 float calArea() 计算立方体的表
+面积；球类包括基本属性 radius （单精度浮点型），也可以通过上述两个同名方法
+计算其体积和表面积。为每个类仅提供一个构造器，且带参数，利用它可以给各自
+的实例变量赋值。进一步的要求是，MyCube 和 MySphere 类都实现了接口 I ，
+接口 I 中对 calArea() 和 calVolume() 方法进行了声明。使 My3DGraphic 类
+成为主类，在主方法中创建一个“黑面白心”的球对象和一个“红面蓝心”的立方体对象
+（属性值任意），输出各自对象的表面颜色和填充颜色，计算各自对象的体积和表面
+
+积并输出。
+</code></pre>
+<h3>如何拆解</h3>
+<p>父类保存两个颜色并负责 print；I 声明体积和表面积；两个子类各存自己的边长或半径，并实现 I。立方体 V=a³、S=6a²；球 V=4πr³/3、S=4πr²。</p>
+<h3>完整参考代码（保存为 My3DGraphic.java）</h3>
+<pre><code class="language-java">interface I {
+    float calArea();
+    float calVolume();
+}
+public class My3DGraphic {
+    private String surfaceColor, fillColor;
+    public My3DGraphic(String surfaceColor, String fillColor) {
+        this.surfaceColor = surfaceColor; this.fillColor = fillColor;
+    }
+    public void print() {
+        System.out.println(&quot;表面=&quot; + surfaceColor + &quot;，填充=&quot; + fillColor);
+    }
+    public static void main(String[] args) {
+        MySphere s = new MySphere(&quot;黑色&quot;, &quot;白色&quot;, 3.0f);
+        MyCube c = new MyCube(&quot;红色&quot;, &quot;蓝色&quot;, 2.0f);
+        s.print();
+        System.out.println(&quot;球体积=&quot; + s.calVolume() + &quot;，表面积=&quot; + s.calArea());
+        c.print();
+        System.out.println(&quot;立方体体积=&quot; + c.calVolume() + &quot;，表面积=&quot; + c.calArea());
+    }
+}
+class MyCube extends My3DGraphic implements I {
+    private float rLong;
+    public MyCube(String surfaceColor, String fillColor, float rLong) {
+        super(surfaceColor, fillColor); this.rLong = rLong;
+    }
+    @Override public float calVolume() { return rLong * rLong * rLong; }
+    @Override public float calArea() { return 6 * rLong * rLong; }
+}
+class MySphere extends My3DGraphic implements I {
+    private float radius;
+    public MySphere(String surfaceColor, String fillColor, float radius) {
+        super(surfaceColor, fillColor); this.radius = radius;
+    }
+    @Override public float calVolume() {
+        return (float) (4.0 / 3.0 * Math.PI * radius * radius * radius);
+    }
+    @Override public float calArea() { return (float) (4.0 * Math.PI * radius * radius); }
+}
+</code></pre>
+<h3>本机 Java 21 实测</h3>
+<p>编译：<code>javac -encoding UTF-8 My3DGraphic.java</code>。运行：<code>java My3DGraphic</code>。</p>
+<pre><code class="language-text">表面=黑色，填充=白色
+球体积=113.097336，表面积=113.097336
+表面=红色，填充=蓝色
+立方体体积=8.0，表面积=24.0
+</code></pre>
+<h3>深入理解与易错点</h3>
+<p>接口普通方法隐含 public，子类实现时必须 public。父类只有带参构造器，子类须显式 super(...)；4/3 是整数除法，不能用于计算 4/3 的浮点比例。Math.PI 是 double，最后显式转换为 float。</p>
+<hr />
+<h2 id="c1-q3">第 3 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">题目： 设计类 Number ，包含一个整型实例变量 value 和一个 boolean 型实例
+变量 isEven （表示 value 的奇偶性）。设计一个主类 Triangle ，其中定义一个
+命名常量 LENGTH 表示深度值（取值为 1000），计算该深度的三角（每一行是一个
+Fibonacci 序列，该序列的前两个值是 1，后面每一项是前两项之和，条件是 j &lt;=
+i ），把三角的每一行数据存放于合适长度的数组中（该数组每个元素指向一个
+Number 对象，该对象的 value 存放相应数据的取值，isEven 存放 value 的奇
+
+偶性），用数组的数组来实现该三角，设计一个方法来打印数组中的数据（忽略其奇
+
+偶性），利用主方法测试该类的正确性。
+</code></pre>
+<h3>如何拆解</h3>
+<p>第 i 行从 0 开始编号，长度为 i+1；先创建外层数组，再创建每一行，最后逐个创建 Number 对象。每行独立从 1、1 开始求斐波那契数，并用 value%2==0 记录奇偶。</p>
+<h3>完整参考代码（保存为 Triangle.java）</h3>
+<pre><code class="language-java">class Number {
+    int value;
+    boolean isEven;
+    Number(int value) { this.value = value; this.isEven = value % 2 == 0; }
+}
+public class Triangle {
+    public static final int LENGTH = 1000;
+    public static Number[][] buildTriangle(int depth) {
+        Number[][] triangle = new Number[depth][];
+        for (int i = 0; i &lt; depth; i++) {
+            triangle[i] = new Number[i + 1];
+            for (int j = 0; j &lt;= i; j++) {
+                int value = j &lt; 2 ? 1 : triangle[i][j - 1].value + triangle[i][j - 2].value;
+                triangle[i][j] = new Number(value);
+            }
+        }
+        return triangle;
+    }
+    public static void printTriangle(Number[][] triangle) {
+        for (Number[] row : triangle) {
+            for (int j = 0; j &lt; row.length; j++) {
+                if (j &gt; 0) System.out.print(&quot; &quot;);
+                System.out.print(row[j].value);
+            }
+            System.out.println();
+        }
+    }
+    public static void main(String[] args) {
+        printTriangle(buildTriangle(LENGTH));
+    }
+}
+</code></pre>
+<h3>本机 Java 21 实测</h3>
+<p>编译：<code>javac -encoding UTF-8 Triangle.java</code>。运行：<code>java Triangle</code>。</p>
+<pre><code class="language-text">1
+1 1
+1 1 2
+1 1 2 3
+1 1 2 3 5
+……（共 1000 行，后续略）
+</code></pre>
+<h3>深入理解与易错点</h3>
+<p>LENGTH=1000 时打印 1000 行，共 500500 个 Number。题目要求 int，按 0 下标 j=46 的数学值 2971215073 已超过 int 最大值，Java 会回绕，不能将第 47 项以后的输出当作精确数学斐波那契值。若要精确计算须改用 BigInteger，但这与题设 int 不同。</p>
+<hr />
+<h1>2015 年</h1>
+<h2 id="c2-q1">第 1 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">题目： 实现一个 City 类，表示城市，该类中的域为仅有的两个私有实例变量（单
+精度浮点类型），用来表示该城市的位置坐标，不提供任何构造器，该类仅有五个方
+法，分别是：两个方法用来读取该城市的 x 坐标和 y 坐标，一个方法利用参数设
+定该城市的 x 坐标和 y 坐标，一个无参方法计算该城市与原点的距离（单精度浮
+点类型），一个名复用的方法计算该城市与参数（单精度浮点类型）表示的点的距离
+（单精度浮点类型）；要求 City 类实现一个接口 I ，并且 City 类中的五个方法
+都在 I 中声明。再实现一个用于测试的主类 TestCity ，在其主方法中创建 1000
+个 City 对象（位置可任意），并存储在一个数组中，利用接口 I 定义一个引用指
+向该数组对象，利用该引用访问有关方法计算该数组中每个城市与原点的距离和并
+输出；将该数组理解为旅行路线，计算从起点（数组中第 0 个元素）城市到终点城
+市（数组中第 999 个元素）间的旅行路线长度并输出（所有距离的计算要求通过对
+City 类中的方法调用完成）。写出这三个类型的实现代码。
+</code></pre>
+<h3>如何拆解</h3>
+<p>接口 I 正好声明两个 getter、一个设置两坐标的方法和两个重载 distance。City 仅含两个私有 float 字段，并且没有显式构造器；测试中创建 1000 个对象，使用接口数组访问。</p>
+<h3>完整参考代码（保存为 TestCity.java）</h3>
+<pre><code class="language-java">interface I {
+    float getX();
+    float getY();
+    void setXY(float x, float y);
+    float distance();
+    float distance(float px, float py);
+}
+class City implements I {
+    private float x, y;
+    @Override public float getX() { return x; }
+    @Override public float getY() { return y; }
+    @Override public void setXY(float x, float y) { this.x = x; this.y = y; }
+    @Override public float distance() { return distance(0, 0); }
+    @Override public float distance(float px, float py) {
+        float dx = x - px, dy = y - py;
+        return (float) Math.sqrt(dx * dx + dy * dy);
+    }
+}
+public class TestCity {
+    public static void main(String[] args) {
+        City[] array = new City[1000];
+        for (int i = 0; i &lt; array.length; i++) {
+            array[i] = new City();
+            array[i].setXY(3.0f, 4.0f);
+        }
+        I[] cities = array;
+        float sum = 0, route = 0;
+        for (I city : cities) sum += city.distance();
+        for (int i = 0; i &lt; cities.length - 1; i++)
+            route += cities[i].distance(cities[i + 1].getX(), cities[i + 1].getY());
+        System.out.println(&quot;到原点距离总和=&quot; + sum);
+        System.out.println(&quot;路线长度=&quot; + route);
+    }
+}
+</code></pre>
+<h3>本机 Java 21 实测</h3>
+<p>编译：<code>javac -encoding UTF-8 TestCity.java</code>。运行：<code>java TestCity</code>。</p>
+<pre><code class="language-text">到原点距离总和=5000.0
+路线长度=0.0
+</code></pre>
+<h3>深入理解与易错点</h3>
+<p>同一个接口引用数组指向 City[]，是引用类型数组协变；该数组的运行时类型仍为 City[]。<code>new City[1000]</code> 只创建数组、初始元素为 null，必须逐项 new。路线只加相邻两城的 999 段，不是从每城直接连到终点。这里选所有城市 (3,4)，便于手算。</p>
+<hr />
+<h2 id="c2-q2">第 2 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">题目： 给出类图对应的 Java 程序实现：
+
+    Student 类：私有属性 studentName: String 、studentID: String 、
+    studentUniversity: String 、credit: int 、score: float ；公有构造
+  器 Student(String studentID, String studentName, String
+    studentUniversity, int credit, float score) ；公有访问方法
+    getID/setID 、getName/setName 、getUniversity/setUniversity 、
+    getScore/setScore 、getCredit/setCredit 以及 print() 方法输出所有
+  实例变量的值。
+
+    Test 主类：在 main 方法中创建一个学生对象（信息任意指定），调用其方法
+
+  输出该学生的所有信息。
+</code></pre>
+<h3>如何拆解</h3>
+<p>类图的属性放入 Student 的 private 字段，按指定参数顺序写构造器及访问器，print 输出所有状态；Test 单独创建对象验证。</p>
+<h3>完整参考代码（保存为 Test.java）</h3>
+<pre><code class="language-java">class Student {
+    private String studentName, studentID, studentUniversity;
+    private int credit;
+    private float score;
+    public Student(String studentID, String studentName, String studentUniversity,
+                   int credit, float score) {
+        this.studentID = studentID; this.studentName = studentName;
+        this.studentUniversity = studentUniversity; this.credit = credit; this.score = score;
+    }
+    public String getID() { return studentID; }
+    public void setID(String id) { studentID = id; }
+    public String getName() { return studentName; }
+    public void setName(String name) { studentName = name; }
+    public String getUniversity() { return studentUniversity; }
+    public void setUniversity(String university) { studentUniversity = university; }
+    public float getScore() { return score; }
+    public void setScore(float score) { this.score = score; }
+    public int getCredit() { return credit; }
+    public void setCredit(int credit) { this.credit = credit; }
+    public void print() {
+        System.out.println(&quot;学号=&quot; + studentID + &quot;，姓名=&quot; + studentName);
+        System.out.println(&quot;学校=&quot; + studentUniversity + &quot;，学分=&quot; + credit + &quot;，成绩=&quot; + score);
+    }
+}
+public class Test {
+    public static void main(String[] args) {
+        Student s = new Student(&quot;2024001&quot;, &quot;张三&quot;, &quot;南京理工大学&quot;, 35, 620.5f);
+        s.print();
+    }
+}
+</code></pre>
+<h3>本机 Java 21 实测</h3>
+<p>编译：<code>javac -encoding UTF-8 Test.java</code>。运行：<code>java Test</code>。</p>
+<pre><code class="language-text">学号=2024001，姓名=张三
+学校=南京理工大学，学分=35，成绩=620.5
+</code></pre>
+<h3>深入理解与易错点</h3>
+<p>构造器顺序是 ID、姓名、学校、学分、成绩，不要颠倒 ID 与姓名；float 字面量加 f。类图注明的方法名大小写需与程序一致。</p>
+<hr />
+<h2 id="c2-q3">第 3 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">题目： 设计类 Number ，包含一个整型实例变量 value 和一个 boolean 型实例
+变量 isEven （表示 value 的奇偶性）。设计一个主类 Triangle ，在主方法中利
+
+用命令行传递过来的参数作为深度值，计算该深度的二维不规则数组（每一行是一
+个 Fibonacci 序列，前两个值是 1，后面每一项是前两项之和，每一行元素数目为
+[0, 10) 上均匀分布的随机整数），把每一行数据存放于合适长度的数组中（每个
+元素持有一个 Number 对象），设计一个方法按自然的行列顺序打印数组中的数据
+（忽略其奇偶性），利用主方法测试该类的正确性。
+</code></pre>
+<h3>如何拆解</h3>
+<p>命令行第一个参数表示行数；每行调用 nextInt(10) 得到 0 至 9 的行长，再各自从 1、1 开始填入斐波那契值及奇偶属性。长度 0 时自然只输出空行。</p>
+<h3>完整参考代码（保存为 Triangle.java）</h3>
+<pre><code class="language-java">import java.util.Random;
+class Number {
+    int value;
+    boolean isEven;
+    Number(int value) { this.value = value; isEven = value % 2 == 0; }
+}
+public class Triangle {
+    public static Number[][] createArray(int depth) {
+        Random random = new Random();
+        Number[][] a = new Number[depth][];
+        for (int i = 0; i &lt; depth; i++) {
+            int length = random.nextInt(10);
+            a[i] = new Number[length];
+            for (int j = 0; j &lt; length; j++) {
+                int value = j &lt; 2 ? 1 : a[i][j - 1].value + a[i][j - 2].value;
+                a[i][j] = new Number(value);
+            }
+        }
+        return a;
+    }
+    public static void printArray(Number[][] a) {
+        for (Number[] row : a) {
+            for (int j = 0; j &lt; row.length; j++) {
+                if (j &gt; 0) System.out.print(&quot; &quot;);
+                System.out.print(row[j].value);
+            }
+            System.out.println();
+        }
+    }
+    public static void main(String[] args) {
+        if (args.length == 0) { System.out.println(&quot;请提供非负深度参数&quot;); return; }
+        int depth = Integer.parseInt(args[0]);
+        if (depth &lt; 0) { System.out.println(&quot;深度不能为负&quot;); return; }
+        printArray(createArray(depth));
+    }
+}
+</code></pre>
+<h3>本机 Java 21 实测</h3>
+<p>编译：<code>javac -encoding UTF-8 Triangle.java</code>。运行：<code>java Triangle 3</code>。</p>
+<pre><code class="language-text">第 1 行：1 1
+第 2 行：1 1 2 3
+第 3 行：1 1 2 3 5 8 13 21 34
+</code></pre>
+<h3>深入理解与易错点</h3>
+<p>数组每行长度独立，不能一律按第一行长度遍历。运行时提供例如 <code>java Triangle 3</code>；随机行长使每次输出不同，下面只是一轮真实运行示例。题目每行最多 9 项，int 在该范围足够。</p>
+<hr />
+<h1>2016 年</h1>
+<h2 id="c3-q1">第 1 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">题目： 编写程序读入一系列整数，当输入 0 时结束，输出这一系列整数的最大值
+和最大值的个数。（如输入 3 5 2 5 5 5 0 ，程序输出：最大值是 5，5 的个数是
+4 ）
+</code></pre>
+<h3>如何拆解</h3>
+<p>先读取第一个数，若为 0 表示没有待比较数；否则以它初始化最大值和计数。之后遇到更大数就替换最大值并将次数归 1，遇相等则加 1，读到 0 停止。</p>
+<h3>完整参考代码（保存为 MaxCounter.java）</h3>
+<pre><code class="language-java">import java.util.Scanner;
+public class MaxCounter {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int num = sc.nextInt();
+        if (num == 0) { System.out.println(&quot;未输入有效非零整数&quot;); return; }
+        int max = num, count = 1;
+        while ((num = sc.nextInt()) != 0) {
+            if (num &gt; max) { max = num; count = 1; }
+            else if (num == max) count++;
+        }
+        System.out.println(&quot;最大值是 &quot; + max + &quot;，&quot; + max + &quot; 的个数是 &quot; + count);
+    }
+}
+</code></pre>
+<h3>本机 Java 21 实测</h3>
+<p>编译：<code>javac -encoding UTF-8 MaxCounter.java</code>。运行：<code>java MaxCounter</code>。</p>
+<p>输入：<code>3 5 2 5 5 5 0</code>。</p>
+<pre><code class="language-text">最大值是 5，5 的个数是 4
+</code></pre>
+<h3>深入理解与易错点</h3>
+<p>不能初始设 max=0，否则所有输入均为负时出错；结束标记 0 不参与统计。首次就是 0 时题面没指定输出，这里给出明确提示。</p>
+<hr />
+<h2 id="c3-q2">第 2 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">题目： 实现一个矩形类名为 Rectangle2D ，其中：
+
+  私有双精度浮点类型 x , y 表示矩形的坐标；
+
+  私有双精度浮点类型变量 width 和 height 表示边的长度；
+
+  采用无参构造器，将实例变量设置为默认值；
+
+  采用指定所有私有域的构造器；
+
+  所有访问和设置域的方法；
+
+  返回矩形周长的方法 getPerimter() （注：按原题拼写，或同时留意
+    getPerimeter() ）；
+
+  返回矩形面积的方法 getArea() 。
+
+要求：① 用 UML 表示这个类；② 建立一个测试类，创建两个对象，一个采用无参
+构造器，一个采用参数为 6（width ）和 4（height ）的有参构造器，输出每个
+对象的周长和面积。
+</code></pre>
+<h3>如何拆解</h3>
+<p>类有 x、y、width、height 四个私有 double 字段。无参构造器委托四参构造器并置 0；另设两参构造器满足测试时输入宽 6、高 4 的写法。周长 2×(宽+高)，面积 宽×高。</p>
+<h3>UML</h3>
+<pre><code class="language-text">             Rectangle2D
+------------------------------------
+- x, y, width, height : double
+------------------------------------
++ Rectangle2D()
++ Rectangle2D(width: double, height: double)
++ Rectangle2D(x: double, y: double, width: double, height: double)
++ getX(): double        + setX(x: double): void
++ getY(): double        + setY(y: double): void
++ getWidth(): double    + setWidth(width: double): void
++ getHeight(): double   + setHeight(height: double): void
++ getPerimter(): double + getArea(): double
+</code></pre>
+<h3>完整参考代码（保存为 TestRectangle2D.java）</h3>
+<pre><code class="language-java">class Rectangle2D {
+    private double x, y, width, height;
+    public Rectangle2D() { this(0, 0, 0, 0); }
+    public Rectangle2D(double width, double height) { this(0, 0, width, height); }
+    public Rectangle2D(double x, double y, double width, double height) {
+        this.x = x; this.y = y; this.width = width; this.height = height;
+    }
+    public double getX() { return x; }
+    public void setX(double x) { this.x = x; }
+    public double getY() { return y; }
+    public void setY(double y) { this.y = y; }
+    public double getWidth() { return width; }
+    public void setWidth(double width) { this.width = width; }
+    public double getHeight() { return height; }
+    public void setHeight(double height) { this.height = height; }
+    public double getPerimter() { return 2 * (width + height); }
+    public double getArea() { return width * height; }
+}
+public class TestRectangle2D {
+    public static void main(String[] args) {
+        Rectangle2D r1 = new Rectangle2D();
+        Rectangle2D r2 = new Rectangle2D(6, 4);
+        System.out.println(&quot;r1 周长=&quot; + r1.getPerimter() + &quot;，面积=&quot; + r1.getArea());
+        System.out.println(&quot;r2 周长=&quot; + r2.getPerimter() + &quot;，面积=&quot; + r2.getArea());
+    }
+}
+</code></pre>
+<h3>本机 Java 21 实测</h3>
+<p>编译：<code>javac -encoding UTF-8 TestRectangle2D.java</code>。运行：<code>java TestRectangle2D</code>。</p>
+<pre><code class="language-text">r1 周长=0.0，面积=0.0
+r2 周长=20.0，面积=24.0
+</code></pre>
+<h3>深入理解与易错点</h3>
+<p>原题把周长方法拼成 getPerimter，代码保持原拼写，勿与正确英文 perimeter 混淆。本例将无参所有字段都设为 0；题目若有其他默认值，应以完整原卷规定为准。</p>
+<hr />
+<h2 id="c3-q3">第 3 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">题目： 根据上题建立的类 Rectangle2D 和类图（ComparableRectangle2D 继承
+Rectangle2D 并实现 Comparable 接口中的 +compareTo(obj: Object): int ）
+编写代码，并建立一个测试类 Test 比较两个矩形的面积。
+
+【本题引用的上一题题干】
+题目： 实现一个矩形类名为 Rectangle2D ，其中：
+
+  私有双精度浮点类型 x , y 表示矩形的坐标；
+
+  私有双精度浮点类型变量 width 和 height 表示边的长度；
+
+  采用无参构造器，将实例变量设置为默认值；
+
+  采用指定所有私有域的构造器；
+
+  所有访问和设置域的方法；
+
+  返回矩形周长的方法 getPerimter() （注：按原题拼写，或同时留意
+    getPerimeter() ）；
+
+  返回矩形面积的方法 getArea() 。
+
+要求：① 用 UML 表示这个类；② 建立一个测试类，创建两个对象，一个采用无参
+构造器，一个采用参数为 6（width ）和 4（height ）的有参构造器，输出每个
+对象的周长和面积。
+</code></pre>
+<h3>如何拆解</h3>
+<p>重用上一题矩形类，子类实现原题要求的原始 Comparable 接口和 <code>compareTo(Object)</code>；将参数转为 Rectangle2D，按面积返回负、零、正。测试中面积 24 与 25，因此第一矩形较小。</p>
+<h3>完整参考代码（保存为 Test.java）</h3>
+<pre><code class="language-java">class Rectangle2D {
+    private double x, y, width, height;
+    public Rectangle2D() { this(0, 0, 0, 0); }
+    public Rectangle2D(double width, double height) { this(0, 0, width, height); }
+    public Rectangle2D(double x, double y, double width, double height) {
+        this.x = x; this.y = y; this.width = width; this.height = height;
+    }
+    public double getX() { return x; }
+    public void setX(double x) { this.x = x; }
+    public double getY() { return y; }
+    public void setY(double y) { this.y = y; }
+    public double getWidth() { return width; }
+    public void setWidth(double width) { this.width = width; }
+    public double getHeight() { return height; }
+    public void setHeight(double height) { this.height = height; }
+    public double getPerimter() { return 2 * (width + height); }
+    public double getArea() { return width * height; }
+}
+class ComparableRectangle2D extends Rectangle2D implements Comparable {
+    public ComparableRectangle2D(double width, double height) { super(width, height); }
+    @Override public int compareTo(Object obj) {
+        Rectangle2D other = (Rectangle2D) obj;
+        return Double.compare(getArea(), other.getArea());
+    }
+}
+public class Test {
+    public static void main(String[] args) {
+        ComparableRectangle2D r1 = new ComparableRectangle2D(6, 4);
+        ComparableRectangle2D r2 = new ComparableRectangle2D(5, 5);
+        int result = r1.compareTo(r2);
+        if (result &gt; 0) System.out.println(&quot;r1 的面积大于 r2&quot;);
+        else if (result &lt; 0) System.out.println(&quot;r1 的面积小于 r2&quot;);
+        else System.out.println(&quot;r1 和 r2 面积相等&quot;);
+    }
+}
+</code></pre>
+<h3>本机 Java 21 实测</h3>
+<p>编译：<code>javac -encoding UTF-8 Test.java</code>。运行：<code>java Test</code>。</p>
+<pre><code class="language-text">r1 的面积小于 r2
+</code></pre>
+<h3>深入理解与易错点</h3>
+<p>compareTo 返回值只需要满足符号约定，不保证一定恰为 -1 或 1。此处为符合原题签名使用原始 Comparable；工程实践可使用 Comparable<ComparableRectangle2D> 获得泛型类型检查。传入不兼容对象会在强制转换时抛 ClassCastException。</p>
+<hr /></main></body></html>

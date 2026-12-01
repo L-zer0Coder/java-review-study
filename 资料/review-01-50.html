@@ -1,0 +1,991 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Java 原题与解析</title><style>body{margin:0;background:#f0f5f2;color:#172e39;font:16px/1.85 'Microsoft YaHei',system-ui,sans-serif}main{max-width:900px;margin:30px auto;background:#fff;padding:36px;border:1px solid #d7e3df;border-radius:14px}h1,h2,h3{line-height:1.4;color:#163b40}h2{padding-top:25px;border-top:1px solid #d7e3df}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f9f7;padding:18px;border-radius:8px}code{font-family:Consolas,monospace}a{color:#147e75}img{max-width:100%;height:auto}table{border-collapse:collapse}td,th{padding:7px;border:1px solid #d7e3df}@media(max-width:600px){main{margin:0;padding:20px;border:0}}</style></head><body><main><p><a href="../index.html">← 返回练习页</a></p><h1>Java 复习题 100 道：第 1–50 题原题与深度解析</h1>
+<p>依据文件《Java复习题100道_双栏版_含答案简析(by  lxb).pdf》整理，代码按 Java 21 讨论。每题先保留完整原题，再列出文件答案、逐项推理与辨析。下方对有歧义的题保留原答案并解释适用条件。</p>
+<h2 id="q1">第 1 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">01. [单选] Java 程序能够跨平台运行，主要依靠（ ）。
+ A. 同一份本地机器码能直接在所有操作系统执行
+ B. 各平台的 JVM 执行统一的字节码并适配平台差异
+ C. Java 源文件不经过任何编译就由操作系统执行
+ D. 所有操作系统的底层指令完全相同
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>B</p>
+<h3>逐项分析</h3>
+<p>A 错：处理器及操作系统并非都能直接执行同一套本地机器指令。
+B 对：字节码交由对应平台的兼容 JVM 执行，JVM 处理平台差异。
+C 错：源码要经历编译或等效的翻译过程；源码启动也不等于操作系统直接执行 Java 源码。
+D 错：不同架构的指令集可以不同。</p>
+<h3>同类对比与易错点</h3>
+<p>流程：源文件 → javac → class 字节码 → JVM；JVM 本身不是一份二进制到处通用。依赖本地库等功能时仍要考虑平台差异。</p>
+<hr />
+<h2 id="q2">第 2 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">02. [单选] 要在本机编写、编译和运行 Java 程序，下列说
+法正确的是（ ）。
+ A. 只安装 JVM，就一定包含 javac 编译器
+ B. 只安装 JRE，就一定包含完整开发工具
+ C. 需要把 JDK、JRE、JVM 分别独立安装一次
+ D. 安装合适版本的 JDK，通常已具备编译和运行所需的工具
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>D</p>
+<h3>逐项分析</h3>
+<p>A 错：JVM 是运行字节码的虚拟机，不能保证包含开发编译器。
+B 错：传统 JRE 面向运行，不保证提供完整开发工具。
+C 错：安装 JDK 通常已有开发与运行所需组件，不必重复安装三套。
+D 对：合适的 JDK 通常提供 javac、java 等工具。</p>
+<h3>同类对比与易错点</h3>
+<p>传统教学常画 JDK 包含 JRE、JRE 包含 JVM；现代发行版可能没有独立 JRE 目录。分别运行 java -version、javac -version，可发现运行器和编译器是否选用了不同版本。</p>
+<hr />
+<h2 id="q3">第 3 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">03. [单选] 已有文件 HelloWorld.java，其中声明 public
+class HelloWorld，且包含标准 main 方法。在当前目录
+用传统命令行方式编译、运行，正确的顺序是（ ）。
+ A. javac HelloWorld.java，然后 java HelloWorld
+ B. java HelloWorld.java，然后 javac HelloWorld.class
+ C. javac HelloWorld，然后 java HelloWorld.class
+ D. java HelloWorld.class，然后 javac HelloWorld.java
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>A</p>
+<h3>逐项分析</h3>
+<p>A 对：javac 接受源文件路径，java 传统启动方式接受类名。
+B 错：现代版本虽支持 java HelloWorld.java 源文件启动，但随后对 .class 使用 javac 不对，也不是所问两步。
+C 错：常规 javac 应指定 HelloWorld.java；java 的类名不加 .class 后缀。
+D 错：顺序与命令参数都不符合所给流程。</p>
+<h3>同类对比与易错点</h3>
+<p>如果类有 package，要使用全限定类名，并设置对应类路径；题目是无包的常见情况。</p>
+<hr />
+<h2 id="q4">第 4 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">04. [单选] 关于本课程使用的 Java 21 LTS，下列说法正确
+的是（ ）。
+ A. LTS 表示只能用于短期测试
+ B. Java 21 是一种独立于 JDK 的操作系统
+ C. LTS 表示长期支持，21 表示 Java 的版本号
+ D. LTS 表示无需 JVM 即可运行字节码
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>C</p>
+<h3>逐项分析</h3>
+<p>A 错：LTS 是长期支持，不是只能短期测试。
+B 错：Java 21 是 Java 平台的版本，不是操作系统。
+C 对：LTS 即 Long-Term Support，21 是版本号。
+D 错：LTS 不意味着字节码不需要 JVM。</p>
+<h3>同类对比与易错点</h3>
+<p>长期支持并不是永久支持；支持年限取决于发行商和支持政策。</p>
+<hr />
+<h2 id="q5">第 5 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">05. [单选] 关于 Java 基本类型宽度，正确的是？
+ A. int 16 位，long 32 位
+ B. int 32 位，long 64 位
+ C. 随平台变化
+ D. 与 C++ 的 long 完全一样
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>B</p>
+<h3>逐项分析</h3>
+<p>A 错：Java 的 int 不是 16 位、long 不是 32 位。
+B 对：int 为有符号 32 位，long 为有符号 64 位。
+C 错：语言规范规定这些宽度，不因平台而改变。
+D 错：C++ long 的位宽取决于实现，不保证与 Java long 相同。</p>
+<h3>同类对比与易错点</h3>
+<p>short 是 16 位，byte 是 8 位；不要把 C/C++ 平台相关的类型宽度直接套进 Java。</p>
+<hr />
+<h2 id="q6">第 6 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">06. [单选] 以下代码输出是？
+
+ int max = Integer.MAX_VALUE;
+ System.out.println(max + 1);
+ A. 2147483648
+ B. 编译错误
+ C. 未定义行为
+ D. -2147483648
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>D</p>
+<h3>逐项分析</h3>
+<p>A 错：两个操作数都是 int，表达式不会自动变为 long，因此不能得到 2147483648。
+B 错：该表达式和 println 可以编译。
+C 错：Java 对整数溢出有确定的低位截取/补码回绕语义。
+D 对：最大 int 加 1 回绕到 -2147483648。</p>
+<h3>同类对比与易错点</h3>
+<p>对比 <code>(long) max + 1</code>：先转 long 再相加得到 2147483648；若先 <code>max + 1</code> 再强转，溢出已经发生。</p>
+<hr />
+<h2 id="q7">第 7 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">07. [单选] 关于 Java 的 char，正确的是？
+ A. 8 位 ASCII，与 C++ char 相同
+ B. 16 位 Unicode 码元，可参与算术运算
+ C. 不能转换成 int
+ D. 只能存英文字母
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>B</p>
+<h3>逐项分析</h3>
+<p>A 错：Java char 不是 8 位 ASCII。
+B 对：char 是 16 位无符号 UTF-16 码元，可被提升为 int 做算术。
+C 错：char 可转换为 int。
+D 错：它还可表示许多其他文字和符号的码元。</p>
+<h3>同类对比与易错点</h3>
+<p>一个 char 不保证容纳任意完整 Unicode 字符；补充平面字符可能需要两个 UTF-16 码元。</p>
+<hr />
+<h2 id="q8">第 8 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">08. [单选] 在 Java 中，下列哪段代码可以编译通过？
+ A. if (1) { ... }
+ B. boolean b = 1;
+ C. if (n != 0) { ... }
+ D. int b = true;
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>C（有前提）</p>
+<h3>逐项分析</h3>
+<p>A 错：if 条件必须为 boolean，不能用整数 1 直接充当真。
+B 错：Java 不允许将 int 1 直接赋给 boolean。
+C 对：假定 n 已声明且是适合与 0 比较的数值类型，比较产生 boolean；省略号只是占位，须替换为合法语句。
+D 错：boolean true 不能直接赋给 int。</p>
+<h3>同类对比与易错点</h3>
+<p>不能原样把含 <code>...</code> 的占位片段粘进完整程序；题意是比较各表达式写法。</p>
+<hr />
+<h2 id="q9">第 9 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">09. [单选] Java 中 Object o = new Object(); 的存储方
+式，正确的是？
+ A. o 中直接存放对象本身
+ B. 对象在栈，o 在堆
+ C. o 在栈中存堆地址，对象在堆
+ D. 与 C++ 栈对象完全一样
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>原文件 C（教学模型），严格说没有无条件正确选项</p>
+<h3>逐项分析</h3>
+<p>A 错：o 是引用变量，值是对对象的引用，而不是对象的全部内容。
+B 不成立：对象与引用的具体物理放置不是由这行声明保证的。
+C 是课本常见模型：若 o 为局部变量，常把引用画在栈帧、对象画在堆；但 Java 语言规范不保证此物理布局，引用也不是语言层面可操作的裸地址。
+D 错：不能等同于 C++ 栈对象语义。</p>
+<h3>同类对比与易错点</h3>
+<p>题目未说明 o 是局部变量还是字段。编译器/JVM 还可能进行逃逸分析和其他优化；务必保留原答案 C 和模型适用条件。</p>
+<hr />
+<h2 id="q10">第 10 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">10. [单选] 下面关于 var 的说法，哪一个正确？
+ A. var 可以用于类的字段
+ B. var x; 是合法的
+ C. var 表示动态类型
+ D. var x = 10; 中 x 的类型是 int
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>D</p>
+<h3>逐项分析</h3>
+<p>A 错：普通类字段不能用局部变量类型推断形式声明。
+B 错：普通 <code>var x</code> 缺少用于推断的初始化器。
+C 错：类型在编译期确定，并不是运行期动态改变类型。
+D 对：字面量 10 是 int，故 x 推断为 int。</p>
+<h3>同类对比与易错点</h3>
+<p>Java 10 起支持局部变量类型推断；能推断不等于变量没有静态类型。</p>
+<hr />
+<h2 id="q11">第 11 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">11. [单选] 以下程序的运行结果是？
+
+ public class Demo {
+     public static void main(String[] args) {
+         int i = 0;
+         while (i &lt; 3);
+             System.out.println(i++);
+     }
+ }
+ A. 输出 0 1 2
+ B. 输出 0 1 2 后正常结束
+ C. 编译错误：while 后不能有分号
+ D. 程序陷入无限循环，不输出任何内容
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>D</p>
+<h3>逐项分析</h3>
+<p>A 错：分号已构成空循环体，输出语句不在循环体内。
+B 错：i 不会在空循环内增加，循环不会自然结束。
+C 错：分号是合法的空语句，<code>while (...) ;</code> 语法合法。
+D 对：条件一直为真，后面的输出不可执行。</p>
+<h3>同类对比与易错点</h3>
+<p>把多余分号去掉或加上花括号，才会让 println 在循环体内。缩进不能决定 Java 的语句归属。</p>
+<hr />
+<h2 id="q12">第 12 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">12. [单选] 以下代码的输出是什么？
+
+ int i = 1;
+ System.out.println(i++ + ++i);
+ System.out.println(i);
+ A. 第一行 3，第二行 3
+ B. 第一行 4，第二行 3
+ C. 第一行 4，第二行 4
+ D. 第一行 3，第二行 2
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>B</p>
+<h3>逐项分析</h3>
+<p>A 错：右侧 ++i 先将 i 从 2 加到 3，不是取 2。
+B 对：i++ 产生 1 并令 i=2，++i 令 i=3 并产生 3，和为 4；最终 i 为 3。
+C 错：整个表达式一共只做两次自增，最终不是 4。
+D 错：忽略了前缀自增后取新值。</p>
+<h3>同类对比与易错点</h3>
+<p>画变量状态表：开始 1 → 左操作数后 2 → 右操作数后 3。Java 二元运算的操作数按规定从左到右求值。</p>
+<hr />
+<h2 id="q13">第 13 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">13. [单选] 以下代码的输出是什么？
+
+ int i = 5;
+ i = i++;
+ System.out.println(i);
+ A. 5
+ B. 6
+ C. 7
+ D. 编译失败
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>A</p>
+<h3>逐项分析</h3>
+<p>A 对：右侧 i++ 的值是旧值 5；副作用先令变量为 6，随后赋值又把暂存的 5 写回。
+B 错：仅考虑了自增，忽略了外层赋值。
+C 错：程序没有执行两次有效自增。
+D 错：表达式语法合法。</p>
+<h3>同类对比与易错点</h3>
+<p>对比独立语句 <code>i++;</code>，它结束后才是 6。避免在实际代码中写可读性差的 <code>i=i++</code>。</p>
+<hr />
+<h2 id="q14">第 14 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">14. [单选] 以下代码的输出是什么？
+
+ System.out.println('A' + 1);
+ System.out.println('A' + 'B');
+ System.out.println(&quot;&quot; + 'A' + 'B');
+ A. 依次为 A1、AB、AB
+ B. 依次为 66、AB、131
+ C. 依次为 66、131、AB
+ D. 依次为 A1、131、AB
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>C</p>
+<h3>逐项分析</h3>
+<p>A 错：字符参与加法时不是自动拼接。
+B 错：两个 char 相加得到 int 131，不是 AB。
+C 对：65+1=66、65+66=131；空字符串首先参与拼接，第三行依次形成 A、AB。
+D 错：第一行是数字加法，不是 A1。</p>
+<h3>同类对比与易错点</h3>
+<p>对比 <code>"" + ('A'+'B')</code>：括号先算得 131，之后得到字符串 131。</p>
+<hr />
+<h2 id="q15">第 15 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">15. [单选] 以下代码的输出是什么？
+
+ double a = 5 / 2;
+ double b = 5 / 2.0;
+ System.out.println(a);
+ System.out.println(b);
+ A. 依次为 2.5、2.5
+ B. 依次为 2.0、2.0
+ C. 编译失败
+ D. 依次为 2.0、2.5
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>D</p>
+<h3>逐项分析</h3>
+<p>A 错：赋给 double 之前，5/2 已经按整数除法算成 2。
+B 错：5/2.0 的其中一个操作数是 double，结果为 2.5。
+C 错：int 结果可拓宽转换为 double。
+D 对：第一行为 2.0，第二行为 2.5。</p>
+<h3>同类对比与易错点</h3>
+<p>目的地变量的类型不会反过来改变已经完成的除法；要在运算前转换操作数。</p>
+<hr />
+<h2 id="q16">第 16 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">16. [单选] 分别编译以下两段代码，结果是什么？
+
+  // 第一段
+ short s = 1;
+ s = s + 1;
+
+  // 第二段
+ short s = 1;
+ s += 1;
+ System.out.println(s);
+ A. 两段都能编译，第二段输出 2
+ B. 第一段编译失败，第二段输出 2
+ C. 第一段能编译，第二段编译失败
+ D. 两段都编译失败
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>B</p>
+<h3>逐项分析</h3>
+<p>A 错：第一段 s+1 经二元数值提升为 int，不能直接赋给 short。
+B 对：第一段编译失败；复合赋值会执行相应隐式窄化，第二段输出 2。
+C 错：两段结果恰好相反。
+D 错：第二段合法。</p>
+<h3>同类对比与易错点</h3>
+<p><code>s += 1</code> 近似 <code>s = (short)(s + 1)</code>，但复杂左值只求值一次，不能把两种写法在所有副作用场景下完全等同。</p>
+<hr />
+<h2 id="q17">第 17 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">17. [单选] 以下代码的运行结果是什么？
+
+ int n = Integer.MAX_VALUE;
+ System.out.println(n + 1);
+ A. 输出 2147483648
+ B. 抛出 ArithmeticException
+ C. 输出 -2147483648
+ D. 输出 2147483647
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>C</p>
+<h3>逐项分析</h3>
+<p>A 错：运算是 int，不会自动扩展。
+B 错：一般 int 加法溢出不自动抛 ArithmeticException。
+C 对：最大 int 加 1 回绕为最小 int。
+D 错：加 1 没有被忽略。</p>
+<h3>同类对比与易错点</h3>
+<p>Math.addExact(n,1) 与普通 <code>+</code> 不同，会在 int 溢出时抛 ArithmeticException。</p>
+<hr />
+<h2 id="q18">第 18 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">18. [单选] 以下代码的输出是什么？
+
+ System.out.println(0.1 + 0.2);
+ System.out.println(0.1 + 0.2 == 0.3);
+ A. 依次为 0.30000000000000004、false
+ B. 依次为 0.3、true
+ C. 依次为 0.30000000000000004、true
+ D. 依次为 0.3、false
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>A</p>
+<h3>逐项分析</h3>
+<p>A 对：double 的二进制近似使计算结果显示 0.30000000000000004，比较为 false。
+B 错：不是精确十进制运算，不能得到题述两个结果。
+C 错：计算值与表示 0.3 的 double 值不同，故相等比较不成立。
+D 错：第一行标准输出不是 0.3。</p>
+<h3>同类对比与易错点</h3>
+<p>浮点数比较可根据业务选择适当误差；精确十进制金额计算常用 <code>new BigDecimal("0.1")</code> 等方案。</p>
+<hr />
+<h2 id="q19">第 19 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">19. [单选] 以下代码的输出是什么？
+
+ int x = 0;
+ boolean a = false &amp;&amp; (++x &gt; 0);
+ boolean b = false &amp; (++x &gt; 0);
+ System.out.println(x);
+ A. 1
+ B. 0
+ C. 2
+ D. 编译失败
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>A</p>
+<h3>逐项分析</h3>
+<p>A 对：false &amp;&amp; 右侧被跳过；false &amp; 右侧仍执行，++x 使 x 从 0 变为 1。
+B 错：忽略布尔 &amp; 的右侧求值。
+C 错：把 &amp;&amp; 右侧也错误地执行了。
+D 错：两种布尔写法均合法。</p>
+<h3>同类对比与易错点</h3>
+<p><code>&amp;&amp;</code> 和 <code>||</code> 短路；布尔运算 <code>&amp;</code>、<code>|</code> 不短路。整数上的 &amp;、| 则是按位运算，不要混为一谈。</p>
+<hr />
+<h2 id="q20">第 20 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">20. [单选] 方法签名由什么组成？
+ A. 方法名 + 返回类型
+ B. 方法名 + 参数列表
+ C. 访问修饰符 + 返回类型
+ D. 返回类型 + 参数列表
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>B</p>
+<h3>逐项分析</h3>
+<p>A 错：返回类型不用于区分同名方法重载。
+B 对：入门语境下看方法名和形参类型列表（顺序、数量、类型）。
+C 错：访问权限和返回类型不能组成有效区分。
+D 错：缺少方法名，也错误包含返回类型。</p>
+<h3>同类对比与易错点</h3>
+<p>形参名字不同不改变参数类型列表；泛型方法签名还有类型参数及适配规则，考试按题目普通方法情境判断。</p>
+<hr />
+<h2 id="q21">第 21 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">21. [单选] 以下哪个是合法的重载？
+ A. static int f(int a) 和 static double f(int a)
+ B. static int f(int a) 和 static int f(double a)
+ C. static int f(int a) 和 static int f(int b)
+ D. static int f(int a) 和 static void f(int a)
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>B</p>
+<h3>逐项分析</h3>
+<p>A 错：只改变返回类型，参数类型列表仍为 int。
+B 对：int 与 double 两组形参类型不同。
+C 错：a、b 是形参名，不改变签名。
+D 错：只改 int/void 返回类型不能构成重载。</p>
+<h3>同类对比与易错点</h3>
+<p>实参调用重载时还要考虑类型转换和最具体方法；声明是否可以共存先看参数列表。</p>
+<hr />
+<h2 id="q22">第 22 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">22. [单选] 关于可变参数 int... nums，以下说法错误的
+是？
+ A. 在方法内部 nums 就是数组
+ B. 可以传多个 int 实参
+ C. 可以放在参数列表任意位置
+ D. 一个方法只能有一个可变参数
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>C（本题问错误项）</p>
+<h3>逐项分析</h3>
+<p>A 对：方法体内 <code>nums</code> 作为 int 数组使用。
+B 对：调用时可以传多个 int，也可以不传，或传兼容数组。
+C 错：可变参数必须是参数列表最后一个参数。
+D 对：既然必须排最后，一个方法至多一个可变参数。</p>
+<h3>同类对比与易错点</h3>
+<p><code>f(int... x)</code> 与 <code>f(int[] x)</code> 的参数类型相同，不能靠两种写法构成重载。</p>
+<hr />
+<h2 id="q23">第 23 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">23. [单选] 递归方法必须满足什么条件，否则会栈溢出？
+ A. 必须有返回值
+ B. 必须有出口，且每次调用更接近出口
+ C. 必须使用循环
+ D. 必须传递数组
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>B（教学意图）</p>
+<h3>逐项分析</h3>
+<p>A 错：void 方法也可以递归。
+B 是常见正确思路：有能够到达的终止条件，并让递归趋向终止。
+C 错：递归无需必须使用循环。
+D 错：递归可以处理整数、树节点等多种输入。</p>
+<h3>同类对比与易错点</h3>
+<p>“每次都更接近出口”是入门充分直觉，并非任何递归算法的唯一形式化规则；输入极大即使终止也仍可能栈溢出。</p>
+<hr />
+<h2 id="q24">第 24 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">24. [单选] 以下哪个数组创建写法是错误的？
+ A. int[] a = new int[5];
+ B. int[] b = {3, 1, 4, 1, 5};
+ C. int[] c = new int[]{3, 1, 4};
+ D. int[] d = new int[3]{3, 1, 4};
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>D（本题问错误项）</p>
+<h3>逐项分析</h3>
+<p>A 对：按长度创建并赋元素默认值。
+B 对：在声明时使用数组初始化器。
+C 对：使用 new int[] 和初始化列表，由列表决定长度。
+D 错：带初始化列表时不能同时写显式长度 3。</p>
+<h3>同类对比与易错点</h3>
+<p><code>int[] x; x = {1,2};</code> 不合法；赋值语句应写 <code>x = new int[]{1,2};</code>。</p>
+<hr />
+<h2 id="q25">第 25 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">25. [单选] 关于数组，以下说法正确的是？
+ A. 数组创建后可以动态变长
+ B. arr.length 是方法，要写 arr.length()
+ C. 数组下标从 0 到 length-1
+ D. 数组不是对象
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>C</p>
+<h3>逐项分析</h3>
+<p>A 错：一个数组对象长度固定；变量改指新数组不是原数组变长。
+B 错：数组 length 是字段，不带括号。
+C 对：长度为 n 时合法下标为 0 到 n-1。
+D 错：数组是对象。</p>
+<h3>同类对比与易错点</h3>
+<p>长度 0 的数组没有任何合法下标。对比字符串 <code>s.length()</code> 和集合 <code>list.size()</code>。</p>
+<hr />
+<h2 id="q26">第 26 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">26. [单选] 二维数组 int[][] a = new int[3][4]; 中，
+a.length 和 a[0].length 分别是？
+ A. 3 和 4
+ B. 4 和 3
+ C. 3 和 3
+ D. 4 和 4
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>A</p>
+<h3>逐项分析</h3>
+<p>A 对：外层长度 3，已创建的每个内层数组长度 4。
+B 错：把行数和列数颠倒。
+C 错：第一行内层长度是 4 而非 3。
+D 错：外层长度是 3 而非 4。</p>
+<h3>同类对比与易错点</h3>
+<p>Java 二维数组本质是数组的数组，也可以 <code>new int[3][]</code> 后分别创建不同长度的各行；此时不能盲目读取尚为 null 的 a[0].length。</p>
+<hr />
+<h2 id="q27">第 27 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">27. [单选] 以下程序的输出是什么？
+
+ public class Test {
+     static void swap(int a, int b) {
+         int temp = a;
+         a = b;
+         b = temp;
+     }
+     public static void main(String[] args) {
+         int a = 1;
+         int b = 2;
+         swap(a, b);
+         System.out.println(a + &quot; &quot; + b);
+     }
+ }
+ A. 2 1
+ B. 2 2
+ C. 1 2
+ D. 1 1
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>C</p>
+<h3>逐项分析</h3>
+<p>A 错：交换了方法局部副本，不是交换调用者变量。
+B 错：没有把调用者 a 变成 2。
+C 对：a、b 的值分别复制给形参，方法返回后 main 中仍是 1 和 2。
+D 错：没有把调用者 b 变成 1。</p>
+<h3>同类对比与易错点</h3>
+<p>Java 始终按值传递。引用值也按值复制，但复制后的两个引用可能指向同一数组，故修改数组元素会被外部观察到。</p>
+<hr />
+<h2 id="q28">第 28 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">28. [单选] 以下代码的输出是什么？
+
+ java.util.List&lt;Integer&gt; list =
+     new java.util.ArrayList&lt;&gt;(
+         java.util.Arrays.asList(1, 2, 3));
+ list.remove(1);
+ System.out.println(list);
+ list.remove(Integer.valueOf(1));
+ System.out.println(list);
+ A. 依次为 [1, 3]、[3]
+ B. 依次为 [2, 3]、[2, 3]
+ C. 依次为 [1, 3]、[1]
+ D. 依次为 [2, 3]、[3]
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>A</p>
+<h3>逐项分析</h3>
+<p>A 对：remove(1) 选 int 下标重载，删除索引 1 上的 2，余 [1,3]；remove(Integer.valueOf(1)) 选对象重载，删去值 1，余 [3]。
+B 错：把第一次按下标删除误看成按数值删除。
+C 错：第二次删除的对象值是 1，不是 3。
+D 错：第一步结果已经不对。</p>
+<h3>同类对比与易错点</h3>
+<p><code>remove(int)</code> 与 <code>remove(Object)</code> 是重载；使用 <code>Integer.valueOf</code> 明确表达按对象删除。</p>
+<hr />
+<h2 id="q29">第 29 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">29. [单选] 有一个类 A，下面是其构造器声明，正确的
+是（）。
+ A. void A() {}
+ B. A f(A a) { return a; }
+ C. void A(int x) {}
+ D. A() {}
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>D</p>
+<h3>逐项分析</h3>
+<p>A 错：写了 void，所以是名字恰好为 A 的普通方法。
+B 错：方法名是 f，返回类型是 A。
+C 错：同样有 void，是普通方法。
+D 对：名称 A 与类名一致且没有返回类型，是无参构造器。</p>
+<h3>同类对比与易错点</h3>
+<p>构造器可以有访问修饰符，也可重载；不要把“无返回类型”误写成 void。</p>
+<hr />
+<h2 id="q30">第 30 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">30. [单选] 关于构造器，下列说法正确的是（ ）。
+ A. 构造器可以有返回值
+ B. 构造器必须与类名相同
+ C. 构造器必须用 void 声明
+ D. 一个类只能有一个构造器
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>B</p>
+<h3>逐项分析</h3>
+<p>A 错：构造器没有返回类型；对象创建表达式的结果与构造器声明返回值是不同概念。
+B 对：构造器声明名须与类名一致。
+C 错：声明 void 就成为普通方法。
+D 错：可以按参数列表重载多个构造器。</p>
+<h3>同类对比与易错点</h3>
+<p>题目说“返回值”时要分清构造器调用和 <code>new</code> 表达式；本题按构造器声明规则选择。</p>
+<hr />
+<h2 id="q31">第 31 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">31. [单选] 下面关于方法的说法，不正确的是（ ）。
+ A. Java 中构造器名必须和类名相同
+ B. 方法体是对方法的实现，包括变量声明和合法语句
+ C. 如果一个类定义了构造器，仍可以使用该类的默认构造器
+ D. 类的私有方法不能被其他类直接访问
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>C（本题问不正确项）</p>
+<h3>逐项分析</h3>
+<p>A 对：构造器声明名与类名相同。
+B 对：一般有方法体的方法，其方法体由声明与语句等组成；抽象方法另无方法体。
+C 错：只要类显式声明了构造器，编译器不再为它自动生成默认构造器；是否有手写无参构造器需另看代码。
+D 按普通不同顶层类理解为对：private 方法不能由另一个无特殊关系的类直接访问。</p>
+<h3>同类对比与易错点</h3>
+<p>同一顶层类的嵌套类之间有 private 访问规则，D 的绝对措辞在严格讨论中需要限定。</p>
+<hr />
+<h2 id="q32">第 32 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">32. [单选] 如果一个类已经定义了 Student(String nam
+e)，还想使用 new Student()，应该怎么做（ ）。
+ A. 直接使用，Java 会自动提供
+ B. 再定义一个 Student() {}
+ C. 把 Student(String name) 改成 void Student(String
+ name)
+ D. 不能实现
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>B</p>
+<h3>逐项分析</h3>
+<p>A 错：已声明带参构造器后，不会自动生成默认构造器。
+B 对：可以再显式声明可访问的 Student()。
+C 错：加 void 后变成普通方法，无法当作构造器；它也不负责按题意保留原有构造。
+D 错：通过构造器重载即可实现。</p>
+<h3>同类对比与易错点</h3>
+<p>无参构造器可以使用 <code>this("默认名")</code> 委托带参构造器；Java 21 中该调用须是第一条语句。</p>
+<hr />
+<h2 id="q33">第 33 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">33. [单选] 参数和字段重名时，用哪个关键字区分？
+ A. super
+ B. this
+ C. self
+ D. that
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>B</p>
+<h3>逐项分析</h3>
+<p>A 错：super 通常用于父类成员或构造器，不是普遍区分当前对象字段与同名参数的写法。
+B 对：<code>this.name = name</code> 的左边是当前对象字段，右边是参数。
+C、D 错：self 和 that 不是 Java 中指代当前对象的对应关键字。</p>
+<h3>同类对比与易错点</h3>
+<p>静态方法没有当前对象 this；static 字段可用类名限定。</p>
+<hr />
+<h2 id="q34">第 34 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">34. [单选] 实例字段和静态字段的区别是（ ）。
+ A. 实例字段全类一份
+ B. 静态字段每个对象一份
+ C. 实例字段每个对象一份，静态字段全类一份
+ D. 没有区别
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>C</p>
+<h3>逐项分析</h3>
+<p>A 错：实例字段属于各实例。
+B 错：静态字段属于类，不因每个对象各复制一份。
+C 对：同一个已加载类的多个实例各有实例状态，共享该类静态字段。
+D 错：两者生命周期与访问方式不同。</p>
+<h3>同类对比与易错点</h3>
+<p>同名类由不同类加载器加载时属于不同运行时类，各有静态状态；入门题通常默认同一类加载器。</p>
+<hr />
+<h2 id="q35">第 35 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">35. [单选] 为什么 main 方法必须是 static？
+ A. 因为程序启动时没有对象
+ B. 因为 main 是关键字
+ C. 因为 main 不能有返回值
+ D. 因为 main 属于类
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>A（文件采用传统入口口径）</p>
+<h3>逐项分析</h3>
+<p>A 是题目意图：传统静态 main 可由启动器不先构造对象而调用；更精确地说，static 是该传统入口的签名要求。
+B 错：main 不是 Java 关键字。
+C 错：void 与 static 解决的是不同问题。
+D 存在表述争议：静态方法确实属于类，但“属于类”解释了静态方法的归属，未完整说明入口规定，因而不是可靠的唯一排他干扰项。</p>
+<h3>同类对比与易错点</h3>
+<p>课程按 Java 21 的传统 <code>public static void main(String[] args)</code> 考察；别把这一题的简化解释扩展成所有版本入口形式的绝对规则。</p>
+<hr />
+<h2 id="q36">第 36 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">36. [单选] 定义一个无返回值的方法 f，使得使用类名就能
+访问该方法，该方法头的形式是（ ）。
+ A. abstract void f()
+ B. final void f()
+ C. static void f()
+ D. public void f()
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>C</p>
+<h3>逐项分析</h3>
+<p>A 错：abstract 声明抽象实例方法，不是可直接按类名调用的静态方法。
+B 错：final 不使方法变为静态方法。
+C 对：static 属于类；void 表示无返回值。
+D 错：public 只是访问权限，不能使实例方法直接按类名调用。</p>
+<h3>同类对比与易错点</h3>
+<p>这里仅比较静态属性；实际可否从调用位置访问还取决于包、类型和访问权限。</p>
+<hr />
+<h2 id="q37">第 37 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">37. [单选] 下面关于 static 的说法，正确的是（ ）。
+ A. 静态方法中可以直接访问实例字段
+ B. 静态字段每个对象一份
+ C. 静态成员属于类，不属于某个对象
+ D. 静态方法必须通过对象调用
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>C</p>
+<h3>逐项分析</h3>
+<p>A 错：静态上下文没有隐含的 this，不能无对象地直接访问实例字段。
+B 错：静态字段不是每个对象一份。
+C 对：静态成员属于类。
+D 错：可以且通常推荐用类名调用静态方法。</p>
+<h3>同类对比与易错点</h3>
+<p>静态方法当然可以通过一个显式对象引用访问该对象的可访问实例字段；题目中的“直接”是无实例引用。</p>
+<hr />
+<h2 id="q38">第 38 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">38. [单选] 封装的主要目的是什么？
+ A. 提高运行速度
+ B. 隐藏实现细节，保护数据
+ C. 减少代码量
+ D. 方便继承
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>B</p>
+<h3>逐项分析</h3>
+<p>A 错：封装主要目标不是保证速度提高。
+B 对：隐藏实现，并通过公开行为维护状态约束。
+C 错：封装有时还会增加代码，减少代码量不是定义。
+D 错：继承和封装是不同概念。</p>
+<h3>同类对比与易错点</h3>
+<p>字段 private 加 getter/setter 只是手段；例如售票对象应在方法中检查库存，而非允许外部任意设成负数。</p>
+<hr />
+<h2 id="q39">第 39 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">39. [单选] 下面哪种访问控制修饰符修饰的成员只允许在本
+类中访问？
+ A. private
+ B. package（默认）
+ C. protected
+ D. public
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>A（入门意图）</p>
+<h3>逐项分析</h3>
+<p>A 对于无嵌套关系的普通类是最小访问范围：private 成员不能从其他无关类直接访问。
+B 错：包访问权限允许同一包中的其他合适代码访问。
+C 错：protected 还允许同包访问，并允许满足条件的跨包子类访问。
+D 错：public 范围更广。</p>
+<h3>同类对比与易错点</h3>
+<p>严格说同一顶层类中的嵌套类之间可访问彼此 private 成员，“只允许在本类”是教学简化。</p>
+<hr />
+<h2 id="q40">第 40 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">40. [单选] 关于访问控制，下列说法不正确的是（ ）。
+ A. private 只能本类访问
+ B. protected 同包和子类可访问
+ C. 默认权限同包可访问
+ D. public 只能同包访问
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>D（本题问不正确项；A 也有严格措辞问题）</p>
+<h3>逐项分析</h3>
+<p>A 按入门简化看对；严格说同一顶层类中的嵌套类可访问彼此 private 成员。
+B 同包可访问；跨包子类的 protected 实例成员访问还受限定表达式类型等约束，不等于任何子类都能通过任意父类引用访问。
+C 按包访问规则看对。
+D 错：public 不限同包，还可供满足类型可见性和模块导出条件的其他包访问。</p>
+<h3>同类对比与易错点</h3>
+<p>文件答案 D 明确；若把 A 的“只能”按绝对字面理解，也有歧义，不能抹去这一边界。</p>
+<hr />
+<h2 id="q41">第 41 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">41. [单选] 关于包的说法，正确的是（ ）。
+ A. package 语句必须放在文件第一行
+ B. 包名必须大写
+ C. import 可以导入所有类
+ D. 包没有命名空间作用
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>文件结论：无完全准确选项；课堂意图 A</p>
+<h3>逐项分析</h3>
+<p>A 严格错误：package 应位于 import 和类型声明之前，但其前可以有空白、注释以及适用的包注解，不必是物理第一行。
+B 错：包名没有必须大写的规定，惯例通常小写。
+C 错：import 不能突破访问控制，也不递归导入所有子包类；存在歧义时还需限定名称。
+D 错：包提供命名空间，有助于区分同名类型。</p>
+<h3>同类对比与易错点</h3>
+<p>如果课堂材料把“第一个声明”简写成“第一行”，可识别其意图，但严格题面无唯一正确选项。</p>
+<hr />
+<h2 id="q42">第 42 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">42. [单选] 以下代码的输出是什么？
+
+ String a = &quot;Java&quot;;
+ String b = new String(&quot;Java&quot;);
+ System.out.println(a == b);
+ System.out.println(a.equals(b));
+ A. 依次为 true、true
+ B. 依次为 false、false
+ C. 依次为 true、false
+ D. 依次为 false、true
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>D</p>
+<h3>逐项分析</h3>
+<p>A 错：new String 创建独立 String 对象，引用比较为 false。
+B 错：String 的 equals 按内容比较，这里内容相同。
+C 错：两个判断的真值顺序相反。
+D 对：== 为 false，equals 为 true。</p>
+<h3>同类对比与易错点</h3>
+<p>基本类型的 == 比较数值；引用类型的 == 比较是否指向同一对象，不是自动比较对象内容。</p>
+<hr />
+<h2 id="q43">第 43 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">43. [单选] 以下代码的输出是什么？
+
+ String a = &quot;ab&quot;;
+ String b = &quot;a&quot; + &quot;b&quot;;
+ String x = &quot;a&quot;;
+ String c = x + &quot;b&quot;;
+ System.out.println(a == b);
+ System.out.println(a == c);
+ A. 依次为 true、true
+ B. 依次为 true、false
+ C. 依次为 false、true
+ D. 依次为 false、false
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>B</p>
+<h3>逐项分析</h3>
+<p>A 错：x 不是常量变量，运行期拼接结果不是同一驻留引用。
+B 对：字面量拼接是编译期常量表达式，与 a 引用同一驻留字符串；c 由运行期拼接产生不同引用。
+C 错：a 与 b 相同。
+D 错：第一个比较为 true。</p>
+<h3>同类对比与易错点</h3>
+<p>若写 <code>final String x="a"</code> 且满足常量变量条件，x+"b" 可能成为编译期常量表达式；内容比较仍优先用 equals。</p>
+<hr />
+<h2 id="q44">第 44 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">44. [单选] 关于继承，下列说法正确的是（ ）。
+ A. Java 支持一个类继承多个直接父类
+ B. 子类可以继承父类的私有成员并直接访问
+ C. 子类可以继承父类的公有和受保护成员
+ D. 构造器可以被继承
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>C</p>
+<h3>逐项分析</h3>
+<p>A 错：普通类至多有一个直接父类。
+B 错：private 成员不能由子类直接访问，也不按普通规则继承到子类成员集合中。
+C 对：可继承父类可继承的 public、protected 成员，但仍有覆盖、隐藏、包访问等具体规则。
+D 错：构造器不会被继承。</p>
+<h3>同类对比与易错点</h3>
+<p>接口允许多重扩展；类可实现多个接口。父类私有字段可以作为子对象状态的一部分存在，不能因此推断子类可直接访问。</p>
+<hr />
+<h2 id="q45">第 45 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">45. [单选] 关于 Java 继承，下列说法错误的是（ ）。
+ A. Java 只支持单继承
+ B. 所有类都直接或间接继承 Object
+ C. 子类可以继承父类的构造器
+ D. 私有字段存在于子类对象中，但子类不能直接访问
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>C（本题问错误项）</p>
+<h3>逐项分析</h3>
+<p>A 对普通类继承关系：一个类只有一个直接父类；接口可以多重扩展，因此不能笼统说所有继承都是单继承。
+B 按除 Object 自身以外的类理解为对：Object 是根类，本身没有父类；接口并非直接继承 Object。
+C 错：构造器不能被继承，可以使用 super(...) 调用父类构造器。
+D 对：子类实例包含父类部分的私有状态，但子类代码不能直接按 private 字段名访问。</p>
+<h3>同类对比与易错点</h3>
+<p>文件答案是 C；若追究 B 的“所有类”字面，Object 自身是边界，须交代而非忽略。</p>
+<hr />
+<h2 id="q46">第 46 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">46. [判断] 可以使用 super 关键字来访问父类的构造方
+法。
+ A. 对
+ B. 错
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>A（对）</p>
+<h3>逐项分析</h3>
+<p>A 对：子类构造器可以写 <code>super(...)</code>，调用一个可访问的父类构造器。
+B 错：否定了这一合法写法。</p>
+<h3>同类对比与易错点</h3>
+<p>构造器不被继承、也不是通过普通对象引用调用；super(...) 是特殊的显式构造器调用。</p>
+<hr />
+<h2 id="q47">第 47 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">47. [判断] 使用 super 关键字调用父类的构造方法必须在
+子类构造方法的第一行。
+ A. 对
+ B. 错
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>A（Java 21 的首条语句口径）</p>
+<h3>逐项分析</h3>
+<p>A 对课程 Java 21：显式 <code>super(...)</code> 必须是构造器中的第一条语句。
+B 在该版本语义下错。</p>
+<h3>同类对比与易错点</h3>
+<p>“第一行”若按物理文本理解并不严谨：注释和空行可在前；应说第一条语句。Java 25 的相关规则已变化，原文件也限定 Java 8–21。</p>
+<hr />
+<h2 id="q48">第 48 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">48. [单选] 下列关于方法重写的说法，正确的是（ ）。
+ A. 重写方法的参数列表可以与被重写方法不同
+ B. 重写方法的返回类型可以是被重写方法返回类型的子类型
+ C. 重写方法的访问权限可以比被重写方法更严格
+ D. 重写方法必须用 @Override 注解标注
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>B</p>
+<h3>逐项分析</h3>
+<p>A 错：重写方法的签名须符合对应规则；参数不同一般是重载，而非对原方法重写。
+B 对：引用类型返回值允许返回类型协变，例如父类返回 Animal，子类返回 Dog。
+C 错：重写不能降低访问权限。
+D 错：@Override 能帮助编译器检查，但不是产生重写的必要条件。</p>
+<h3>同类对比与易错点</h3>
+<p>基本类型或 void 返回的情况不能简单理解为“任选子类型”；异常声明也受限制。</p>
+<hr />
+<h2 id="q49">第 49 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">49. [单选] 关于 super 关键字，下列说法正确的是（ ）。
+ A. super() 可以出现在构造器的任意位置
+ B. 静态方法中可以使用 super 关键字
+ C. super.方法名() 总是从直接父类开始向上查找方法实现
+ D. 若子类构造器中既无 super() 又无 this()，则父类无参构造
+器不会被调用
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>C（题目常规实例方法语境）</p>
+<h3>逐项分析</h3>
+<p>A 错：Java 21 中显式 super(...) 必须为构造器第一条语句。
+B 错：静态上下文没有可用的 super 实例访问。
+C 对：合法的 <code>super.方法()</code> 从父类方向查找匹配实现，以绕开当前类对该实例方法的重写。
+D 错：普通子类构造器没有显式 this/super 调用时，编译器插入 super()；无可访问无参构造器则报错。</p>
+<h3>同类对比与易错点</h3>
+<p>接口默认方法的 <code>接口名.super.m()</code> 是另一种专门语法，不能把这道简化题的查找描述不加限定地推广到所有形式。</p>
+<hr />
+<h2 id="q50">第 50 题</h2>
+<h3>原题</h3>
+<pre><code class="language-text">50. [单选] 子类构造器中，如果没有显式写 super() 或 this
+()，则（ ）。
+ A. 编译器自动插入 super()
+ B. 编译器自动插入 this()
+ C. 父类构造器不会被调用
+ D. 编译一定报错
+</code></pre>
+<h3>原文件答案与结论</h3>
+<p>A（普通子类）</p>
+<h3>逐项分析</h3>
+<p>A 对：在普通子类构造器中没有显式 this(...) 或 super(...) 时，编译器隐式插入 super()。
+B 错：不会自动选同类其他构造器。
+C 错：父类构造器链仍需执行。
+D 错：若父类有可访问的无参构造器，就不因此报错。</p>
+<h3>同类对比与易错点</h3>
+<p>若父类没有可访问的无参构造器，隐式 super() 无法解析导致编译失败，需显式调用可用的父类构造器。Object 根类等情形不套用此普通子类口诀。</p>
+<hr /></main></body></html>
