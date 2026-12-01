@@ -141,10 +141,11 @@
       if (file.size > 1024 * 1024) throw new Error('进度文件过大');
       const backup = JSON.parse(await file.text());
       if (backup.format !== 'java-review-progress' || backup.version !== 1 || !backup.progress || typeof backup.progress !== 'object' || Array.isArray(backup.progress)) throw new Error('无效的进度文件');
-      const ids = new Set(data.map(q => q.id)), restored = {};
+      const questions = new Map(data.map(q => [q.id, q])), restored = {};
       for (const [id, state] of Object.entries(backup.progress)) {
-        if (!ids.has(id) || !state || typeof state !== 'object' || Array.isArray(state)) continue;
-        if (state.answered !== undefined && (typeof state.answered !== 'string' || !/^[A-D]{1,4}$/.test(state.answered))) throw new Error('无效的答题记录');
+        const q = questions.get(id);
+        if (!q || !state || typeof state !== 'object' || Array.isArray(state)) continue;
+        if (state.answered !== undefined && (typeof state.answered !== 'string' || (state.answered && !(isMultiple(q) ? [...state.answered].every(c => choices(q).some(o => o.value === c)) : choices(q).some(o => o.value === state.answered))))) throw new Error(`题目 ${id} 的答题记录无效`);
         restored[id] = { ...(state.answered ? { answered: state.answered } : {}), ...(typeof state.wrong === 'boolean' ? { wrong: state.wrong } : {}), ...(typeof state.flagged === 'boolean' ? { flagged: state.flagged } : {}) };
       }
       if (Object.keys(progress).length && !confirm('导入将替换当前设备上的练习记录。建议先导出备份，确定继续吗？')) return;
